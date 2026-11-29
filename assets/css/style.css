@@ -292,6 +292,21 @@ button, input, textarea{ font-family:inherit; }
 .room-meta > div{ display:grid; grid-template-columns:4.5em minmax(0,1fr); gap:12px; font-size:13.5px; line-height:1.9; }
 .room-meta dt{ color:var(--ink-3); }
 
+/* ── 북스테이 예약 링크 ──────────────────────────────────── */
+
+.booking-links{ display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; max-width:760px; }
+.booking-link{
+  display:flex; flex-direction:column; gap:2px; height:100%;
+  padding:18px 22px; border-radius:14px; background:var(--tint);
+  transition:background .2s, transform .3s var(--ease);
+}
+a.booking-link:hover{ background:#F9E3D9; transform:translateY(-2px); }
+a.booking-link:hover .booking-name{ color:var(--blue); }
+.booking-name{ font-family:var(--pen); font-size:22px; line-height:1.2; }
+.booking-note{ font-size:13px; color:var(--ink-2); }
+.booking-link.is-soon{ background:transparent; box-shadow:0 0 0 2px var(--line) inset; color:var(--ink-3); }
+.booking-link.is-soon .booking-note{ color:var(--ink-3); }
+
 /* ── 신청서 (예약 · 수업) ─────────────────────────────────── */
 
 .book{ max-width:36em; }
