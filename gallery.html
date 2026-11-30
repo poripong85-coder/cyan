@@ -113,21 +113,27 @@
 </header>
 
 <!-- 전시는 data.js → exhibitions 에서 날짜에 따라 자동으로 나뉩니다 -->
-<section class="page" id="now">
-  <h2 class="sect-title"><span class="sect-no">4.1</span>지금 걸린 전시</h2>
-  <div id="galNow"></div>
-</section>
+<div class="cols cols--2">
 
-<section class="page" id="next" hidden>
-  <h2 class="sect-title"><span class="sect-no">4.2</span>다음 전시</h2>
-  <ul class="showlist" id="galNext"></ul>
-</section>
+<div class="col-stack">
+  <section class="page" id="now">
+    <h2 class="sect-title">지금 걸린 전시</h2>
+    <div id="galNow"></div>
+  </section>
+
+  <section class="page" id="next" hidden>
+    <h2 class="sect-title">다음 전시</h2>
+    <ul class="showlist" id="galNext"></ul>
+  </section>
+</div>
 
 <section class="page" id="archive">
-  <h2 class="sect-title"><span class="sect-no">4.3</span>지난 전시</h2>
+  <h2 class="sect-title">지난 전시</h2>
   <div class="tabs" id="galYears" role="tablist" aria-label="연도"></div>
   <ul class="archive" id="galArchive"></ul>
 </section>
+
+</div>
 
 </main>
 
@@ -138,12 +144,7 @@
   </div>
 </dialog>
 
-<!-- ───────────────────────── 앞 · 뒤 페이지 ───────────────────────── -->
 <footer class="site-foot">
-  <nav class="turn" aria-label="앞뒤 페이지">
-    <a class="turn-prev" href="workshop.html"><small>앞</small>시안 공방</a>
-    <a class="turn-next" href="shop.html"><small>다음</small>시안 숍</a>
-  </nav>
   <p class="foot-copy">시안. 예술적으로 쉬다. · 충남 천안시 동남구 광덕면 만복골3길 10 · © <span id="year">2026</span></p>
 </footer>
 

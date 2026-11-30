@@ -188,17 +188,76 @@ button, input, textarea{ font-family:inherit; }
 
 /* ── 페이지 머리: 크레용 그림 + 제목 ───────────────────────── */
 
-.opener{ position:relative; animation:rise 1s var(--ease) both; }
+.opener{
+  display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(14px,2.4vw,28px); align-items:center;
+  animation:rise 1s var(--ease) both;
+}
 .opener-scene{ display:block; width:100%; height:auto; }
-.opener-text{ position:absolute; left:4%; top:11%; max-width:50%; z-index:1; }
+.opener-text{ padding-left:clamp(4px,1vw,12px); }
 .opener-title{ font-size:clamp(28px,3.4vw,38px); line-height:1.1; color:var(--ink); }
-.opener-epigraph{ margin-top:14px; font-size:14.5px; line-height:1.85; color:var(--ink-2); }
+.opener-epigraph{ margin-top:12px; font-size:14.5px; line-height:1.8; color:var(--ink-2); }
 
 /* 시안 소개: 파란 바탕에 흰 CYAN 로고 */
+.opener--brand{ display:block; position:relative; }
+.opener--brand .opener-scene{ height:clamp(150px,15vw,190px); }
 .opener-brand{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#fff; padding:0 16px; }
-.brand-logo img{ width:clamp(140px,22vw,260px); height:auto; }
-.brand-slogan{ margin-top:clamp(10px,1.6vw,18px); font-family:var(--pen); font-size:clamp(19px,2.2vw,26px); line-height:1.2; }
-.brand-sub{ margin-top:6px; font-size:clamp(12px,1.2vw,14.5px); opacity:.85; }
+.brand-logo img{ width:clamp(110px,13vw,160px); height:auto; }
+.brand-slogan{ margin-top:8px; font-family:var(--pen); font-size:clamp(17px,1.8vw,21px); line-height:1.2; }
+.brand-sub{ margin-top:4px; font-size:12.5px; opacity:.85; }
+
+/* 한 화면에 나란히 놓는 카드 */
+.cols{ display:grid; gap:clamp(12px,1.6vw,18px); margin-top:clamp(14px,2vw,20px); align-items:start; }
+.cols--3{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+.cols--2{ grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); }
+.cols .page{ margin-top:0; padding:clamp(20px,2.4vw,28px); }
+.col-stack{ display:grid; gap:clamp(12px,1.6vw,18px); }
+.cols .sect-title{ font-size:21px; margin-bottom:14px; }
+.cols .prose-note{ margin:-4px 0 14px; font-size:13.5px; }
+.glossary.glossary--tight{ max-width:none; }
+.glossary.glossary--tight > div{ grid-template-columns:4.6em minmax(0,1fr); gap:10px; padding:10px 0; }
+.glossary.glossary--tight dd{ font-size:14px; line-height:1.75; overflow-wrap:anywhere; }
+
+.duo-art{ display:grid; grid-template-columns:1.35fr 1fr; gap:10px; align-items:end; margin-bottom:12px; }
+.duo-art figure{ margin:0; }
+.duo-art .plate-art{ display:block; width:100%; height:auto; }
+.duo-art figcaption{ margin-top:4px; text-align:center; font-family:var(--pen); font-size:15px; color:var(--ink-2); }
+.mini-list li{ font-size:13.5px; line-height:1.7; color:var(--ink-2); }
+.mini-list li + li{ margin-top:6px; }
+.mini-list b{ font-family:var(--pen); font-weight:400; font-size:16px; color:var(--ink); margin-right:4px; }
+
+.press-links{ display:grid; gap:8px; }
+.press-links a{ display:grid; padding:12px 16px; border-radius:12px; background:var(--tint); transition:background .2s, transform .3s var(--ease); }
+.press-links a:hover{ background:#F9E3D9; transform:translateY(-2px); }
+.press-links a:hover .press-title{ color:var(--blue); }
+.press-links .press-kind{ font-size:14px; }
+.press-links .press-title{ margin:0; font-family:var(--pen); font-size:19px; line-height:1.3; }
+.press-links .press-sub{ font-size:12.5px; color:var(--ink-2); }
+
+.rooms.rooms--grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; max-width:none; }
+.rooms--grid .room, .rooms--grid .room:first-child{ padding:18px 20px; border:0; border-radius:12px; background:var(--tint); }
+.rooms--grid .room-meta{ margin-top:10px; }
+.rooms--grid .show-actions{ margin-top:12px; }
+.cols .room{ padding:0; border:0; }
+.cols .booking-links{ grid-template-columns:1fr; }
+
+/* 지난 전시: 한 줄씩 */
+.cols .archive-item button{ grid-template-columns:10.5em minmax(0,1fr) auto; padding:9px 0; }
+.cols .archive-date{ grid-row:auto; font-size:14px; white-space:nowrap; }
+.cols .archive-artist{ display:none; }
+.cols .showlist li{ padding:10px 0; }
+
+#shopList{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px 32px; }
+#shopList .series{ max-width:none; }
+#shopList .series + .series{ margin-top:0; }
+#shopList .series-name{ font-size:20px; }
+
+.modal--form{ width:min(640px, calc(100% - 24px)); }
+.lt-books{ display:flex; flex-wrap:wrap; gap:8px; }
+
+@media (max-width:860px){
+  .opener{ grid-template-columns:1fr; }
+  .cols--3, .cols--2, .rooms--grid{ grid-template-columns:1fr; }
+}
 
 /* ── 본문: 둥근 카드 ─────────────────────────────────────── */
 
@@ -564,7 +623,7 @@ a.booking-link:hover .booking-name{ color:var(--blue); }
 
 /* ── 아래: 앞 · 뒤 페이지 ──────────────────────────────────── */
 
-.site-foot{ padding:clamp(22px,3vw,32px) 0 36px; text-align:center; }
+.site-foot{ padding:20px 0 28px; text-align:center; }
 .turn{ display:flex; justify-content:space-between; gap:14px; text-align:left; }
 .turn a{
   display:flex; flex-direction:column; padding:12px 22px; border-radius:14px;
@@ -576,7 +635,7 @@ a.booking-link:hover .booking-name{ color:var(--blue); }
 .turn-prev small::before{ content:"← "; }
 .turn-next{ text-align:right; margin-left:auto; }
 .turn-next small::after{ content:" →"; }
-.foot-copy{ margin-top:22px; font-size:12px; color:var(--ink-3); }
+.foot-copy{ font-size:12px; color:var(--ink-3); }
 
 /* ── 천천히 나타나기 ──────────────────────────────────────── */
 
@@ -587,7 +646,6 @@ a.booking-link:hover .booking-name{ color:var(--blue); }
 
 @media (max-width:620px){
   body{ font-size:15px; line-height:1.9; }
-  .opener-text{ position:static; max-width:none; margin-bottom:12px; }
   .press{ grid-template-columns:1fr; }
   .glossary > div{ grid-template-columns:1fr; gap:0; }
   .glossary dt{ font-size:12.5px; }

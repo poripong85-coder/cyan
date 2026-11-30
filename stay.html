@@ -110,37 +110,33 @@
 </g></g><rect width="1200" height="380" rx="8" filter="url(#paper)" pointer-events="none"/></svg>
 </header>
 
-<!-- 독채 소개는 data.js → stay.rooms 에서 자동으로 만들어집니다 -->
+<!-- 한 화면에: 머무는 집 · 예약하기 · 머무는 법 (내용은 data.js → stay) -->
+<div class="cols cols--3">
+
 <section class="page" id="rooms">
   <h2 class="sect-title">머무는 집</h2>
   <div class="rooms" id="stayRooms"></div>
 </section>
 
-<!-- 예약 링크는 data.js → stay.bookingLinks 에서 자동으로 만들어집니다 -->
 <section class="page" id="book">
   <h2 class="sect-title">예약하기</h2>
-  <p class="prose-note">비어 있는 날짜와 요금 확인, 예약과 결제는 아래 예약 사이트에서 바로 할 수 있어요.</p>
+  <p class="prose-note">빈 날짜 · 요금 확인과 예약 · 결제는 예약 사이트에서 해요.</p>
   <ul class="booking-links" id="stayLinks"></ul>
 </section>
 
 <section class="page" id="info">
   <h2 class="sect-title">머무는 법</h2>
-  <dl class="glossary">
+  <dl class="glossary glossary--tight">
     <div><dt>시간</dt><dd id="stayTimes">체크인 15:00 · 체크아웃 11:00</dd></div>
-    <div><dt>함께 드리는 것</dt><dd><ul class="dots" id="stayIncluded"></ul></dd></div>
-    <div><dt>요금 · 예약</dt><dd>요금과 비어 있는 날짜는 <a class="link" href="#book">예약 사이트</a>에서 확인해 주세요.</dd></div>
     <div><dt>문의</dt><dd><a class="link" data-site="email" href="mailto:cyan.gallery.house@gmail.com">cyan.gallery.house@gmail.com</a></dd></div>
   </dl>
 </section>
 
+</div>
+
 </main>
 
-<!-- ───────────────────────── 앞 · 뒤 페이지 ───────────────────────── -->
 <footer class="site-foot">
-  <nav class="turn" aria-label="앞뒤 페이지">
-    <a class="turn-prev" href="about.html"><small>앞</small>시안 소개</a>
-    <a class="turn-next" href="workshop.html"><small>다음</small>시안 공방</a>
-  </nav>
   <p class="foot-copy">시안. 예술적으로 쉬다. · 충남 천안시 동남구 광덕면 만복골3길 10 · © <span id="year">2026</span></p>
 </footer>
 

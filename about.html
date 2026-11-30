@@ -42,7 +42,7 @@
 <main id="main">
 
 <header class="opener opener--brand">
-  <svg class="opener-scene" viewBox="0 0 1200 380" aria-hidden="true"><defs><pattern id="brick" width="18" height="10" patternUnits="userSpaceOnUse">
+  <svg class="opener-scene" viewBox="0 0 1200 380" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="brick" width="18" height="10" patternUnits="userSpaceOnUse">
   <rect width="18" height="10" fill="#E5603F"/>
   <rect x="0" y="0" width="8" height="4" fill="#EE7D5C"/><rect x="9" y="0" width="8" height="4" fill="#D9543A"/>
   <rect x="4" y="5" width="8" height="4" fill="#EA7050"/><rect x="13" y="5" width="5" height="4" fill="#F18A6A"/><rect x="0" y="5" width="3" height="4" fill="#F18A6A"/>
@@ -98,23 +98,13 @@
   </div>
 </header>
 
-<!-- ✏️ 1장 본문 -->
-<section class="page" id="name">
-  <h2 class="sect-title"><span class="sect-no">1.1</span>이름</h2>
-  <div class="prose">
-    <p class="lead">시안 CYAN은 파랑이자 초안(草案)을 의미합니다.</p>
-    <p>인쇄의 첫 번째 색인 파랑, 그리고 무언가를 처음 그려보는 초안. 시작과 초심의 뜻을 담았습니다. 호두마을의 초록 숲 한가운데에서, 그 초록과 대비되는 바다의 느낌을 떠올리며 지은 이름입니다.</p>
-  </div>
-</section>
+<!-- ✏️ 시안 소개 본문 (한 화면에: 두 채의 집 · 이 집이 실린 곳 · 오시는 길) -->
+<div class="cols cols--3">
 
 <section class="page" id="buildings">
-  <h2 class="sect-title"><span class="sect-no">1.2</span>두 채의 집</h2>
-  <div class="prose">
-    <p>시안에는 두 채의 집이 있습니다. 서로 다른 시간에, 서로 다른 모양으로 지었지만 한 마당을 함께 씁니다.</p>
-  </div>
-
-  <figure class="plate">
-    <svg class="plate-art" viewBox="0 0 340 232" role="img" aria-label="하얀 네모 위층이 비스듬히 올라앉은 갤러리 그림"><defs><pattern id="brick" width="18" height="10" patternUnits="userSpaceOnUse">
+  <h2 class="sect-title">두 채의 집</h2>
+  <div class="duo-art">
+    <figure><svg class="plate-art" viewBox="0 0 340 232" role="img" aria-label="하얀 네모 위층이 비스듬히 올라앉은 갤러리 그림"><defs><pattern id="brick" width="18" height="10" patternUnits="userSpaceOnUse">
   <rect width="18" height="10" fill="#E5603F"/>
   <rect x="0" y="0" width="8" height="4" fill="#EE7D5C"/><rect x="9" y="0" width="8" height="4" fill="#D9543A"/>
   <rect x="4" y="5" width="8" height="4" fill="#EA7050"/><rect x="13" y="5" width="5" height="4" fill="#F18A6A"/><rect x="0" y="5" width="3" height="4" fill="#F18A6A"/>
@@ -176,15 +166,8 @@
  <rect x="224.0" y="164.0" width="30.0" height="56.0" fill="#B5D5E8"/>
  <rect x="272.0" y="168.0" width="46.0" height="30.0" fill="#B5D5E8"/>
  <rect x="202.0" y="116.0" width="132.0" height="32.0" fill="url(#breeze)"/>
-</g></g></svg>
-    <figcaption>갤러리</figcaption>
-  </figure>
-  <div class="prose">
-    <p>일층과 이층이 30도의 각도를 이루며 마당을 안아줍니다. 갤러리 안의 벽돌 아치와 달 조명이 고급스럽습니다. 이층 테라스에서 산으로 둘러싼 그림 같은 풍경을 만끽하세요.</p>
-  </div>
-
-  <figure class="plate plate--small">
-    <svg class="plate-art" viewBox="0 0 250 290" role="img" aria-label="다홍 벽돌 뾰족집 그림"><defs><pattern id="brick" width="18" height="10" patternUnits="userSpaceOnUse">
+</g></g></svg><figcaption>갤러리</figcaption></figure>
+    <figure><svg class="plate-art" viewBox="0 0 250 290" role="img" aria-label="다홍 벽돌 뾰족집 그림"><defs><pattern id="brick" width="18" height="10" patternUnits="userSpaceOnUse">
   <rect width="18" height="10" fill="#E5603F"/>
   <rect x="0" y="0" width="8" height="4" fill="#EE7D5C"/><rect x="9" y="0" width="8" height="4" fill="#D9543A"/>
   <rect x="4" y="5" width="8" height="4" fill="#EA7050"/><rect x="13" y="5" width="5" height="4" fill="#F18A6A"/><rect x="0" y="5" width="3" height="4" fill="#F18A6A"/>
@@ -244,77 +227,41 @@
  <rect x="160.0" y="106.0" width="2.5" height="40.0" fill="#6E3A2C"/>
  <rect x="112.0" y="188.0" width="38.0" height="44.0" fill="#FFFBF2"/><rect x="117.0" y="193.0" width="28.0" height="34.0" fill="#AFD1E6"/>
  <rect x="180.0" y="206.0" width="32.0" height="76.0" fill="#A0654A"/>
-</g></g></svg>
-    <figcaption>하우스 (북스테이)</figcaption>
-  </figure>
-  <div class="prose">
-    <p>붉은 고벽돌로 지어진 작지만 높은 뾰족집. 라푼젤이 사는 성 같기도 하고, 헨젤과 그레텔이 발견한 과자집 같기도 합니다. 문을 열면, 온통 노랑으로 가득한 내부가 따뜻하고 산뜻합니다.</p>
+</g></g></svg><figcaption>하우스 · 북스테이</figcaption></figure>
   </div>
-</section>
-
-<section class="page" id="what">
-  <h2 class="sect-title"><span class="sect-no">1.3</span>시안에서 하는 일</h2>
-  <dl class="glossary">
-    <div><dt>공간</dt><dd>전시, 공연, 스튜디오, 아트살롱, 게스트하우스 <a class="xref" href="stay.html">→ 2장</a> <a class="xref" href="gallery.html">→ 4장</a></dd></div>
-    <div><dt>이벤트</dt><dd>워크숍, 스몰웨딩, 파티 등 각종 이벤트와 수다모임 <a class="xref" data-site="email" href="mailto:cyan.gallery.house@gmail.com">문의</a></dd></div>
-    <div><dt>프로그램</dt><dd>체험(도자기, 그림, 소잉 등), 탐방(광덕사, 휴양림 등) <a class="xref" href="workshop.html">→ 3장</a></dd></div>
-    <div><dt>제품</dt><dd>소창, 생활 도자기, 소잉 <a class="xref" href="shop.html">→ 5장</a></dd></div>
-  </dl>
-</section>
-
-<section class="page" id="press">
-  <h2 class="sect-title"><span class="sect-no">1.4</span>이 집이 실린 곳</h2>
-  <div class="prose">
-    <p>시안의 두 채의 집은 방송과 책으로도 소개되었습니다. 집을 짓게 된 마음과 과정이 궁금하시다면 함께 보아 주세요.</p>
-  </div>
-  <ul class="press press--inline">
-      <li class="press-item">
-        <p class="press-kind">방송</p>
-        <h3 class="press-title">EBS 〈건축탐구 집〉</h3>
-        <p class="press-sub">「예순 넘어, 아내를 위한 집을 짓다」</p>
-        <p class="press-text">예순이 넘어 아내를 위해 지은 집, 시안의 두 채의 집이 지어진 이야기가 방송에 소개되었습니다.</p>
-        <a class="xref" href="https://www.youtube.com/results?search_query=%EA%B1%B4%EC%B6%95%ED%83%90%EA%B5%AC+%EC%A7%91+%EC%98%88%EC%88%9C+%EB%84%98%EC%96%B4+%EC%95%84%EB%82%B4%EB%A5%BC+%EC%9C%84%ED%95%9C+%EC%A7%91%EC%9D%84+%EC%A7%93%EB%8B%A4" target="_blank" rel="noopener">방송 찾아보기 ↗</a>
-      </li>
-      <li class="press-item">
-        <p class="press-kind">책</p>
-        <h3 class="press-title">『엄마의 집짓기』</h3>
-        <p class="press-sub">시안을 지은 이야기</p>
-        <p class="press-text">두 채의 집을 짓기까지의 이야기를 한 권에 담아 펴냈습니다.</p>
-        <a class="xref" href="https://search.kyobobook.co.kr/search?keyword=%EC%97%84%EB%A7%88%EC%9D%98+%EC%A7%91%EC%A7%93%EA%B8%B0" target="_blank" rel="noopener">책 찾아보기 ↗</a>
-      </li>
+  <ul class="mini-list">
+    <li><b>갤러리</b> 일층과 이층이 30도로 마당을 안아주는 집. 벽돌 아치와 달 조명.</li>
+    <li><b>하우스</b> 붉은 고벽돌로 지은 작지만 높은 뾰족집. 문을 열면 온통 노랑.</li>
   </ul>
 </section>
 
-<!-- ───────────────────────── 부록 ───────────────────────── -->
-<section class="page page--appendix" id="visit">
-  <p class="part-label">부록</p>
+<section class="page" id="press">
+  <h2 class="sect-title">이 집이 실린 곳</h2>
+  <ul class="press-links">
+    <li><a href="https://bush-goal-f75.notion.site/EBS-660de9b6bef24a21890f341597318cf7" target="_blank" rel="noopener">
+      <span class="press-kind">방송</span><span class="press-title">EBS 〈건축탐구 집〉 ↗</span><span class="press-sub">예순 넘어, 아내를 위한 집을 짓다</span></a></li>
+    <li><a href="https://brunch.co.kr/brunchbook/cyan" target="_blank" rel="noopener">
+      <span class="press-kind">브런치북</span><span class="press-title">『엄마의 집짓기』 ↗</span><span class="press-sub">시안을 지은 이야기</span></a></li>
+    <li><a href="https://brunch.co.kr/brunchbook/cyan2" target="_blank" rel="noopener">
+      <span class="press-kind">브런치북</span><span class="press-title">『엄마의 집짓기 2』 ↗</span><span class="press-sub">이어지는 이야기</span></a></li>
+  </ul>
+</section>
+
+<section class="page" id="visit">
   <h2 class="sect-title">오시는 길</h2>
-  <div class="prose">
-    <p class="lead">광덕산 호두마을에 있어요.</p>
-    <p><span data-site="postcode">31220</span>, <span data-site="address">충남 천안시 동남구 광덕면 만복골3길 10</span></p>
-  </div>
-  <!-- ✏️ 길 안내 -->
-  <ol class="route">
-    <li>광덕사 쪽 큰길에서 보산원초교를 지나 마을 길로 들어섭니다.</li>
-    <li>한가롬 찻집과 광덕4리 마을회관을 지나 계속 올라갑니다.</li>
-    <li>영희네를 지나 개울을 건너면, 위빠사나 명상센터 옆에 시안이 있습니다.</li>
-  </ol>
-  <dl class="glossary">
-    <div><dt>여는 시간</dt><dd>갤러리 · 숍 화 — 일 12:00 — 19:00, 월요일 쉼<br>북스테이 체크인 15:00 · 체크아웃 11:00</dd></div>
+  <dl class="glossary glossary--tight">
+    <div><dt>주소</dt><dd><span data-site="address">충남 천안시 동남구 광덕면 만복골3길 10</span><br><a class="link" data-site="mapUrl" href="https://map.naver.com/" target="_blank" rel="noopener">네이버 지도 ↗</a></dd></div>
+    <div><dt>여는 시간</dt><dd>갤러리 · 숍 화 — 일 12:00 — 19:00<br>월요일 쉼</dd></div>
     <div data-optional><dt>전화</dt><dd><a class="link" data-site="phone" href="tel:">전화번호</a></dd></div>
     <div><dt>연락</dt><dd><a class="link" data-site="email" href="mailto:cyan.gallery.house@gmail.com">cyan.gallery.house@gmail.com</a><br><a class="link" data-site="instagram" href="https://instagram.com/cyan_gallery.house" target="_blank" rel="noopener">@cyan_gallery.house ↗</a></dd></div>
-    <div><dt>지도</dt><dd><a class="link" data-site="mapUrl" href="https://map.naver.com/" target="_blank" rel="noopener">네이버 지도에서 보기 ↗</a></dd></div>
   </dl>
 </section>
 
+</div>
+
 </main>
 
-<!-- ───────────────────────── 앞 · 뒤 페이지 ───────────────────────── -->
 <footer class="site-foot">
-  <nav class="turn" aria-label="앞뒤 페이지">
-    <a class="turn-prev" href="index.html"><small>앞</small>처음</a>
-    <a class="turn-next" href="stay.html"><small>다음</small>시안북스테이</a>
-  </nav>
   <p class="foot-copy">시안. 예술적으로 쉬다. · 충남 천안시 동남구 광덕면 만복골3길 10 · © <span id="year">2026</span></p>
 </footer>
 

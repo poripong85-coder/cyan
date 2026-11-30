@@ -38,21 +38,19 @@
   };
 
   /* 클래스 소개 ---------------------------------------------------- */
-  $('wsClasses').innerHTML = W.classes.map(function (c, i) {
-    return '<article class="room reveal' + (i % 2 ? ' room--flip' : '') + '">' +
+  $('wsClasses').innerHTML = W.classes.map(function (c) {
+    return '<article class="room reveal">' +
       '<div class="room-visual">' + u.frame(c.image, c.name, 'wide') + '</div>' +
       '<div class="room-body">' +
-        '<p class="tile-no">' + u.pad(i + 1) + ' · ' + u.esc(c.en) + '</p>' +
-        '<h2 class="room-name">' + u.esc(c.name) + '</h2>' +
+        '<p class="tile-no">' + u.esc(c.en) + '</p>' +
+        '<h3 class="room-name">' + u.esc(c.name) + '</h3>' +
         '<p class="room-text">' + u.esc(c.summary) + '</p>' +
         '<dl class="room-meta">' +
           '<div><dt>일정</dt><dd>' + scheduleText(c) + '</dd></div>' +
           '<div><dt>시간</dt><dd>' + u.esc(c.duration) + ' · 정원 ' + c.capacity + '명</dd></div>' +
           '<div><dt>수강료</dt><dd>1인 ' + u.won(c.price) + '</dd></div>' +
-          '<div><dt>포함</dt><dd>' + c.includes.map(u.esc).join(' · ') + '</dd></div>' +
         '</dl>' +
-        '<div class="show-actions"><a class="btn" href="#book" data-class="' + u.esc(c.id) + '">이 클래스 예약하기</a>' +
-        '<span class="chip">' + u.esc(c.level) + '</span></div>' +
+        '<div class="show-actions"><button class="btn" type="button" data-class="' + u.esc(c.id) + '">신청하기</button></div>' +
       '</div>' +
     '</article>';
   }).join('');
@@ -92,9 +90,13 @@
     if (e.target.name === 'cls') setClass(e.target.value);
   });
 
+  /* 수업 카드의 '신청하기' → 신청서 팝업 */
+  var modal = u.dialog($('wsModal'));
   document.addEventListener('click', function (e) {
     var a = e.target.closest('[data-class]');
-    if (a) setClass(a.getAttribute('data-class'));
+    if (!a) return;
+    setClass(a.getAttribute('data-class'));
+    modal.open();
   });
 
   /* 일정 ----------------------------------------------------------- */

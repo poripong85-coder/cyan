@@ -46,17 +46,23 @@
   $('tangerine').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') openLetters(e); });
   if (location.hash === '#letters') openLetters();
 
-  $('ltBrunch').innerHTML = site.brunch
-    ? '<a class="lt-brunch" href="' + u.esc(site.brunch) + '" target="_blank" rel="noopener">브런치에서 시안의 글 보기 ↗</a>'
-    : '<p class="lt-empty">브런치 주소를 준비하고 있어요.</p>';
+  /* 브런치: 브런치북 버튼 (+ 프로필 주소가 있으면 프로필 버튼) */
+  var books = site.brunchBooks || [];
+  var btns = books.map(function (b) {
+    return '<a class="lt-brunch" href="' + u.esc(b.url) + '" target="_blank" rel="noopener">『' + u.esc(b.title) + '』 ↗</a>';
+  });
+  if (site.brunch) btns.push('<a class="lt-brunch" href="' + u.esc(site.brunch) + '" target="_blank" rel="noopener">브런치 프로필 ↗</a>');
+  $('ltBrunch').innerHTML = btns.length ? '<div class="lt-books">' + btns.join('') + '</div>' : '<p class="lt-empty">브런치 주소를 준비하고 있어요.</p>';
 
+  /* 내가 쓴 글: 적어 둔 글이 있을 때만 보임 */
   var ws = d.writings || [];
-  $('ltList').innerHTML = ws.length ? ws.slice(0, 8).map(function (w) {
+  $('ltWritings').hidden = !ws.length;
+  $('ltList').innerHTML = ws.slice(0, 8).map(function (w) {
     var title = '<span class="lt-title">' + u.esc(w.title) + '</span>';
     return '<li>' + (w.url ? '<a href="' + u.esc(w.url) + '" target="_blank" rel="noopener">' + title + ' <span aria-hidden="true">↗</span></a>' : title) +
       (w.summary ? '<p class="lt-sum">' + u.esc(w.summary) + '</p>' : '') +
       (w.date ? '<p class="lt-date">' + u.dateLabel(w.date, false) + '</p>' : '') + '</li>';
-  }).join('') : '<li class="lt-empty">곧 글을 모아 둘게요.</li>';
+  }).join('');
 
   var nl = $('nlForm');
   nl.addEventListener('submit', function (e) {
