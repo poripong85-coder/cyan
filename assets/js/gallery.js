@@ -5,7 +5,10 @@
   var C = window.CYAN, u = C.util;
   var $ = function (id) { return document.getElementById(id); };
 
-  var all = C.data.exhibitions.slice().sort(function (a, b) { return a.start < b.start ? 1 : -1; });
+  var all = C.data.exhibitions.slice().sort(function (a, b) {
+    if (a.permanent !== b.permanent) return a.permanent ? -1 : 1;   // 상설 전시가 먼저
+    return (a.start || '') < (b.start || '') ? 1 : -1;
+  });
   var by = { now: [], next: [], past: [] };
   all.forEach(function (ex) { by[u.showState(ex)].push(ex); });
   by.next.reverse(); // 가까운 순서
@@ -15,9 +18,9 @@
     return '<article class="show reveal">' +
       '<div class="show-visual">' + u.frame(ex.image, ex.title, 'tall') + '</div>' +
       '<div class="show-body">' +
-        '<p class="show-meta">' + u.rangeLabel(ex.start, ex.end) + '</p>' +
+        '<p class="show-meta">' + u.showWhen(ex) + '</p>' +
         '<h3 class="show-title">' + u.esc(ex.title) + '</h3>' +
-        '<p class="show-artist">' + u.esc(ex.artist) + '</p>' +
+        (ex.artist ? '<p class="show-artist">' + u.esc(ex.artist) + '</p>' : '') +
         '<p class="show-text">' + u.esc(ex.text || ex.summary) + '</p>' +
         '<div class="show-actions">' +
           '<a class="btn" href="about.html#visit">관람 안내</a>' +
@@ -32,15 +35,16 @@
     $('next').hidden = false;
     $('galNext').innerHTML = by.next.map(function (ex) {
       return '<li>' +
-        '<span class="showlist-date">' + ex.start.slice(0, 7).replace('-', '. ') + '</span>' +
+        '<span class="showlist-date">' + (ex.when ? ex.when.replace(/\s*예정$/, '') : ex.start.slice(0, 7).replace('-', '. ')) + '</span>' +
         '<span class="showlist-title">' + u.esc(ex.title) + '</span>' +
-        '<span class="showlist-artist">' + u.esc(ex.artist) + '</span>' +
+        '<span class="showlist-artist">' + u.esc(ex.artist || ex.summary || '') + '</span>' +
         '<span class="showlist-state">예정</span>' +
       '</li>';
     }).join('');
   }
 
-  /* 지난 전시 아카이브 --------------------------------------------- */
+  /* 지난 전시 아카이브 (지난 전시가 있을 때만 보임) ---------------- */
+  $('archive').hidden = !by.past.length;
   var years = [];
   by.past.forEach(function (ex) {
     var y = ex.start.slice(0, 4);
@@ -59,7 +63,7 @@
       return '<li class="archive-item reveal">' +
         '<button type="button" data-show="' + u.esc(ex.id) + '">' +
           u.frame(ex.image, ex.title) +
-          '<span class="archive-date">' + u.rangeLabel(ex.start, ex.end) + '</span>' +
+          '<span class="archive-date">' + u.showWhen(ex) + '</span>' +
           '<span class="archive-title">' + u.esc(ex.title) + '</span>' +
           '<span class="archive-artist">' + u.esc(ex.artist) + '</span>' +
         '</button>' +
@@ -85,7 +89,7 @@
     if (!ex) return;
     $('galModalBody').innerHTML =
       u.frame(ex.image, ex.title, 'wide') +
-      '<p class="show-meta">' + u.rangeLabel(ex.start, ex.end) + '</p>' +
+      '<p class="show-meta">' + u.showWhen(ex) + '</p>' +
       '<h2 class="modal-title" id="galModalTitle">' + u.esc(ex.title) + '</h2>' +
       '<p class="show-artist">' + u.esc(ex.artist) + '</p>' +
       '<p class="show-text">' + u.esc(ex.text || ex.summary) + '</p>';

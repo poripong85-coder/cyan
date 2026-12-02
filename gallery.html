@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>시안 갤러리 — 시안.</title>
-<meta name="description" content="시안 갤러리의 지금 걸린 전시와 지난 전시 기록.">
+<meta name="description" content="시안 갤러리 — 시안과 킨요민의 도자기 상설 전시, 2027년 3월 첫 기획 전시 「종수와 혜경」.">
 <meta name="theme-color" content="#FCF7EC">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="시안 갤러리 — 시안.">
-<meta property="og:description" content="시안 갤러리의 지금 걸린 전시와 지난 전시 기록.">
+<meta property="og:description" content="시안 갤러리 — 시안과 킨요민의 도자기 상설 전시, 2027년 3월 첫 기획 전시 「종수와 혜경」.">
 <meta property="og:site_name" content="시안.">
 <meta property="og:url" content="https://poripong85-coder.github.io/cyan/gallery.html">
 <!-- 공유 이미지: 주소는 실제 홈페이지 주소로 (개인 도메인을 쓰면 여기도 바꿔 주세요) -->
@@ -53,7 +53,7 @@
   <div class="opener-text">
     <h1 class="opener-title">시안 갤러리</h1>
     <!-- ✏️ 첫 문장 -->
-    <p class="opener-epigraph">일층과 이층이 30도의 각도를 이루며 마당을 안아줍니다.<br>벽돌 아치와 달 조명 아래, 한 번에 한 사람의 작업을 겁니다.</p>
+    <p class="opener-epigraph">일층과 이층이 30도의 각도를 이루며 마당을 안아줍니다.<br>벽돌 아치와 달 조명 아래, 시안과 킨요민의 도자기를 늘 전시합니다.</p>
   </div>
   <svg class="opener-scene" viewBox="0 0 1200 380" role="img" aria-label="하얀 네모 갤러리 건물 그림"><defs><pattern id="brick" width="18" height="10" patternUnits="userSpaceOnUse">
   <rect width="18" height="10" fill="#E5603F"/>
@@ -123,25 +123,24 @@
 <!-- 전시는 data.js → exhibitions 에서 날짜에 따라 자동으로 나뉩니다 -->
 <div class="cols cols--2">
 
-<div class="col-stack">
-  <section class="page" id="now">
-    <h2 class="sect-title">지금 걸린 전시</h2>
-    <div id="galNow"></div>
-  </section>
+<section class="page" id="now">
+  <h2 class="sect-title">지금 걸린 전시</h2>
+  <div id="galNow"></div>
+</section>
 
-  <section class="page" id="next" hidden>
-    <h2 class="sect-title">다음 전시</h2>
-    <ul class="showlist" id="galNext"></ul>
-  </section>
+<section class="page" id="next" hidden>
+  <h2 class="sect-title">다음 전시</h2>
+  <ul class="showlist" id="galNext"></ul>
+</section>
+
 </div>
 
-<section class="page" id="archive">
+<!-- 지난 전시: 끝난 전시가 생기면 나타납니다 -->
+<section class="page" id="archive" hidden>
   <h2 class="sect-title">지난 전시</h2>
   <div class="tabs" id="galYears" role="tablist" aria-label="연도"></div>
   <ul class="archive" id="galArchive"></ul>
 </section>
-
-</div>
 
 </main>
 

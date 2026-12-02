@@ -58,10 +58,18 @@
 
   /* 전시 상태: 'now' | 'next' | 'past' */
   util.showState = function (ex) {
+    if (ex.permanent) return 'now';
     var t = util.iso(util.today());
-    if (ex.end < t) return 'past';
-    if (ex.start > t) return 'next';
+    if (ex.start && ex.start > t) return 'next';
+    if (ex.end && ex.end < t) return 'past';
     return 'now';
+  };
+
+  /* 전시 날짜 글: 상설 · 'when' · 기간 */
+  util.showWhen = function (ex) {
+    if (ex.permanent) return '상설 전시';
+    if (ex.when) return ex.when;
+    return ex.end ? util.rangeLabel(ex.start, ex.end) : util.dateLabel(ex.start, false) + ' —';
   };
 
   /* 사진 (data.js 에 사진 경로가 있을 때만 보여줌) */
