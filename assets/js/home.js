@@ -1,11 +1,11 @@
-/* CYAN — 홈: 귤 → 시안의 글 (data.js 에서 자동) */
+/* CYAN — 홈: 귤 → 귤껍질 작가 (data.js 에서 자동) */
 (function () {
   'use strict';
 
   var C = window.CYAN, u = C.util, d = C.data;
   var $ = function (id) { return document.getElementById(id); };
 
-  /* 귤 → 시안의 글 (브런치 · 쓴 글 · 뉴스레터) ------------------- */
+  /* 귤 → 귤껍질 작가 (브런치 · 쓴 글 · 뉴스레터) ------------------- */
   var site = d.site || {};
   var letters = u.dialog($('lettersModal'));
   var openLetters = function (e) { if (e) e.preventDefault(); letters.open(); };
@@ -51,4 +51,31 @@
     });
   });
 
+  /* 낮 · 해질녘 · 밤, 그리고 계절 ------------------------------ */
+  /* 보는 사람의 시계로 정해집니다. 미리 보기: index.html?time=night&season=spring */
+  var scene = document.querySelector('.scene--bands');
+  if (scene) {
+    var SUNSET = { spring: 18.5, summer: 19.5, autumn: 17.5, winter: 17 };   // 해 지는 시각 (대략)
+    var SUNRISE = { spring: 6, summer: 5.5, autumn: 6.5, winter: 7.5 };
+    var q = new URLSearchParams(location.search);
+    var arts = scene.querySelectorAll('.art');
+    var lights = scene.querySelectorAll('.lights');
+
+    var mood = function () {
+      var now = new Date(), m = now.getMonth() + 1, h = now.getHours() + now.getMinutes() / 60;
+      var season = q.get('season') || (m >= 3 && m <= 5 ? 'spring' : m >= 6 && m <= 8 ? 'summer' : m >= 9 && m <= 11 ? 'autumn' : 'winter');
+      var set = SUNSET[season] || 18, rise = SUNRISE[season] || 6.5;
+      var time = q.get('time') ||
+        (h >= set - 1 && h < set + 0.5 ? 'dusk' : (h >= set + 0.5 || h < rise) ? 'night' : 'day');
+      scene.setAttribute('data-time', time);
+      scene.setAttribute('data-season', season);
+      var f = time === 'day' ? 'url(#pastel)' : 'url(#pastel-' + time + ')';
+      Array.prototype.forEach.call(arts, function (g) {
+        if (!g.closest('#tangerine')) g.setAttribute('filter', f);   // 귤은 밤에도 등불처럼 밝게
+      });
+      Array.prototype.forEach.call(lights, function (g) { g.setAttribute('filter', time === 'day' ? 'url(#pastel)' : 'url(#glow)'); });
+    };
+    mood();
+    setInterval(mood, 5 * 60 * 1000);   // 열어 둔 채로 해가 지면 바뀜
+  }
 })();

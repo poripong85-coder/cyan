@@ -28,9 +28,9 @@ window.CYAN.data = {
        비워두면 방문자의 메일 앱이 열리고 위 email 로 신청 내용이 채워집니다. */
     formEndpoint: '',
 
-    /* ✏️ 홈의 귤을 누르면 열리는 '시안의 글' */
+    /* ✏️ 홈의 귤을 누르면 열리는 '귤껍질 작가' */
     brunch: '',          // 브런치 프로필 주소 (예: 'https://brunch.co.kr/@아이디')
-    brunchBooks: [       // 브런치북 — '시안의 글' 창에 버튼으로 보입니다
+    brunchBooks: [       // 브런치북 — '귤껍질 작가' 창에 버튼으로 보입니다
       { title: '엄마의 집짓기',   url: 'https://brunch.co.kr/brunchbook/cyan' },
       { title: '엄마의 집짓기 2', url: 'https://brunch.co.kr/brunchbook/cyan2' }
     ],
@@ -245,7 +245,7 @@ window.CYAN.data = {
     freeOver: 50000        // 이 금액 이상이면 무료 배송
   },
 
-  /* ✏️ 내가 쓴 글 (홈의 귤 → '시안의 글') — 최근 글을 위에 적으세요. 비워두면 이 칸은 숨겨집니다.
+  /* ✏️ 내가 쓴 글 (홈의 귤 → '귤껍질 작가') — 최근 글을 위에 적으세요. 비워두면 이 칸은 숨겨집니다.
      예) { title: '글 제목', date: '2026-11-20', url: 'https://brunch.co.kr/@아이디/12', summary: '한 줄 소개' }, */
   writings: [
   ],

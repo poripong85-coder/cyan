@@ -109,6 +109,49 @@ button, input, textarea{ font-family:inherit; }
 .scene a.band-head:hover text.band-title, .scene a.band-head:focus-visible text.band-title{ fill:#D2553B; }
 .scene a.band-head:hover text.band-sub{ fill:#7A6B5C; }
 
+/* ── 홈 그림: 낮 · 해질녘 · 밤, 계절 ──────────────────────── */
+/* svg 의 data-time(day · dusk · night) · data-season(spring · summer · autumn · winter) 은 home.js 가 정합니다 */
+.scene .only-night, .scene .only-dusk, .scene .fx, .scene .lights{ display:none; }
+
+/* 계절: 낮 하늘 · 땅 */
+.scene[data-season="spring"] .sky{ fill:#FDEFD9; }
+.scene[data-season="spring"] .ground{ fill:#BFE3A0; }
+.scene[data-season="summer"] .sky{ fill:#FBEFC8; }
+.scene[data-season="summer"] .ground{ fill:#A6D888; }
+.scene[data-season="autumn"] .sky{ fill:#FBE8C4; }
+.scene[data-season="autumn"] .ground{ fill:#DDC783; }
+.scene[data-season="winter"] .sky{ fill:#DCE8F0; }
+.scene[data-season="winter"] .ground{ fill:#FAFAF6; }
+.scene[data-season="winter"] .roof{ fill:#FCFCFD; }       /* 눈 덮인 지붕 */
+
+.scene[data-season="spring"] .fx-spring,
+.scene[data-season="autumn"] .fx-autumn,
+.scene[data-season="winter"] .fx-winter{ display:inline; }
+.scene .fx-autumn path:nth-child(3n){ fill:#E5603F; }
+.scene .fx-autumn path:nth-child(3n+1){ fill:#F0A23A; }
+.scene .fx-autumn path:nth-child(3n+2){ fill:#C98B4B; }
+.scene[data-season="summer"][data-time="night"] .fx-summer{ display:inline; }   /* 여름밤 반딧불 */
+.scene .fx-winter{ opacity:.9; }
+.scene[data-time="night"] .fx-spring{ opacity:.6; }
+
+/* 해질녘: 노을 하늘 · 낮은 해 · 창가에 드는 햇살 */
+.scene[data-time="dusk"] .sky{ fill:url(#skyDusk); }
+.scene[data-time="dusk"] .only-dusk{ display:inline; }
+.scene .dusk-sun{ fill:#F59A5B; opacity:.85; }
+.scene[data-time="dusk"] .shade{ fill:#F08A4B; opacity:.14; }
+.scene[data-time="dusk"] .lights{ display:inline; }
+.scene[data-time="dusk"] .win{ fill:#FFBE5C; }
+
+/* 밤: 남색 하늘 · 달과 별 · 불 켜진 창 */
+.scene[data-time="night"] .sky{ fill:url(#skyNight); }
+.scene[data-time="night"] .only-night{ display:inline; }
+.scene[data-time="night"] .moon-cut{ fill:#232F58; }
+.scene[data-time="night"] .shade{ fill:#1C2648; opacity:.5; }
+.scene[data-time="night"] .lights{ display:inline; }
+.scene[data-time="night"] .win{ fill:#FFE38C; }
+.scene[data-time="night"] text.small{ fill:#F6EEDA; }
+.scene[data-time="night"][data-season="winter"] .ground{ fill:#DDE2EA; }
+
 /* 귤 창 버튼 · 고맙습니다 문장 */
 .hp-btn{
   justify-self:start; border:0; cursor:pointer; padding:8px 22px; border-radius:999px;
