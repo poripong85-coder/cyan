@@ -7,7 +7,7 @@
    ============================================================ */
 
 :root{
-  --desk:   #CDA87F;   /* 바탕 — 액자 나무색 */
+  --desk:   #E7CDA6;   /* 바탕 — 밝은 원목 액자색 */
   --paper:  #FFFEF9;   /* 카드 */
   --tint:   #FAF0DE;   /* 입력 칸 · 옅은 면 */
   --line:   #EEDEC2;   /* 카드 테두리 */
@@ -35,7 +35,8 @@ html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
 
 body{
   margin:0;
-  background:var(--desk);
+  background-color:var(--desk);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .09' numOctaves='3' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .38 0 0 0 0 .2 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");   /* 옅은 나뭇결 */
   color:var(--ink);
   font-family:var(--serif);
   font-size:15.5px;
@@ -228,8 +229,8 @@ button, input, textarea{ font-family:inherit; }
 /* 시안 소개: 파란 바탕에 흰 CYAN 로고 */
 .opener--brand{ display:block; }
 .opener-brand{ display:flex; justify-content:center; padding:4px 16px 0; }
-.brand-svg{ display:block; height:clamp(140px,15vw,180px); max-width:100%; width:auto; overflow:visible; }
-.brand-svg text.brand-slogan{ font-family:var(--pen); font-size:38px; fill:#3463B4; }
+.brand-svg{ display:block; height:clamp(110px,11vw,134px); max-width:100%; width:auto; overflow:visible; }
+.brand-svg text.brand-slogan{ font-family:var(--pen); font-size:30px; fill:#3463B4; }
 .brand-svg text.brand-sub{ font-family:var(--serif); font-size:17px; fill:#4F4034; }
 
 /* 한 화면에 나란히 놓는 카드 */
