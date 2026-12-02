@@ -95,7 +95,8 @@ python3 -m http.server 8000
 `assets/img/favicon.png`(브라우저 탭) · `apple-touch-icon.png`(휴대폰 홈 화면) · 루트의 `favicon.ico`는 크레용 벽돌집 아이콘입니다.
 
 `assets/img/share.jpg`는 카카오톡 · 인스타그램 DM · 문자 등으로 링크를 보낼 때 보이는 **공유 이미지**(1200×630)입니다.
-모든 페이지의 `og:image`가 `https://poripong85-coder.github.io/cyan/assets/img/share.jpg`를 가리키니, 개인 도메인을 쓰게 되면 이 주소와 `og:url`도 함께 바꿔 주세요.
+모든 페이지의 `og:image`는 페이지 옆의 `assets/img/share.jpg`를 가리킵니다. 어느 주소에 올려도 그 주소 기준으로 찾습니다.
+주소(GitHub Pages나 개인 도메인)가 정해지면 `https://…/assets/img/share.jpg`처럼 전체 주소로 바꾸면 페이스북 등 더 많은 곳에서 확실하게 보입니다.
 
 ## 색과 글꼴
 
