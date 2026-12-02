@@ -103,6 +103,7 @@ button, input, textarea{ font-family:inherit; }
 .scene a:hover .art, .scene a:focus-visible .art{ transform:translateY(-6px) rotate(-1.5deg); }
 .scene a:hover text, .scene a:focus-visible text{ fill:#D2553B; }
 .scene a:focus-visible .tag rect{ stroke:#D2553B; stroke-width:2; }
+.scene .tag--main text{ font-size:28px; }
 .scene text.band-title{ font-size:40px; fill:#3D342C; }
 .scene text.band-sub{ font-family:var(--serif); font-size:17px; fill:#7A6B5C; }
 .scene a.band-head:hover text.band-title, .scene a.band-head:focus-visible text.band-title{ fill:#D2553B; }
@@ -134,6 +135,7 @@ button, input, textarea{ font-family:inherit; }
 @media (max-width:600px){
   .scene text{ font-size:28px; }
   .scene text.small{ font-size:26px; }
+  .scene .tag--main text{ font-size:34px; }
   .scene text.band-title{ font-size:54px; }
   .scene text.band-sub{ font-size:24px; }
 }
