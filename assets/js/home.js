@@ -78,4 +78,22 @@
     mood();
     setInterval(mood, 5 * 60 * 1000);   // 열어 둔 채로 해가 지면 바뀜
   }
+  /* 그림 속 이름표: 글자 폭에 맞춰 둥근 바탕을 다시 재고, 글자가 가운데 오게 */
+  var fitTags = function () {
+    Array.prototype.forEach.call(document.querySelectorAll('.scene .tag'), function (g) {
+      var t = g.querySelector('text'), r = g.querySelector('rect');
+      if (!t || !r) return;
+      var fs = parseFloat(getComputedStyle(t).fontSize) || 22;
+      var w = t.getComputedTextLength() + fs * 1.3, h = fs * 1.55;
+      var cx = +t.getAttribute('x'), cy = +t.getAttribute('y');
+      r.setAttribute('x', (cx - w / 2).toFixed(1)); r.setAttribute('width', w.toFixed(1));
+      var lift = fs * 0.09;   // 하이멜로디는 글자가 살짝 위에 앉아서 바탕을 그만큼 올림
+      r.setAttribute('y', (cy - h / 2 - lift).toFixed(1)); r.setAttribute('height', h.toFixed(1));
+      r.setAttribute('rx', (h / 2).toFixed(1));
+    });
+  };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTags);
+  fitTags();
+  var fitTimer;
+  window.addEventListener('resize', function () { clearTimeout(fitTimer); fitTimer = setTimeout(fitTags, 150); });
 })();
