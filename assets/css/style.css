@@ -226,12 +226,11 @@ button, input, textarea{ font-family:inherit; }
 .opener-epigraph{ margin-top:12px; font-size:14.5px; line-height:1.8; color:#4F4034; }
 
 /* 시안 소개: 파란 바탕에 흰 CYAN 로고 */
-.opener--brand{ display:block; position:relative; }
-.opener--brand .opener-scene{ height:clamp(150px,15vw,190px); }
-.opener-brand{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:8px 16px; }
-.brand-svg{ height:100%; max-width:100%; width:auto; overflow:visible; }
-.brand-svg text.brand-slogan{ font-family:var(--pen); font-size:40px; fill:#fff; }
-.brand-svg text.brand-sub{ font-family:var(--serif); font-size:17px; fill:#7A6B5C; }
+.opener--brand{ display:block; }
+.opener-brand{ display:flex; justify-content:center; padding:4px 16px 0; }
+.brand-svg{ display:block; height:clamp(140px,15vw,180px); max-width:100%; width:auto; overflow:visible; }
+.brand-svg text.brand-slogan{ font-family:var(--pen); font-size:38px; fill:#3463B4; }
+.brand-svg text.brand-sub{ font-family:var(--serif); font-size:17px; fill:#4F4034; }
 
 /* 한 화면에 나란히 놓는 카드 */
 .cols{ display:grid; gap:clamp(12px,1.6vw,18px); margin-top:clamp(14px,2vw,20px); align-items:start; }
@@ -248,9 +247,9 @@ button, input, textarea{ font-family:inherit; }
 .duo-art{ display:grid; grid-template-columns:1.35fr 1fr; gap:10px; align-items:end; margin-bottom:12px; }
 .duo-art figure{ margin:0; }
 .duo-art .plate-art{ display:block; width:100%; height:auto; }
-/* 두 채의 집: 카드 전체를 하늘색으로 — 하얀 갤러리가 또렷하게 */
-.page#buildings{ background:#DCEAF3; box-shadow:0 0 0 2.5px #C3D9E8 inset; }
-.page#buildings .mini-list li{ color:#4E5A66; }
+/* 두 채의 집: 카드 없이 바탕 위에 바로 */
+.page#buildings{ background:transparent; box-shadow:none; }
+.page#buildings .mini-list li, .page#buildings .duo-art figcaption{ color:#4F4034; }
 .duo-art figcaption{ margin-top:4px; text-align:center; font-family:var(--pen); font-size:15px; color:var(--ink-2); }
 .mini-list li{ font-size:13.5px; line-height:1.7; color:var(--ink-2); }
 .mini-list li + li{ margin-top:6px; }
