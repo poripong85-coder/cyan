@@ -108,31 +108,8 @@ button, input, textarea{ font-family:inherit; }
 .scene a.band-head:hover text.band-title, .scene a.band-head:focus-visible text.band-title{ fill:#D2553B; }
 .scene a.band-head:hover text.band-sub{ fill:#7A6B5C; }
 
-/* 아래: 방명록 + 계절 사진 */
-.hp-bottom{ display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,28%); gap:clamp(12px,2vw,20px); margin-top:clamp(14px,2vw,20px); animation:rise 1s var(--ease) .15s both; }
-.hp-guest{
-  display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,34%);
-  background:#FFFEF9; border-radius:14px; box-shadow:0 0 0 2.5px #EEDEC2 inset;
-}
-.hp-notes{ padding:22px 26px 26px; min-width:0; }
-.hp-write{ padding:22px 24px 24px; border-left:2px dashed #EEDEC2; }
-.hp-h{ font-family:var(--pen); font-size:23px; line-height:1.1; color:#3D342C; margin-bottom:14px; }
-.hp-h--sm{ font-size:19px; margin-bottom:6px; }
-
-.notes{ display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:12px; }
-.note{ padding:14px 16px; border-radius:10px; background:#FBF0CF; min-height:110px; display:flex; flex-direction:column; justify-content:space-between; }
-.note--1{ background:#E6F2DA; } .note--2{ background:#F9E3D9; }
-.note:nth-child(odd){ transform:rotate(-.8deg); } .note:nth-child(even){ transform:rotate(.7deg); }
-.note-text{ font-size:14.5px; line-height:1.7; color:#4A3E34; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
-.note-by{ margin-top:8px; font-family:var(--pen); font-size:18px; color:#A08A72; }
-.note--empty{ grid-column:1 / -1; background:transparent; border:2px dashed #EEDEC2; transform:none !important; justify-content:center; align-items:center; text-align:center; font-size:14.5px; line-height:1.8; color:#A08A72; }
-
-.hp-write .guest-form{ display:grid; gap:12px; margin-top:4px; }
-.hp-write .field label{ font-size:12.5px; color:#A08A72; }
-.hp-write .field input:not([type="checkbox"]), .hp-write .field textarea{
-  padding:8px 10px; border:0; border-radius:8px; background:#FAF0DE; font-size:14.5px; background-image:none;
-}
-.hp-write .field input:focus, .hp-write .field textarea:focus{ box-shadow:0 0 0 2px #E96A4E55; }
+/* 아래: 계절 사진 (넓은 띠) */
+.hp-bottom{ margin-top:clamp(12px,1.6vw,16px); animation:rise 1s var(--ease) .15s both; }
 .hp-btn{
   justify-self:start; border:0; cursor:pointer; padding:8px 22px; border-radius:999px;
   background:#E96A4E; color:#fff; font-family:var(--pen); font-size:17px; line-height:1.2;
@@ -140,10 +117,10 @@ button, input, textarea{ font-family:inherit; }
 }
 .hp-btn:hover{ background:#D2553B; transform:translateY(-2px); }
 .hp-btn:disabled{ background:#EBD9BE; cursor:default; transform:none; }
-.hp-write .guest-thanks{ font-size:14.5px; line-height:1.8; color:#7A6B5C; margin-top:8px; }
+.guest-thanks{ font-size:14.5px; line-height:1.8; color:#7A6B5C; margin-top:8px; }
 
 .hp-season{
-  position:relative; margin:0; border-radius:14px; overflow:hidden; min-height:220px;
+  position:relative; margin:0; border-radius:14px; overflow:hidden; min-height:180px;
   background:#F7E8DA; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
 }
 .hp-season img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
@@ -152,12 +129,9 @@ button, input, textarea{ font-family:inherit; }
 .hp-season small{ font-size:12.5px; color:#C49A80; margin-top:4px; }
 
 @media (max-width:860px){
-  .hp-bottom{ grid-template-columns:1fr; }
-  .hp-season{ min-height:200px; }
+  .hp-season{ min-height:150px; }
 }
 @media (max-width:600px){
-  .hp-guest{ grid-template-columns:1fr; }
-  .hp-write{ border-left:0; border-top:2px dashed #EEDEC2; }
   .scene text{ font-size:28px; }
   .scene text.small{ font-size:26px; }
   .scene text.band-title{ font-size:54px; }
