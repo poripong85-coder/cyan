@@ -103,6 +103,10 @@ button, input, textarea{ font-family:inherit; }
 .scene a:hover .art, .scene a:focus-visible .art{ transform:translateY(-6px) rotate(-1.5deg); }
 .scene a:hover text, .scene a:focus-visible text{ fill:#D2553B; }
 .scene a:focus-visible .tag rect{ stroke:#D2553B; stroke-width:2; }
+.scene text.band-title{ font-size:40px; fill:#3D342C; }
+.scene text.band-sub{ font-family:var(--serif); font-size:17px; fill:#7A6B5C; }
+.scene a.band-head:hover text.band-title, .scene a.band-head:focus-visible text.band-title{ fill:#D2553B; }
+.scene a.band-head:hover text.band-sub{ fill:#7A6B5C; }
 
 /* 아래: 방명록 + 계절 사진 */
 .hp-bottom{ display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,28%); gap:clamp(12px,2vw,20px); margin-top:clamp(14px,2vw,20px); animation:rise 1s var(--ease) .15s both; }
@@ -156,6 +160,8 @@ button, input, textarea{ font-family:inherit; }
   .hp-write{ border-left:0; border-top:2px dashed #EEDEC2; }
   .scene text{ font-size:28px; }
   .scene text.small{ font-size:26px; }
+  .scene text.band-title{ font-size:54px; }
+  .scene text.band-sub{ font-size:24px; }
 }
 
 /* 귤 → 시안의 글 */
