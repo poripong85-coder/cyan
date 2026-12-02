@@ -5,8 +5,8 @@
 빌드 도구 없이 HTML·CSS·JS 파일만으로 동작합니다.
 
 ```
-index.html       홈 — 크레용 그림 2단: 위 시안북스테이(집 · 귤 '시안의 글' · 자동차 '오시는 길'), 아래 시안 갤러리 & 공방(갤러리 · 전시 · 도자기) · 계절 사진
-about.html       시안 소개 — 두 채의 집 · 이 집이 실린 곳(EBS · 브런치북) · 오시는 길
+index.html       홈 — 크레용 그림 2단: 위 시안북스테이(집 · 귤 '시안의 글' · 자동차 '오시는 길'), 아래 시안 갤러리 & 공방(갤러리 · 전시 · 도자기)
+about.html       시안 소개 — 두 채의 집 · 이 집이 실린 곳(EBS · 브런치북) · 오시는 길 · 시안의 사계절
 stay.html        시안북스테이 — 1 · 2층 독채 소개 · 예약 링크(네이버 예약 · 에어비앤비 · 스테이폴리오) · 머무는 법
 workshop.html    시안 공방 — 수업 · 수업 신청(회차, 인원)
 gallery.html     시안 갤러리 — 지금 걸린 전시 · 다음 전시 · 지난 전시(연도별)
@@ -14,7 +14,7 @@ shop.html        시안 숍 — 제작 시리즈 목록 · 장바구니 · 주�
 
 assets/js/data.js       ✏️ 방·수업·전시·시리즈·제품 내용 (대부분 여기만 고치면 됩니다)
 assets/js/main.js       공통 (머리말, 차례 펼치기, 장바구니 저장, 신청서 보내기)
-assets/js/home.js / stay.js / workshop.js / gallery.js / shop.js   페이지별 동작
+assets/js/home.js / about.js / stay.js / workshop.js / gallery.js / shop.js   페이지별 동작
 assets/css/style.css    디자인
 assets/img/book/        펜 드로잉 (drawing 전체 · house · gallery · favicon)
 ```
@@ -43,7 +43,7 @@ python3 -m http.server 8000
 | `site.brunchBooks` | '시안의 글' 창의 브런치북 버튼 (『엄마의 집짓기』 1 · 2) |
 | `site.brunch`, `site.newsletterUrl` | 홈의 귤 → '시안의 글' 창에 보일 브런치 주소 · 뉴스레터 구독 페이지 (비워두면 구독 신청이 메일로 옴) |
 | `writings` | '시안의 글' 창에 보일 내가 쓴 글 목록 (제목 · 날짜 · 링크 · 한 줄 소개). 비워두면 그 칸은 숨겨집니다 |
-| `seasons` | 계절별 사진 — 오늘 날짜의 계절 사진이 홈에 자동으로 보입니다 |
+| `seasons` | 시안 소개의 '시안의 사계절' 사진 (봄 · 여름 · 가을 · 겨울). 지금 계절 칸에 '지금' 표시가 붙습니다 |
 
 사진은 비워두면 아무것도 보이지 않고, `assets/img/`에 넣고 `image: 'assets/img/room-01.jpg'`처럼 경로를 적으면 그때만 나타납니다.
 

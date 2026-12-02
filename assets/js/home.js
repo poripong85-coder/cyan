@@ -1,4 +1,4 @@
-/* CYAN — 홈: 귤 → 시안의 글 · 계절 사진 (data.js 에서 자동) */
+/* CYAN — 홈: 귤 → 시안의 글 (data.js 에서 자동) */
 (function () {
   'use strict';
 
@@ -51,11 +51,4 @@
     });
   });
 
-  /* 계절별 사진 -------------------------------------------------- */
-  var m = new Date().getMonth() + 1;
-  var key = m >= 3 && m <= 5 ? 'spring' : m >= 6 && m <= 8 ? 'summer' : m >= 9 && m <= 11 ? 'autumn' : 'winter';
-  var s = (d.seasons || {})[key] || {};
-  $('season').innerHTML = s.image
-    ? '<img src="' + u.esc(s.image) + '" alt="' + u.esc(s.caption || '') + '"><figcaption>' + u.esc(s.caption || '') + '</figcaption>'
-    : '<span class="hp-season-cap">' + u.esc(s.caption || '계절의 시안') + '</span><small>사진을 준비하고 있어요</small>';
 })();
