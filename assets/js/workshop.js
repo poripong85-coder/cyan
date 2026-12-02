@@ -75,7 +75,6 @@
     '</article>';
   }).join('');
 
-  $('wsNotice').innerHTML = (W.notice || []).map(function (t) { return '<li>' + u.esc(t) + '</li>'; }).join('');
 
   /* 클래스 고르기 -------------------------------------------------- */
   $('wsPick').innerHTML = W.classes.map(function (c, i) {
