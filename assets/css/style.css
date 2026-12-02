@@ -228,10 +228,10 @@ button, input, textarea{ font-family:inherit; }
 /* 시안 소개: 파란 바탕에 흰 CYAN 로고 */
 .opener--brand{ display:block; position:relative; }
 .opener--brand .opener-scene{ height:clamp(150px,15vw,190px); }
-.opener-brand{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#fff; padding:0 16px; }
-.brand-logo img{ width:clamp(110px,13vw,160px); height:auto; }
-.brand-slogan{ margin-top:8px; font-family:var(--pen); font-size:clamp(17px,1.8vw,21px); line-height:1.2; }
-.brand-sub{ margin-top:4px; font-size:12.5px; opacity:.85; }
+.opener-brand{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:8px 16px; }
+.brand-svg{ height:100%; max-width:100%; width:auto; overflow:visible; }
+.brand-svg text.brand-slogan{ font-family:var(--pen); font-size:40px; fill:#fff; }
+.brand-svg text.brand-sub{ font-family:var(--serif); font-size:17px; fill:#fff; opacity:.88; }
 
 /* 한 화면에 나란히 놓는 카드 */
 .cols{ display:grid; gap:clamp(12px,1.6vw,18px); margin-top:clamp(14px,2vw,20px); align-items:start; }
@@ -247,11 +247,10 @@ button, input, textarea{ font-family:inherit; }
 
 .duo-art{ display:grid; grid-template-columns:1.35fr 1fr; gap:10px; align-items:end; margin-bottom:12px; }
 .duo-art figure{ margin:0; }
-.duo-art .plate-art{
-  display:block; width:100%; height:auto; box-sizing:border-box;
-  padding:12px 12px 12px; border-radius:12px;
-  background:linear-gradient(to bottom, #DCEAF2 0, #EAF2F3 calc(100% - 16px), #B9DEA2 calc(100% - 16px));   /* 하늘 · 풀밭 */
-}
+.duo-art .plate-art{ display:block; width:100%; height:auto; }
+/* 두 채의 집: 카드 전체를 하늘색으로 — 하얀 갤러리가 또렷하게 */
+.page#buildings{ background:#DCEAF3; box-shadow:0 0 0 2.5px #C3D9E8 inset; }
+.page#buildings .mini-list li{ color:#4E5A66; }
 .duo-art figcaption{ margin-top:4px; text-align:center; font-family:var(--pen); font-size:15px; color:var(--ink-2); }
 .mini-list li{ font-size:13.5px; line-height:1.7; color:var(--ink-2); }
 .mini-list li + li{ margin-top:6px; }
@@ -265,9 +264,10 @@ button, input, textarea{ font-family:inherit; }
 .press-links .press-title{ margin:0; font-family:var(--pen); font-size:19px; line-height:1.3; }
 .press-links .press-sub{ font-size:12.5px; color:var(--ink-2); }
 
-.rooms.rooms--grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; max-width:none; }
+.rooms.rooms--grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; max-width:none; }
 .rooms--grid .room, .rooms--grid .room:first-child{ padding:18px 20px; border:0; border-radius:12px; background:var(--tint); }
 .rooms--grid .room-meta{ margin-top:10px; }
+.now-chip{ display:inline-block; padding:0 8px; border-radius:999px; background:var(--accent); color:#fff; font-family:var(--pen); font-size:13px; line-height:1.6; vertical-align:1px; }
 .rooms--grid .show-actions{ margin-top:12px; }
 .cols .room{ padding:0; border:0; }
 .cols .booking-links{ grid-template-columns:1fr; }

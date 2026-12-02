@@ -69,54 +69,34 @@ window.CYAN.data = {
 
   /* ✏️ 시안 공방 클래스 ------------------------------------------ */
   workshop: {
-    weeksAhead: 6,         // 몇 주 뒤 일정까지 보여줄지
+    weeksAhead: 6,         // 몇 주 뒤 일정까지 보여줄지 (정원은 따로 두지 않습니다)
 
     classes: [
       {
-        id: 'ceramic',
-        name: '생활 도자기',
-        en: 'Ceramics',
+        id: 'handbuilding',
+        name: '핸드빌딩 도자기',
+        en: 'Hand-building Ceramics',
         image: '',
         duration: '2시간',
         price: 55000,
-        capacity: 6,
-        level: '처음이어도 괜찮아요',
-        summary: '손으로 빚는 컵과 접시. 굽고 나면 3주 뒤 택배 또는 방문 수령합니다.',
-        includes: ['흙 · 유약 · 소성비', '완성품 2점', '차 한 잔'],
+        summary: '물레 없이 손으로 흙을 주무르고 쌓아 올려, 나만의 그릇을 빚습니다.',
         /* 반복 일정: days(0=일 … 6=토) 요일마다 times 시간에 열립니다. */
         schedule: { days: [6], times: ['11:00', '15:00'] },
         extra: [],         // 반복 일정 외에 추가로 여는 회차 'YYYY-MM-DD HH:MM'
-        soldOut: ['2026-11-21 11:00'],  // 마감된 회차
+        soldOut: [],       // 마감된 회차
         off: []            // 쉬는 회차
       },
       {
-        id: 'drawing',
-        name: '숲 그림',
-        en: 'Drawing',
+        id: 'mobile',
+        name: '도자기 모빌 만들기',
+        en: 'Ceramic Mobile',
         image: '',
         duration: '2시간 30분',
         price: 68000,
-        capacity: 4,
-        level: '처음이어도 괜찮아요',
-        summary: '테라스에 앉아 호두마을의 숲을 크레용과 물감으로 그립니다. 그림을 못 그려도 괜찮아요.',
-        includes: ['재료 일체', '액자 1개', '차 한 잔'],
+        summary: '흙으로 작은 조각을 빚어 굽고, 실에 꿰어 모빌로 완성합니다. 계절마다 모양이 바뀌어요.',
+        /* ✏️ 계절 모양 — 지금 계절 모양에 '지금' 표시가 붙습니다. 여름 · 가을 모양이 생기면 summer · autumn 을 더하세요. */
+        seasons: { winter: '눈사람 · 눈송이', spring: '벚꽃잎' },
         schedule: { days: [0], times: ['14:00'] },
-        extra: [],
-        soldOut: [],
-        off: []
-      },
-      {
-        id: 'sewing',
-        name: '소창 소잉',
-        en: 'Sewing',
-        image: '',
-        duration: '1시간 30분',
-        price: 42000,
-        capacity: 8,
-        level: '누구나',
-        summary: '부드러운 소창 천으로 손수건과 작은 파우치를 손바느질로 만듭니다.',
-        includes: ['소창 원단', '실 · 바늘', '완성품 2점'],
-        schedule: { days: [3, 5], times: ['19:30'] },
         extra: [],
         soldOut: [],
         off: []

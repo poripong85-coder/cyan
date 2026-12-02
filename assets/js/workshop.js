@@ -33,6 +33,25 @@
     }).filter(function (s) { return s.at > now && s.at <= u.addDays(end, 1); });
   };
 
+  /* 계절 모양 (도자기 모빌 등): 지금 계절부터 차례로 */
+  var SEASON_KO = { spring: '봄', summer: '여름', autumn: '가을', winter: '겨울' };
+  var mNow = new Date().getMonth() + 1;
+  var seasonNow = mNow >= 3 && mNow <= 5 ? 'spring' : mNow >= 6 && mNow <= 8 ? 'summer' : mNow >= 9 && mNow <= 11 ? 'autumn' : 'winter';
+  var ORDER = ['spring', 'summer', 'autumn', 'winter'];
+  var seasonList = function (c) {
+    if (!c.seasons) return [];
+    var i = ORDER.indexOf(seasonNow);
+    return ORDER.slice(i).concat(ORDER.slice(0, i)).filter(function (k) { return c.seasons[k]; })
+      .map(function (k) { return { key: k, label: SEASON_KO[k], shape: c.seasons[k], now: k === seasonNow }; });
+  };
+  var seasonRow = function (c) {
+    var l = seasonList(c);
+    if (!l.length) return '';
+    return '<div><dt>계절 모양</dt><dd>' + l.map(function (x) {
+      return (x.now ? '<span class="now-chip">지금</span> ' : '') + x.label + ' — ' + u.esc(x.shape);
+    }).join('<br>') + '</dd></div>';
+  };
+
   var scheduleText = function (c) {
     return '매주 ' + c.schedule.days.map(function (i) { return u.week[i]; }).join(' · ') + ' ' + c.schedule.times.join(' · ');
   };
@@ -47,8 +66,9 @@
         '<p class="room-text">' + u.esc(c.summary) + '</p>' +
         '<dl class="room-meta">' +
           '<div><dt>일정</dt><dd>' + scheduleText(c) + '</dd></div>' +
-          '<div><dt>시간</dt><dd>' + u.esc(c.duration) + ' · 정원 ' + c.capacity + '명</dd></div>' +
+          '<div><dt>시간</dt><dd>' + u.esc(c.duration) + '</dd></div>' +
           '<div><dt>수강료</dt><dd>1인 ' + u.won(c.price) + '</dd></div>' +
+          seasonRow(c) +
         '</dl>' +
         '<div class="show-actions"><button class="btn" type="button" data-class="' + u.esc(c.id) + '">신청하기</button></div>' +
       '</div>' +
@@ -63,13 +83,14 @@
       '<input type="radio" name="cls" value="' + u.esc(c.id) + '"' + (i === 0 ? ' checked' : '') + '>' +
       '<span class="pick-box">' +
         '<span class="pick-name">' + u.esc(c.name) + '</span>' +
-        '<span class="pick-sub">' + u.esc(c.duration) + ' · 정원 ' + c.capacity + '명</span>' +
+        '<span class="pick-sub">' + u.esc(c.duration) + '</span>' +
         '<span class="pick-price">' + u.won(c.price) + '</span>' +
       '</span>' +
     '</label>';
   }).join('');
 
-  var people = u.stepper($('wsPeople'), 1, state.cls.capacity, function (v) {
+  var MAX_PEOPLE = 10;   // 정원은 따로 없고, 한 번에 신청할 수 있는 인원만 넉넉히
+  var people = u.stepper($('wsPeople'), 1, MAX_PEOPLE, function (v) {
     state.people = v;
     summary();
   });
@@ -81,8 +102,8 @@
     state.slot = null;
     var radio = document.querySelector('#wsPick input[value="' + id + '"]');
     if (radio) radio.checked = true;
-    $('wsPeopleHelp').textContent = '한 회차 정원 ' + c.capacity + '명 · 남은 자리는 신청 후 확인해 드립니다.';
-    people.set(Math.min(state.people, c.capacity), 1, c.capacity);
+    $('wsPeopleHelp').textContent = '';
+    people.set(state.people, 1, MAX_PEOPLE);
     slots();
   };
 
@@ -133,16 +154,19 @@
   });
 
   /* 요약 ----------------------------------------------------------- */
+  var shapeNow = function (c) { return c.seasons && c.seasons[seasonNow]; };
+
   var sumPairs = function () {
     var c = state.cls, s = state.slot;
     return [
       ['클래스', u.esc(c.name)],
       ['일정', s ? u.dateLabel(s.date) + ' ' + s.time : '—'],
-      ['소요 시간', u.esc(c.duration)],
+      ['소요 시간', u.esc(c.duration)]
+    ].concat(shapeNow(c) ? [['계절 모양', u.esc(shapeNow(c))]] : []).concat([
       ['인원', state.people + '명'],
       [u.won(c.price) + ' × ' + state.people, u.won(c.price * state.people), 'sum-sub'],
       ['합계', u.won(c.price * state.people), 'sum-total']
-    ];
+    ]);
   };
 
   var rows = function (pairs) {
@@ -174,6 +198,7 @@
       '구분': '시안 공방 클래스 예약',
       '클래스': c.name,
       '일정': u.dateLabel(s.date) + ' ' + s.time,
+      '계절 모양': shapeNow(c) || '-',
       '인원': state.people + '명',
       '금액': u.won(c.price * state.people),
       '이름': $('wName').value.trim(),

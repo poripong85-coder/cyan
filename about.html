@@ -99,10 +99,26 @@
 </defs>
 <rect width="1200" height="380" rx="8" fill="#3463B4"/><g filter="url(#pastel)"><rect width="1200" height="380" rx="8" fill="#2E5DAE"/></g><rect width="1200" height="380" rx="8" filter="url(#paper)"/></svg>
   <div class="opener-brand">
-    <h1 class="brand-logo"><img src="assets/img/book/logo-cyan.png" alt="CYAN" width="726" height="258"><span class="sr">시안 소개</span></h1>
-    <!-- ✏️ 첫 문장 -->
-    <p class="brand-slogan">예술적으로 쉬다.</p>
-    <p class="brand-sub">시안 CYAN은 파랑이자 초안을 의미합니다.</p>
+    <h1 class="sr">시안 소개 — CYAN, 예술적으로 쉬다.</h1>
+    <!-- 로고 · 문구를 크레용으로 (아래 #crayon-white 필터) -->
+    <svg class="brand-svg" viewBox="0 0 560 250" aria-hidden="true">
+      <defs>
+        <filter id="crayon-white" x="-6%" y="-10%" width="112%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="3" result="w"/>
+          <feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+          <feTurbulence type="fractalNoise" baseFrequency="1.25" numOctaves="2" seed="8" result="g"/>
+          <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.55" result="m"/>
+          <feComposite in="d" in2="m" operator="in" result="t"/>
+          <feGaussianBlur in="t" stdDeviation=".35"/>
+        </filter>
+      </defs>
+      <g filter="url(#crayon-white)">
+        <image href="assets/img/book/logo-cyan.png" x="130" y="6" width="300" height="106.6"/>
+        <text class="brand-slogan" x="280" y="168" text-anchor="middle">예술적으로 쉬다.</text>
+      </g>
+      <!-- ✏️ 한 줄 소개 -->
+      <text class="brand-sub" x="280" y="214" text-anchor="middle">시안 CYAN은 파랑이자 초안을 의미합니다.</text>
+    </svg>
   </div>
 </header>
 
