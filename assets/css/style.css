@@ -80,7 +80,9 @@ button, input, textarea{ font-family:inherit; }
 .home-main{ padding-bottom:clamp(40px,6vw,64px); }
 
 .hp-top{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:clamp(14px,2.4vw,24px); }
-.hp-logo{ font-family:var(--pen); font-size:clamp(26px,2.8vw,32px); line-height:1; color:#3D342C; }
+.hp-logo{ display:block; line-height:0; border-radius:12px; transition:transform .3s var(--ease); }
+.hp-logo img{ width:clamp(38px,3.6vw,46px); height:auto; }
+.hp-logo:hover{ transform:rotate(-4deg) scale(1.05); }
 .hp-nav{ display:flex; flex-wrap:wrap; gap:clamp(14px,3vw,36px); }
 .hp-nav a{
   font-family:var(--pen); font-size:clamp(20px,2.2vw,27px); color:#3D342C;
@@ -103,6 +105,7 @@ button, input, textarea{ font-family:inherit; }
 .scene a:hover .art, .scene a:focus-visible .art{ transform:translateY(-6px) rotate(-1.5deg); }
 .scene a:hover text, .scene a:focus-visible text{ fill:#D2553B; }
 .scene a:focus-visible .tag rect{ stroke:#D2553B; stroke-width:2; }
+.scene .tag rect{ stroke:#E2C89E; stroke-width:1.6; opacity:1; }   /* 눈밭 · 밤에도 이름표가 보이게 */
 .scene .tag--main text{ font-size:28px; }
 .scene text.band-title{ font-size:40px; fill:#3D342C; }
 .scene text.band-sub{ font-family:var(--serif); font-size:17px; fill:#7A6B5C; }
@@ -244,7 +247,11 @@ button, input, textarea{ font-family:inherit; }
 
 .duo-art{ display:grid; grid-template-columns:1.35fr 1fr; gap:10px; align-items:end; margin-bottom:12px; }
 .duo-art figure{ margin:0; }
-.duo-art .plate-art{ display:block; width:100%; height:auto; }
+.duo-art .plate-art{
+  display:block; width:100%; height:auto; box-sizing:border-box;
+  padding:12px 12px 12px; border-radius:12px;
+  background:linear-gradient(to bottom, #DCEAF2 0, #EAF2F3 calc(100% - 16px), #B9DEA2 calc(100% - 16px));   /* 하늘 · 풀밭 */
+}
 .duo-art figcaption{ margin-top:4px; text-align:center; font-family:var(--pen); font-size:15px; color:var(--ink-2); }
 .mini-list li{ font-size:13.5px; line-height:1.7; color:var(--ink-2); }
 .mini-list li + li{ margin-top:6px; }
