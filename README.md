@@ -91,6 +91,8 @@ python3 -m http.server 8000
 - **갤러리 (GALLERY)**: 하얀 네모 위층이 비스듬히 올라앉은 2층 건물 — 기둥과 큰 유리창, 구멍 난 벽돌 난간의 테라스
 - 호두, 귤(귤껍질 작가), 자동차(오시는 길), 이젤 그림(전시), 항아리(공방), 소창 · 머그 · 접시(숍)
 
+`assets/img/favicon.png`(브라우저 탭) · `apple-touch-icon.png`(휴대폰 홈 화면) · 루트의 `favicon.ico`는 크레용 벽돌집 아이콘입니다.
+
 `assets/img/share.jpg`는 카카오톡 · 인스타그램 DM · 문자 등으로 링크를 보낼 때 보이는 **공유 이미지**(1200×630)입니다.
 모든 페이지의 `og:image`가 `https://poripong85-coder.github.io/cyan/assets/img/share.jpg`를 가리키니, 개인 도메인을 쓰게 되면 이 주소와 `og:url`도 함께 바꿔 주세요.
 
