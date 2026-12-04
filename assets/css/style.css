@@ -248,9 +248,9 @@ button, input, textarea{ font-family:inherit; }
 .duo-art{ display:grid; grid-template-columns:1.35fr 1fr; gap:10px; align-items:end; margin-bottom:12px; }
 .duo-art figure{ margin:0; }
 .duo-art .plate-art{ display:block; width:100%; height:auto; }
-/* 두 채의 집: 카드 없이 바탕 위에 바로 */
-.page#buildings{ background:transparent; box-shadow:none; }
-.page#buildings .mini-list li, .page#buildings .duo-art figcaption{ color:#4F4034; }
+/* 두 채의 집: 아주 연한 초록 칸 */
+.page#buildings{ background:#F1F6E8; box-shadow:0 0 0 2.5px #D9E6C6 inset; }
+.page#buildings .mini-list li, .page#buildings .duo-art figcaption{ color:#5A5245; }
 .duo-art figcaption{ margin-top:4px; text-align:center; font-family:var(--pen); font-size:15px; color:var(--ink-2); }
 .mini-list li{ font-size:13.5px; line-height:1.7; color:var(--ink-2); }
 .mini-list li + li{ margin-top:6px; }
