@@ -96,4 +96,10 @@
   fitTags();
   var fitTimer;
   window.addEventListener('resize', function () { clearTimeout(fitTimer); fitTimer = setTimeout(fitTags, 150); });
+  /* 자동차(오시는 길) → '시안 가는 길' (data.js 의 site.driveIntro 로 켜고 끔) */
+  var carLink = document.querySelector('.scene a[href="about.html#visit"]');
+  if (carLink && (d.site || {}).driveIntro) {
+    carLink.setAttribute('href', 'drive.html');
+    carLink.setAttribute('aria-label', '오시는 길 — 차를 타고 시안까지 가 보기');
+  }
 })();

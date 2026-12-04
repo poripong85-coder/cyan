@@ -1,0 +1,91 @@
+/* ============================================================
+   CYAN — 시안 가는 길 (drive.html)
+   자동차를 타고 광덕산 초입에서 시안까지 가는 짧은 여정.
+   ============================================================ */
+
+*,*::before,*::after{ box-sizing:border-box; }
+html,body{ margin:0; height:100%; }
+body.drive{
+  overflow:hidden; background:#F4EFD8; color:#3D342C;
+  font-family:"Gowun Batang", serif; -webkit-font-smoothing:antialiased; word-break:keep-all;
+}
+/* 종이 결 */
+body.drive::after{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:50; opacity:.5; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+/* 바깥 풍경 */
+.dv-world{ position:fixed; inset:-14px; will-change:transform; }
+.dv-world canvas{ display:block; width:100%; height:100%; filter:saturate(.84) brightness(.99); transition:filter 1.8s ease; }
+.dv-world.is-fresh canvas{ filter:saturate(1.05) brightness(1.02); }   /* 시안이 보이는 순간, 세상이 산뜻해짐 */
+
+/* 자동차 안 */
+.dv-car{ position:fixed; inset:0; pointer-events:none; z-index:10; transition:transform 1.6s cubic-bezier(.4,0,.2,1), opacity 1.4s ease; }
+.dv-car.is-out{ transform:translateY(22%) scale(1.08); opacity:0; }
+.dv-frame{ position:absolute; inset:0; width:100%; height:100%; }
+.dv-wheel{ position:absolute; left:5vw; bottom:calc(-1 * min(19vmin,160px)); width:min(34vmin,300px); height:auto; }
+.dv-mirror{ position:absolute; left:50%; top:0; width:min(22vmin,200px); transform:translateX(-50%); }
+.dv-mirror svg{ display:block; width:100%; height:auto; }
+.dv-charm{ position:absolute; left:50%; top:88%; width:min(5.4vmin,44px); transform-origin:50% 0; }
+.dv-charm i{ display:block; width:2px; height:min(4vmin,34px); margin:0 auto; background:#8A7563; }
+.dv-charm img{ display:block; width:100%; height:auto; margin-top:-2px; }
+
+/* 한 줄 글 */
+.dv-cap{
+  position:fixed; left:50%; bottom:calc(14vh + 14px); z-index:20; margin:0;
+  transform:translate(-50%,8px); opacity:0; transition:opacity .9s ease, transform .9s ease;
+  padding:8px 22px; border-radius:999px; background:rgba(255,251,240,.86); box-shadow:0 0 0 1.6px #E2C89E;
+  font-family:"Hi Melody", cursive; font-size:clamp(20px,2.6vw,30px); white-space:nowrap; pointer-events:none;
+}
+.dv-cap.is-on{ opacity:1; transform:translate(-50%,0); }
+.dv-cap.is-big{ font-size:clamp(26px,3.6vw,42px); }
+
+/* 도착 */
+.dv-end{
+  position:fixed; left:50%; top:max(3vh,18px); z-index:30; width:min(560px,92vw);
+  transform:translateX(-50%); text-align:center;
+  padding:22px 26px 20px; border-radius:20px; background:rgba(255,251,240,.9); box-shadow:0 0 0 2px #E2C89E, 0 18px 40px -24px rgba(60,40,20,.5);
+  animation:dv-rise 1s ease both;
+}
+.dv-end[hidden]{ display:none; }
+@keyframes dv-rise{ from{ opacity:0; transform:translate(-50%,12px); } to{ opacity:1; transform:translate(-50%,0); } }
+.dv-logo{
+  display:block; width:132px; aspect-ratio:726/258; margin:0 auto 6px; background:#3463B4;
+  -webkit-mask:url(../img/book/logo-cyan.png) center/contain no-repeat; mask:url(../img/book/logo-cyan.png) center/contain no-repeat;
+}
+.dv-slogan{ margin:0; font-family:"Hi Melody", cursive; font-size:26px; color:#3463B4; }
+.dv-where{ margin:4px 0 14px; font-size:14px; color:#6A5B4C; }
+.dv-actions{ display:flex; flex-wrap:wrap; gap:8px 16px; justify-content:center; align-items:center; }
+.dv-btn{
+  position:relative; overflow:hidden; display:inline-block; padding:9px 22px; border-radius:999px;
+  background:#E96A4E; color:#fff; text-decoration:none; font-family:"Hi Melody", cursive; font-size:21px;
+}
+.dv-btn:hover{ background:#D2553B; }
+.dv-timer{ position:absolute; left:0; bottom:0; height:3px; width:0; background:rgba(255,255,255,.75); }
+.dv-timer.is-run{ width:100%; transition:width linear; }
+.dv-link{
+  border:0; background:none; padding:0; cursor:pointer; color:#5A4A3C; text-decoration:none;
+  font-family:"Gowun Batang", serif; font-size:14px; border-bottom:1px solid rgba(90,74,60,.35);
+}
+.dv-link:hover{ color:#D2553B; border-bottom-color:#D2553B; }
+
+.dv-loading{
+  position:fixed; inset:0; z-index:40; display:grid; place-items:center; background:#F4EFD8;
+  font-family:"Hi Melody", cursive; font-size:26px; color:#6A5B4C; transition:opacity .8s ease;
+}
+.dv-loading.is-gone{ opacity:0; pointer-events:none; }
+.dv-skip{
+  position:fixed; right:16px; top:14px; z-index:35; padding:6px 14px; border-radius:999px;
+  background:rgba(255,251,240,.8); color:#5A4A3C; text-decoration:none; font-family:"Hi Melody", cursive; font-size:17px;
+  box-shadow:0 0 0 1.4px #E2C89E;
+}
+.dv-skip:hover{ color:#D2553B; }
+.dv-skip.is-gone{ display:none; }
+.dv-noscript{ position:fixed; inset:0; z-index:60; display:grid; place-items:center; margin:0; background:#F4EFD8; font-size:20px; }
+
+@media (max-width:600px){
+  .dv-cap{ white-space:normal; width:max-content; max-width:88vw; text-align:center; }
+  .dv-mirror{ width:34vmin; }
+}

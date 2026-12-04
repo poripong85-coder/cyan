@@ -28,6 +28,10 @@ window.CYAN.data = {
        비워두면 방문자의 메일 앱이 열리고 위 email 로 신청 내용이 채워집니다. */
     formEndpoint: '',
 
+    /* ✏️ 홈의 자동차(오시는 길)를 누르면 '시안 가는 길'(drive.html)을 보여줄지.
+       false 로 바꾸면 자동차가 예전처럼 시안 소개의 '오시는 길' 안내로 연결됩니다. */
+    driveIntro: true,
+
     /* ✏️ 홈의 귤을 누르면 열리는 '귤껍질 작가' */
     brunch: '',          // 브런치 프로필 주소 (예: 'https://brunch.co.kr/@아이디')
     brunchBooks: [       // 브런치북 — '귤껍질 작가' 창에 버튼으로 보입니다
