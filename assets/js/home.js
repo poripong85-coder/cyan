@@ -53,17 +53,21 @@
 
   /* 낮 · 해질녘 · 밤, 그리고 계절 ------------------------------ */
   /* 보는 사람의 시계로 정해집니다. 미리 보기: index.html?time=night&season=spring */
-  var scene = document.querySelector('.scene--bands');
+  var scene = document.querySelector('.map');
+  var q = new URLSearchParams(location.search);
+  var seasonOf = function (now) {
+    var m = now.getMonth() + 1;
+    return q.get('season') || (m >= 3 && m <= 5 ? 'spring' : m >= 6 && m <= 8 ? 'summer' : m >= 9 && m <= 11 ? 'autumn' : 'winter');
+  };
   if (scene) {
     var SUNSET = { spring: 18.5, summer: 19.5, autumn: 17.5, winter: 17 };   // 해 지는 시각 (대략)
     var SUNRISE = { spring: 6, summer: 5.5, autumn: 6.5, winter: 7.5 };
-    var q = new URLSearchParams(location.search);
     var arts = scene.querySelectorAll('.art');
     var lights = scene.querySelectorAll('.lights');
 
     var mood = function () {
-      var now = new Date(), m = now.getMonth() + 1, h = now.getHours() + now.getMinutes() / 60;
-      var season = q.get('season') || (m >= 3 && m <= 5 ? 'spring' : m >= 6 && m <= 8 ? 'summer' : m >= 9 && m <= 11 ? 'autumn' : 'winter');
+      var now = new Date(), h = now.getHours() + now.getMinutes() / 60;
+      var season = seasonOf(now);
       var set = SUNSET[season] || 18, rise = SUNRISE[season] || 6.5;
       var time = q.get('time') ||
         (h >= set - 1 && h < set + 0.5 ? 'dusk' : (h >= set + 0.5 || h < rise) ? 'night' : 'day');
@@ -78,9 +82,24 @@
     mood();
     setInterval(mood, 5 * 60 * 1000);   // 열어 둔 채로 해가 지면 바뀜
   }
+
+  /* 이번 주 시안의 문장 — 한 주(월요일)마다 data.js 의 weekly.lines 에서 한 문장씩 돌아가며,
+     계절 인사(weekly.greetings)는 보는 날의 계절에 맞춰 자동으로 바뀝니다. */
+  var wk = d.weekly || {}, lines = wk.lines || [];
+  if ($('weeklyLine') && lines.length) {
+    var now = new Date();
+    var monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (now.getDay() + 6) % 7);
+    var week = Math.round((Date.UTC(monday.getFullYear(), monday.getMonth(), monday.getDate()) - Date.UTC(2026, 0, 5)) / 6048e5);
+    var pick = q.get('week') != null ? +q.get('week') : week;
+    $('weeklyLine').textContent = lines[((pick % lines.length) + lines.length) % lines.length];
+    var greet = (wk.greetings || {})[seasonOf(now)];
+    if (greet) $('weeklyGreet').textContent = greet; else $('weeklyGreet').hidden = true;
+  } else if ($('weeklyLine')) {
+    $('weeklyLine').closest('.weekly').hidden = true;
+  }
   /* 그림 속 이름표: 글자 폭에 맞춰 둥근 바탕을 다시 재고, 글자가 가운데 오게 */
   var fitTags = function () {
-    Array.prototype.forEach.call(document.querySelectorAll('.scene .tag'), function (g) {
+    Array.prototype.forEach.call(document.querySelectorAll('.map .tag'), function (g) {
       var t = g.querySelector('text'), r = g.querySelector('rect');
       if (!t || !r) return;
       var fs = parseFloat(getComputedStyle(t).fontSize) || 22;
@@ -97,9 +116,12 @@
   var fitTimer;
   window.addEventListener('resize', function () { clearTimeout(fitTimer); fitTimer = setTimeout(fitTags, 150); });
   /* 자동차(오시는 길) → '시안 가는 길' (data.js 의 site.driveIntro 로 켜고 끔) */
-  var carLink = document.querySelector('.scene a[href="about.html#visit"]');
-  if (carLink && (d.site || {}).driveIntro) {
-    carLink.setAttribute('href', 'drive.html');
-    carLink.setAttribute('aria-label', '오시는 길 — 차를 타고 시안까지 가 보기');
+  if ((d.site || {}).driveIntro) {
+    Array.prototype.forEach.call(document.querySelectorAll('#carLink, .map-bubble'), function (a) { a.setAttribute('href', 'drive.html'); });
+    var carLink = $('carLink');
+    if (carLink) carLink.setAttribute('aria-label', '오시는 길 — 차를 타고 호두마을 시안까지 가 보기');
+  } else {
+    var bub = document.querySelector('.map-bubble');
+    if (bub) bub.hidden = true;   // 드라이브를 끄면 말풍선도 숨김
   }
 })();

@@ -1,7 +1,7 @@
 /* CYAN — 시안 가는 길
-   광덕산 초입 → 숲길 → 모퉁이 → 개울과 평범한 시골 마을 → 다리를 건너면 시안이 화악 → 차에서 내려 보기 → 홈
+   광덕산 초입 → 호두나무가 주르륵 선 좁은 산길 → 모퉁이 → 개울과 조용한 시골 마을 → 다리를 건너면 시안이 화악 → 차에서 내려 보기 → 홈 (약 20초)
    크레용 그림(assets/img/drive/)을 캔버스 위에 원근으로 놓아, 차 안에서 보는 것처럼 그립니다.
-   미리 보기: drive.html?season=spring · ?speed=3 (빨리) · ?pause=23 (그 순간에 멈춤) */
+   미리 보기: drive.html?season=spring · ?speed=3 (빨리) · ?pause=12 (그 순간에 멈춤) */
 (function () {
   'use strict';
 
@@ -21,17 +21,17 @@
     autumn: { sky: ['#C3DCEB', '#FAEBCB'], grass: '#D9C682', far: '#E6D7A6', dirt: '#D8C096', fx: 'leaf' },
     winter: { sky: ['#CFDFEA', '#F3F1EA'], grass: '#F5F4EF', far: '#E8EAE8', dirt: '#E2DCCF', fx: 'snow' }
   }[SEASON] || {};
-  var ROAD = '#D6CFC2', LINE = '#F6F1E4', WATER = '#A3D1EB', WATER2 = '#C9E6F5', RAIL = '#DAD6CD', RAIL2 = '#C9C4BA';
+  var ROAD = '#D6CFC2', WATER = '#A3D1EB', WATER2 = '#C9E6F5', RAIL = '#DAD6CD', RAIL2 = '#C9C4BA';
   var TREES = { spring: ['tree-spring-1', 'tree-spring-2', 'tree-summer-1'], summer: ['tree-summer-1', 'tree-summer-2'],
     autumn: ['tree-autumn-1', 'tree-autumn-2', 'tree-summer-2'], winter: ['tree-winter-1', 'tree-winter-2'] }[SEASON];
   var PINES = SEASON === 'winter' ? ['pine-snow', 'pine-1'] : ['pine-1', 'pine-2'];
   var WALNUT_TREE = SEASON === 'winter' ? 'tree-winter-1' : SEASON === 'autumn' ? 'tree-autumn-2' : 'walnut-tree';
 
-  /* 길: 살짝 왼쪽 → 크게 오른쪽으로 도는 모퉁이 -------------------- */
+  /* 좁은 산길: 살짝 왼쪽 → 오른쪽으로 도는 모퉁이 ------------------ */
   var STEP = 0.5, ZMAX = 900, NZ = ZMAX / STEP;
   var SL = new Float32Array(NZ + 2), XC = new Float32Array(NZ + 2);
   var s3 = function (a, b, z) { var t = Math.min(1, Math.max(0, (z - a) / (b - a))); return t * t * (3 - 2 * t); };
-  var curv = function (z) { return -0.003 * (s3(45, 60, z) - s3(80, 95, z)) + 0.0105 * (s3(118, 138, z) - s3(176, 196, z)); };
+  var curv = function (z) { return -0.004 * (s3(24, 34, z) - s3(46, 56, z)) + 0.0125 * (s3(68, 82, z) - s3(108, 122, z)); };
   for (var i = 1; i <= NZ + 1; i++) { SL[i] = SL[i - 1] + curv(i * STEP) * STEP; XC[i] = XC[i - 1] + SL[i - 1] * STEP; }
   var at = function (arr, z) { z = Math.max(0, Math.min(ZMAX - STEP, z)); var k = z / STEP, j = k | 0; return arr[j] + (arr[j + 1] - arr[j]) * (k - j); };
 
@@ -54,20 +54,20 @@
       return (2 * u3 - 3 * u2 + 1) * ys[j] + (u3 - 2 * u2 + u) * h * t[j] + (-2 * u3 + 3 * u2) * ys[j + 1] + (u3 - u2) * h * t[j + 1];
     };
   };
-  var camZ = mono([0, 2.5, 8, 13, 17, 20, 22.5, 25.5, 28, 29.6], [0, 12, 80, 135, 190, 232, 262, 289, 299.4, 300]);
-  var STOP_Z = 300, REVEAL_Z = 257;
+  var camZ = mono([0, 1.5, 4, 7, 9.5, 11.2, 13, 15, 16.2], [0, 8, 46, 94, 134, 160, 182, 196.5, 200]);
+  var STOP_Z = 200, REVEAL_Z = 157;
   var REVEAL_T = 0; for (var tt = 0; tt < 40; tt += 0.02) { if (camZ(tt) >= REVEAL_Z) { REVEAL_T = tt; break; } }
-  var T_OUT = 30.4, T_END = 33.2, AUTO_HOME = 7;
+  var T_OUT = 16.8, T_END = 19.4, AUTO_HOME = 7;
 
   /* 한 줄씩 나오는 글 */
   var CAPS = [
-    [0.6, 4.4, '광덕산 초입', 'big'],
-    [5.4, 9.8, '창문을 살짝 내리면, 공기부터 달라요'],
-    [11.6, 16, '이 모퉁이를 돌면…'],
-    [17.4, REVEAL_T - 0.6, '졸졸 개울을 따라, 평범한 시골 마을'],
-    [REVEAL_T + 0.15, REVEAL_T + 1.1, '어?', 'big'],
-    [REVEAL_T + 1.3, REVEAL_T + 5.6, '오, 여기 이런 곳이 있었네.'],
-    [28.9, T_OUT + 0.4, '잠깐 내려 볼까요?']
+    [0.4, 2.8, '광덕산 초입', 'big'],
+    [3.2, 5.4, '호두나무가 주르륵, 좁은 산길'],
+    [5.8, 8.2, '이 모퉁이를 돌면…'],
+    [8.6, REVEAL_T - 0.3, '졸졸 개울 따라, 조용한 시골 마을'],
+    [REVEAL_T + 0.15, REVEAL_T + 1, '어?', 'big'],
+    [REVEAL_T + 1.2, REVEAL_T + 4.2, '오, 여기 이런 곳이 있었네.'],
+    [15.4, T_OUT + 0.4, '잠깐 내려 볼까요?']
   ];
 
   /* 세상에 놓을 것들 ----------------------------------------------- */
@@ -76,51 +76,61 @@
   var pick = function (a) { return a[(R() * a.length) | 0]; };
   var objs = [];
   var add = function (n, z, x, h, o) { objs.push({ n: n, z: z, x: x, h: h, o: o || {} }); };
-  var inStream = function (z, x) { return (z > 172 && z < 254 && x > -9.6 && x < -4) || (z > 249 && z < 262) || (z > 258 && x > 4.4 && x < 9.6); };
+  // 개울: 모퉁이를 돌면 왼쪽을 따라오다가(108–153), 다리 밑으로 길을 가로지르고(150–161), 건너편 시안 앞으로(159–)
+  var inStream = function (z, x) { return (z > 106 && z < 154 && x > -8.2 && x < -4.2) || (z > 149 && z < 162) || (z > 157 && x > 4.4 && x < 9.6); };
+  var RW = 1.5, DW = 2.1;   // 좁은 산길: 포장 폭의 반 · 흙길 가장자리
 
-  add('sign-gwangdeok', 34, 4.6, 2.9);
-  // 숲길: 양쪽에 나무, 모퉁이 안쪽(오른쪽)은 빽빽하게
-  for (var z = 6; z < 205; z += 3 + R() * 4) {
+  add('sign-gwangdeok', 22, 3.6, 2.9);
+  // 호두나무가 길 양쪽에 주르륵 (계절마다 잎이 바뀜, 겨울엔 빈 가지)
+  for (var z = 7; z < 148; z += 6.2 + R() * 1.2) {
     [-1, 1].forEach(function (sd) {
-      var dense = sd > 0 && z > 112 && z < 200;
-      if (R() < (dense ? 0.95 : 0.72)) {
-        var x = sd * (6.2 + R() * (dense ? 6 : 12));
-        if (!inStream(z, x)) add(R() < 0.5 ? pick(PINES) : pick(TREES), z + R() * 2, x, 6.5 + R() * 3.5, { flip: R() < .5 });
+      var x = sd * (3.0 + R() * .4);
+      if (!inStream(z, x)) add(WALNUT_TREE, z + R() * .8, x, 5.4 + R() * 1.2, { flip: R() < .5 });
+    });
+  }
+  // 그 뒤로 광덕산 숲 (모퉁이 안쪽 오른쪽은 빽빽하게: 시안이 보이지 않게)
+  for (z = 6; z < 126; z += 4 + R() * 4) {
+    [-1, 1].forEach(function (sd) {
+      var dense = sd > 0 && z > 64 && z < 124;
+      if (R() < (dense ? 0.95 : 0.6)) {
+        var x = sd * (7 + R() * (dense ? 5 : 12));
+        if (!inStream(z, x)) add(R() < 0.6 ? pick(PINES) : pick(TREES), z + R() * 2, x, 6.5 + R() * 3.5, { flip: R() < .5 });
       }
-      if (R() < 0.5) add(R() < 0.5 ? pick(PINES) : pick(TREES), z + R() * 3, sd * (19 + R() * 22), 7 + R() * 4, { flip: R() < .5 });
+      if (R() < 0.5) add(R() < 0.6 ? pick(PINES) : pick(TREES), z + R() * 3, sd * (19 + R() * 22), 7 + R() * 4, { flip: R() < .5 });
     });
   }
   // 전봇대
-  for (z = 46; z < 250; z += 38) add('pole', z, 4.2, 8.4);
-  // 개울과 시골 마을 (조금 바랜 색)
-  add('sign-walnut', 197, 4.5, 2.4);
-  add('farm-1', 207, -14, 6.2); add('jars', 211, -9.8, 1.1);
-  add('farm-2', 216, 17, 6.0);
-  add('farm-3', 241, -16, 6.2);
-  [[213, -10.5], [229, -11], [236, -24], [247, -11.5], [222, -22]].forEach(function (p) { add(WALNUT_TREE, p[0], p[1], 6 + R() * 2, { flip: R() < .5 }); });
+  for (z = 40; z < 150; z += 42) add('pole', z, 4.6, 8.4);
+  // 개울과 조용한 시골 마을 (조금 바랜 색)
+  add('sign-walnut', 118, 2.9, 2.4);
+  add('farm-1', 126, -13, 6.2); add('jars', 130, -9.4, 1.1);
+  add('farm-2', 134, 16, 6.0);
+  add('farm-3', 146, -15, 6.2);
+  [[136, -22], [129, -21]].forEach(function (p) { add(WALNUT_TREE, p[0], p[1], 6 + R() * 2, { flip: R() < .5 }); });
   // 시안을 가리는 오른쪽 나무들 (다리를 건너면 확 트임)
-  [[226, 7.2], [231, 10.5], [236, 7.8], [241, 11.2], [245, 7.4], [249, 10]].forEach(function (p) { add(R() < .5 ? pick(PINES) : WALNUT_TREE, p[0], p[1], 7.5 + R() * 2.5, { flip: R() < .5 }); });
+  [[126, 7.2], [131, 10.5], [136, 7.8], [141, 11.2], [145, 7.4], [149, 10]].forEach(function (p) { add(R() < .5 ? pick(PINES) : WALNUT_TREE, p[0], p[1], 7.5 + R() * 2.5, { flip: R() < .5 }); });
   // 다리 난간
-  [-3.1, 3.1].forEach(function (x) { add('rail', 249.5, x, 1.0, { z1: 261 }); });
-  // 다리를 건너면: 시안
-  add('sign-cyan', 297, 4.1, 2.1);
-  add('cyan-house', 331, 13.5, 11, { reveal: true });
-  add('cyan-gallery', 340, 30, 8.8, { reveal: true });
-  for (var w = 0; w < 16; w++) add('walnut', 306 + R() * 40, 10 + R() * 26, 0.42);
-  [[356, 9], [362, 22], [370, 38], [352, 44], [378, 16], [366, 52]].forEach(function (p) { add(WALNUT_TREE, p[0], p[1], 7 + R() * 2, { flip: R() < .5 }); });
-  for (z = 262; z < 400; z += 7 + R() * 6) add(R() < .5 ? pick(PINES) : pick(TREES), z, -(9 + R() * 24), 7 + R() * 3.5, { flip: R() < .5 });
-  for (z = 380; z < 460; z += 8) add(pick(PINES), z, (R() - .3) * 80, 9 + R() * 3);
+  [-1.9, 1.9].forEach(function (x) { add('rail', 149.5, x, 1.0, { z1: 161 }); });
+  // 다리를 건너면: 시안 — 계단 세 칸 위 작은 북스테이, 그 옆에 더 큰 갤러리
+  add('sign-cyan', 197, 2.8, 2.1);
+  add('terrace', 236.05, 12.65, 1.35, { reveal: true });            // 축대 1.2m · 계단 세 칸
+  add('cyan-house', 236, 12, 6.6, { reveal: true, y: 1.24 });
+  add('cyan-gallery', 238, 27, 9.2, { reveal: true });
+  for (var w = 0; w < 16; w++) add('walnut', 206 + R() * 40, 10 + R() * 26, 0.42);
+  [[256, 9], [262, 22], [270, 38], [252, 44], [278, 16], [266, 52]].forEach(function (p) { add(WALNUT_TREE, p[0], p[1], 7 + R() * 2, { flip: R() < .5 }); });
+  for (z = 162; z < 300; z += 7 + R() * 6) add(R() < .5 ? pick(PINES) : pick(TREES), z, -(9 + R() * 24), 7 + R() * 3.5, { flip: R() < .5 });
+  for (z = 280; z < 360; z += 8) add(pick(PINES), z, (R() - .3) * 80, 9 + R() * 3);
   // 길가 풀 · 꽃 (속도감)
-  for (z = 2; z < 380; z += 1.6 + R() * 2.2) {
+  for (z = 2; z < 280; z += 1.6 + R() * 2.2) {
     [-1, 1].forEach(function (sd) {
-      var x = sd * (3.7 + R() * 1.4);
+      var x = sd * (DW + .1 + R() * .9);
       if (inStream(z, x)) return;
       if (SEASON === 'winter' && R() < .7) return;
       add(SEASON !== 'winter' && R() < .25 ? 'flowers' : (R() < .5 ? 'grass-1' : 'grass-2'), z, x, 0.45 + R() * .2, { flip: R() < .5 });
     });
   }
   // 내린 뒤 보이는 우리 차
-  add('car', STOP_Z + 3.4, -0.6, 1.55, { after: T_OUT });
+  add('car', STOP_Z + 3.4, -0.3, 1.55, { after: T_OUT });
 
   var CLOUDS = [[0.08, .10, 1], [0.34, .05, .8], [0.58, .13, 1.1], [0.83, .07, .9], [1.1, .12, 1], [1.36, .06, .85]];
 
@@ -206,16 +216,12 @@
     for (var s = NS - 1; s >= 0; s--) {
       var z0 = cam.z + near * Math.pow(far / near, s / NS), z1 = cam.z + near * Math.pow(far / near, (s + 1) / NS);
       var flow = (((z0 + T * 2.2) / 2.4) | 0) % 2 ? WATER : WATER2;
-      clipQuad(z0, z1, 174, 253, -9.4, -5.4, flow);         // 왼쪽을 따라오는 개울
-      clipQuad(z0, z1, 250, 261, -140, 140, flow);           // 길을 가로지르는 개울
-      clipQuad(z0, z1, 259, 520, 5.4, 9.4, flow);            // 건너편, 시안 앞을 흐르는 개울
-      quad(z0, z1, -3.5, 3.5, PAL.dirt);
-      quad(z0, z1, -2.7, 2.7, (z0 > 250 && z0 < 261) ? '#DFDACF' : ROAD);
-    }
-    // 가운데 점선
-    for (var dz0 = Math.floor(cam.z / 6) * 6; dz0 < cam.z + 260; dz0 += 6) {
-      var a = Math.max(dz0, cam.z + .6), b = dz0 + 3;
-      if (a < b) quad(b, a, -.09, .09, LINE);
+      clipQuad(z0, z1, 108, 153, -8, -4.6, flow);           // 왼쪽을 따라오는 개울
+      clipQuad(z0, z1, 150, 161, -140, 140, flow);           // 길을 가로지르는 개울
+      clipQuad(z0, z1, 159, 420, 5.4, 9.4, flow);            // 건너편, 시안 앞을 흐르는 개울
+      var bridge = z0 > 150 && z0 < 161;
+      if (!bridge) quad(z0, z1, -DW, DW, PAL.dirt);
+      quad(z0, z1, -RW, RW, bridge ? '#DFDACF' : ROAD);      // 가운데 선 없는 좁은 산길
     }
     // 크레용 결
     if (noise) { ctx.globalAlpha = .9; ctx.fillStyle = noise; ctx.fillRect(0, HY, W, H - HY); ctx.globalAlpha = 1; }
@@ -243,7 +249,7 @@
         return;
       }
       var im = IMG[o.n]; if (!im || !im.width) return;
-      var p = proj(o.z, o.x); if (!p) return;
+      var p = proj(o.z, o.x, o.o.y || 0); if (!p) return;   // y: 땅에서 띄움 (계단 위 북스테이)
       var h = o.h * p.k, wdt = h * im.width / im.height;
       if (h > H * 3 || p.x + wdt / 2 < -40 || p.x - wdt / 2 > W + 40) return;
       var alpha = Math.min(1, (440 - v.dz) / 110), sc = 1;
@@ -259,7 +265,7 @@
 
     // 시안이 화악: 따뜻한 빛 · 반짝임
     if (revealAmt > 0) {
-      var since = T - REVEAL_T, hp = proj(335, 20, 5);
+      var since = T - REVEAL_T, hp = proj(STOP_Z + 35, 20, 5);
       if (hp && since < 3.4) {
         var g = ctx.createRadialGradient(hp.x, hp.y, 0, hp.x, hp.y, Math.max(W, H) * .55);
         var ga = .5 * Math.sin(Math.PI * Math.min(1, since / 3.4));
@@ -296,7 +302,7 @@
     });
   };
   var SPARK = [];
-  for (var sj = 0; sj < 16; sj++) SPARK.push([326 + R() * 18, 8 + R() * 28, 1.5 + R() * 9]);
+  for (var sj = 0; sj < 16; sj++) SPARK.push([STOP_Z + 26 + R() * 18, 8 + R() * 28, 1.5 + R() * 9]);
 
   var spawn = function (p, ahead) {
     p.z = cam.z + (ahead ? 22 + R() * 30 : 3 + R() * 48);
