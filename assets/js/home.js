@@ -73,6 +73,7 @@
         (h >= set - 1 && h < set + 0.5 ? 'dusk' : (h >= set + 0.5 || h < rise) ? 'night' : 'day');
       scene.setAttribute('data-time', time);
       scene.setAttribute('data-season', season);
+      document.body.setAttribute('data-time', time);   // 지도와 이어진 페이지 바탕도 같이 (해질녘 · 밤)
       var f = time === 'day' ? 'url(#pastel)' : 'url(#pastel-' + time + ')';
       Array.prototype.forEach.call(arts, function (g) {
         if (!g.closest('#tangerine')) g.setAttribute('filter', f);   // 귤은 밤에도 등불처럼 밝게

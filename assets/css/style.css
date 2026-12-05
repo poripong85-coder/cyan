@@ -97,22 +97,31 @@ button, input, textarea{ font-family:inherit; }
 .head-cart-n[hidden]{ display:none; }
 
 /* ── 홈: 시안 지도 ──────────────────────────────────────────── */
-.hp-map{ animation:rise 1s var(--ease) both; }
-.map-wrap{
-  position:relative; border-radius:22px; overflow:hidden; background:#F7F1E3;
-  box-shadow:0 0 0 1px rgba(160,120,70,.18), 0 22px 44px -30px rgba(80,50,20,.55);
+/* 홈은 액자 없이, 종이 지도가 곧 배경 — 페이지 바탕도 지도와 같은 크림색 종이 */
+body.home{ background-color:#F7F1E3; background-image:none; transition:background-color 1.2s ease; }
+body.home::after{     /* 종이 결 (지도 그림과 바탕을 한 장으로) */
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:60; opacity:.55; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.map-stage{ position:relative; }
-.map{ display:block; width:100%; height:auto; }
+body.home[data-time="dusk"]{ background-color:#F6E6D2; }
+body.home[data-time="night"]{ background-color:#353F60; }
+body.home[data-time="night"] .hp-nav a{ color:#F3EBDD; }
+body.home[data-time="night"] .hp-nav .head-cart{ color:var(--ink); }
+body.home[data-time="night"] .hp-logo img{ filter:invert(.93) sepia(.2); }
+.home .sheet{ max-width:none; padding-left:0; padding-right:0; }
+.home .hp-top{ max-width:1180px; margin-left:auto; margin-right:auto; padding:0 clamp(14px,3vw,40px); margin-bottom:0; }
+
+.hp-map{ animation:rise 1s var(--ease) both; }
+.map-wrap{ position:relative; }
+.map-stage{ position:relative; width:min(100%, 1400px, max(62vw, calc((100vh - 110px) * 1.4286))); margin:0 auto; }
+.map{ display:block; width:100%; height:auto; overflow:visible; }
 .map text{ font-family:var(--pen); fill:#4A3E34; }
-.map .lbl-t{ font-size:27px; }
-.map .lbl-s{ font-family:var(--serif); font-size:15px; fill:#8A7B6B; }
 .map a{ cursor:pointer; outline:none; }
 .map .art{ transform-box:fill-box; transform-origin:50% 100%; transition:transform .45s var(--ease); }
 .map a:hover .art, .map a:focus-visible .art{ transform:translateY(-5px) rotate(-1.2deg); }
-.map a:hover .lbl-t, .map a:focus-visible .lbl-t{ fill:#D2553B; }
-.map .tag rect{ stroke:#E2C89E; stroke-width:1.6; }
-.map .tag text{ font-size:19px; }
+/* 이름표: 모두 '귤껍질 작가'와 같은 둥근 이름표 */
+.map .tag rect{ stroke:#E2C89E; stroke-width:1.6; transition:stroke .2s; }
+.map .tag text{ font-size:20px; }
 .map a:hover .tag text, .map a:focus-visible .tag text{ fill:#D2553B; }
 .map a:focus-visible .tag rect{ stroke:#D2553B; stroke-width:2; }
 .map .ripple{ animation:ripple 6s linear infinite; }
@@ -134,7 +143,7 @@ button, input, textarea{ font-family:inherit; }
 
 /* 이번 주 시안의 문장 (방명록 자리) */
 .weekly{
-  position:absolute; z-index:2; right:2.4%; bottom:3.4%; width:min(26%, 320px);
+  position:absolute; z-index:2; right:3%; top:77%; width:min(25%, 310px);
   padding:20px 22px 18px; background:#FFFDF6; transform:rotate(.6deg);
   box-shadow:0 1px 0 rgba(0,0,0,.03), 0 14px 26px -18px rgba(80,50,20,.5);
 }
@@ -165,12 +174,8 @@ button, input, textarea{ font-family:inherit; }
 .map[data-season="summer"][data-time="night"] .fx-summer{ display:inline; }   /* 여름밤 반딧불 */
 .map[data-time="night"] .fx-winter{ fill:#FFFFFF; }
 
-.map[data-time="dusk"] .tint{ fill:#F08A4B; opacity:.13; }
 .map[data-time="dusk"] .lights{ display:inline; }
 .map[data-time="dusk"] .win{ fill:#FFBE5C; }
-.map[data-time="night"] .paper{ fill:#3E4766; }
-.map[data-time="night"] .lbl-t{ fill:#F6EEDA; }   /* 밤엔 그림 전체가 남색(home.js 가 필터를 바꿈), 글자는 밝게 */
-.map[data-time="night"] .lbl-s{ fill:#D3CCDD; }
 .map[data-time="night"] .ripple{ stroke:#8FA3C8; }
 .map[data-time="night"] .only-night{ display:inline; }
 .map[data-time="night"] .moon-cut{ fill:#4A5372; }
@@ -201,12 +206,9 @@ button, input, textarea{ font-family:inherit; }
   .seasons{ grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media (max-width:600px){
-  .map .lbl-t{ font-size:40px; }
-  .map .lbl-s{ display:none; }
-  .map .tag text{ font-size:26px; }
-  .map-wrap{ border-radius:16px; }
+  .map .tag text{ font-size:34px; }
   .map-bubble{ position:relative; left:auto !important; top:auto !important; display:inline-block; margin:2px 0 10px 16%; transform:none; animation:none; font-size:13px; }
-  .weekly{ position:static; width:auto; margin:0 12px 12px; padding:16px 18px 14px; transform:none; box-shadow:0 0 0 1.5px #EADBC2; }
+  .weekly{ position:static; width:auto; margin:4px 16px 0; padding:16px 18px 14px; transform:none; }
 }
 
 /* 귤 → 시안의 글 */
