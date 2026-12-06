@@ -31,4 +31,33 @@
 
   /* 머무는 법 ------------------------------------------------------ */
   $('stayTimes').textContent = '체크인 ' + S.checkIn + ' · 체크아웃 ' + S.checkOut;
+
+  /* 집 안 둘러보기: 사진 목록 → 누르면 크게 (← → 로 넘기기) ------- */
+  var photos = S.photos || [];
+  $('inside').hidden = !photos.length;
+  $('stayPhotos').innerHTML = photos.map(function (p, i) {
+    return '<li><button type="button" data-i="' + i + '" aria-label="크게 보기: ' + u.esc(p.alt) + '">' +
+      '<img src="' + u.esc(p.thumb || p.src) + '" alt="' + u.esc(p.alt) + '" width="760" height="' + (p.wide ? 507 : 1140) + '" loading="lazy">' +
+      '</button></li>';
+  }).join('');
+  var box = u.dialog($('photoModal')), at = 0;
+  var show = function (i) {
+    at = (i + photos.length) % photos.length;
+    var p = photos[at];
+    $('photoBig').src = p.src; $('photoBig').alt = p.alt;
+    $('photoCap').textContent = p.alt;
+    $('photoCount').textContent = (at + 1) + ' / ' + photos.length;
+  };
+  $('stayPhotos').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-i]');
+    if (!b) return;
+    show(+b.getAttribute('data-i'));
+    box.open();
+  });
+  $('photoPrev').addEventListener('click', function () { show(at - 1); });
+  $('photoNext').addEventListener('click', function () { show(at + 1); });
+  $('photoModal').addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(at - 1);
+    if (e.key === 'ArrowRight') show(at + 1);
+  });
 })();

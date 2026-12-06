@@ -91,10 +91,6 @@ button, input, textarea{ font-family:inherit; }
   transition:color .2s, background .25s;
 }
 .hp-nav a:hover, .hp-nav a:focus-visible, .hp-nav a[aria-current="page"]{ color:#D2553B; background:linear-gradient(transparent 60%, rgba(233,106,78,.18) 60% 92%, transparent 92%); }
-.hp-nav .head-cart{ padding:0 14px; border-radius:999px; background:var(--tint); }
-.hp-nav .head-cart:hover{ background:#F9E3D9; }
-.head-cart-n{ display:inline-grid; place-items:center; min-width:22px; height:22px; margin-left:6px; padding:0 6px; border-radius:999px; background:var(--accent); color:#fff; font-size:16px; line-height:1; vertical-align:2px; }
-.head-cart-n[hidden]{ display:none; }
 
 /* ── 홈: 시안 지도 ──────────────────────────────────────────── */
 /* 홈은 액자 없이, 종이 지도가 곧 배경 */
@@ -105,7 +101,6 @@ body::after{     /* 종이 결 — 모든 페이지가 한 장의 크림색 종�
 body.home[data-time="dusk"]{ background-color:#F6E6D2; }
 body.home[data-time="night"]{ background-color:#353F60; }
 body.home[data-time="night"] .hp-nav a{ color:#F3EBDD; }
-body.home[data-time="night"] .hp-nav .head-cart{ color:var(--ink); }
 body.home[data-time="night"] .hp-logo img{ filter:invert(.93) sepia(.2); }
 .home .sheet{ max-width:none; padding-left:0; padding-right:0; }
 .home .hp-top{ max-width:1180px; margin-left:auto; margin-right:auto; padding:0 clamp(14px,3vw,40px); margin-bottom:0; }
@@ -317,8 +312,6 @@ body.home[data-time="night"] .hp-logo img{ filter:invert(.93) sepia(.2); }
   .cols--3, .cols--2, .rooms--grid{ grid-template-columns:1fr; }
 }
 
-/* 나무색 바탕 위에 바로 놓이는 글씨는 한 톤 진하게 */
-.hp-nav .head-cart{ background:#FBF1DC; }
 
 /* ── 본문: 둥근 카드 ─────────────────────────────────────── */
 
@@ -635,6 +628,37 @@ a.booking-link:hover .booking-name{ color:var(--blue); }
 .product-price{ padding-left:.6em; background:var(--paper); font-size:14px; color:var(--ink-2); white-space:nowrap; }
 .product button:hover .product-name, .product a:hover .product-name{ color:var(--blue); }
 .product.is-out .product-name{ color:var(--ink-3); }
+
+/* ── 시안북스테이: 집 안처럼 온통 노랑 · 집 안 사진 ───────────── */
+body.stay{ --desk:#F6CE58; }
+body.stay .opener-epigraph{ color:#3D342C; }
+body.stay .foot-copy{ color:#4A3A28; }
+
+.photo-grid{ columns:3; column-gap:12px; margin:0; padding:0; list-style:none; }
+.photo-grid li{ break-inside:avoid; margin-bottom:12px; }
+.photo-grid button{ display:block; width:100%; padding:0; border:0; border-radius:10px; overflow:hidden; background:var(--tint); cursor:zoom-in; }
+.photo-grid img{ display:block; width:100%; height:auto; transition:transform .6s var(--ease); }
+.photo-grid button:hover img, .photo-grid button:focus-visible img{ transform:scale(1.03); }
+.photo-grid button:focus-visible{ outline:2.5px solid var(--blue); outline-offset:2px; }
+
+.modal--photo{ width:auto; max-width:calc(100% - 24px); }
+.modal--photo .modal-in{ padding:48px 14px 14px; }
+.photo-big{ margin:0; }
+.photo-big img{ display:block; margin:0 auto; max-width:100%; max-height:calc(100dvh - 150px); width:auto; height:auto; border-radius:8px; }
+.photo-big figcaption{ margin-top:10px; text-align:center; font-size:14px; line-height:1.6; color:var(--ink-2); }
+.photo-count{ margin-left:6px; font-family:var(--pen); font-size:15px; color:var(--ink-3); }
+.photo-nav{
+  position:absolute; top:calc(50% + 10px); transform:translateY(-50%); width:44px; height:44px;
+  border:0; border-radius:50%; background:rgba(255,254,249,.92); box-shadow:0 0 0 1.5px var(--line);
+  font-size:28px; line-height:1; color:var(--ink); cursor:pointer;
+}
+.photo-nav:hover{ color:var(--blue); }
+.photo-prev{ left:22px; }
+.photo-next{ right:22px; }
+@media (max-width:640px){
+  .photo-grid{ columns:2; column-gap:8px; }
+  .photo-grid li{ margin-bottom:8px; }
+}
 
 /* ── 대화상자 ─────────────────────────────────────────────── */
 

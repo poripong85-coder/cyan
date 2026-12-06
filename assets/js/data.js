@@ -64,11 +64,32 @@ window.CYAN.data = {
         id: 'house',
         name: '독채 (1 · 2층)',
         en: 'The Whole House',
-        image: '',
+        image: 'assets/img/stay/5467.webp',
         summary: '붉은 고벽돌 뾰족집의 1층과 2층을 한 팀이 통째로 씁니다. 문을 열면 온통 노랑으로 가득한 내부가 따뜻하고 산뜻합니다.',
         features: ['1층 거실 · 부엌', '2층 침실', '아치 창', '욕실', '마당']
       }
     ],
+
+    /* ✏️ 집 안 사진 — 북스테이 페이지 '집 안 둘러보기'에 적은 순서대로 보입니다. 누르면 크게 보여요.
+       src: 큰 사진 · thumb: 작은 사진(목록용, 없으면 큰 사진을 씀) · wide: 가로 사진이면 true · alt: 사진 설명 */
+    photos: [
+      { src: 'assets/img/stay/5467.webp', thumb: 'assets/img/stay/5467-s.webp', wide: true, alt: '책장과 초록 안락의자, 철제 계단과 타일 식탁이 있는 노란 거실' },
+      { src: 'assets/img/stay/5418.webp', thumb: 'assets/img/stay/5418-s.webp', alt: '노란 벽 아래 책장과 안락의자, 마당이 보이는 통창' },
+      { src: 'assets/img/stay/5509.webp', thumb: 'assets/img/stay/5509-s.webp', alt: '천장이 높은 노란 벽과 책장, 벽등' },
+      { src: 'assets/img/stay/5473.webp', thumb: 'assets/img/stay/5473-s.webp', wide: true, alt: '벽돌 기둥 사이 하얀 커튼 창과 책장, 마당으로 난 통창' },
+      { src: 'assets/img/stay/5423.webp', thumb: 'assets/img/stay/5423-s.webp', alt: '하얀 커튼이 드리운 큰 창과 책장' },
+      { src: 'assets/img/stay/5550.webp', thumb: 'assets/img/stay/5550-s.webp', alt: '통창 너머 빨간 테이블과 의자, 가을 산' },
+      { src: 'assets/img/stay/5560.webp', thumb: 'assets/img/stay/5560-s.webp', alt: '계단 아래 와인잔과 타일 식탁' },
+      { src: 'assets/img/stay/5493.webp', thumb: 'assets/img/stay/5493-s.webp', alt: '불을 밝힌 복도 끝 작은 부엌' },
+      { src: 'assets/img/stay/5465.webp', thumb: 'assets/img/stay/5465-s.webp', wide: true, alt: '노란 복도와 나무 문, 벽돌로 테를 두른 부엌 입구' },
+      { src: 'assets/img/stay/5454.webp', thumb: 'assets/img/stay/5454-s.webp', alt: '벽돌로 테를 두른 문 너머 작은 부엌' },
+      { src: 'assets/img/stay/5511.webp', thumb: 'assets/img/stay/5511-s.webp', alt: '창가의 주전자와 작은 부엌' },
+      { src: 'assets/img/stay/5460.webp', thumb: 'assets/img/stay/5460-s.webp', alt: '하얀 타일 욕실과 놋대야 세면대' },
+      { src: 'assets/img/stay/5512.webp', thumb: 'assets/img/stay/5512-s.webp', alt: '유리문 너머 데크와 빨간 의자' },
+      { src: 'assets/img/stay/5521.webp', thumb: 'assets/img/stay/5521-s.webp', alt: '유리문 너머 마당 데크와 벽등' },
+      { src: 'assets/img/stay/5410.webp', thumb: 'assets/img/stay/5410-s.webp', alt: '‘CYAN HOME’ 문패와 눈 덮인 시안북스테이 그림' },
+      { src: 'assets/img/stay/5412.webp', thumb: 'assets/img/stay/5412-s.webp', alt: '빨간 줄무늬 하늘색 수납장과 나무 손잡이' }
+    ]
   },
 
   /* ✏️ 시안 공방 클래스 ------------------------------------------ */

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>시안북스테이 — 시안.</title>
 <meta name="description" content="붉은 고벽돌 뾰족집 1 · 2층을 통째로 쓰는 독채. 네이버 예약 · 에어비앤비로 예약하세요.">
-<meta name="theme-color" content="#F7F1E3">
+<meta name="theme-color" content="#F6CE58">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
@@ -27,7 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Hi+Melody&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body class="chapter">
+<body class="chapter stay">
 
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 
@@ -42,7 +42,6 @@
     <a href="gallery.html">갤러리</a>
     <a href="workshop.html">공방</a>
     <a href="shop.html">숍</a>
-    <a class="head-cart" href="shop.html#cart">장바구니<span class="head-cart-n" data-cart-count hidden>0</span></a>
   </nav>
 </header>
 <!-- /머리 -->
@@ -142,7 +141,26 @@
 
 </div>
 
+<!-- 집 안 둘러보기 (사진은 data.js → stay.photos) -->
+<section class="page" id="inside" aria-labelledby="insideTitle">
+  <h2 class="sect-title" id="insideTitle">집 안 둘러보기</h2>
+  <ul class="photo-grid" id="stayPhotos"></ul>
+</section>
+
 </main>
+
+<!-- 사진 크게 보기 -->
+<dialog class="modal modal--photo" id="photoModal" aria-label="사진 크게 보기">
+  <div class="modal-in">
+    <button class="modal-x" type="button" data-close aria-label="닫기">×</button>
+    <figure class="photo-big">
+      <img id="photoBig" src="" alt="">
+      <figcaption><span id="photoCap"></span> <span class="photo-count" id="photoCount"></span></figcaption>
+    </figure>
+    <button class="photo-nav photo-prev" type="button" id="photoPrev" aria-label="이전 사진">‹</button>
+    <button class="photo-nav photo-next" type="button" id="photoNext" aria-label="다음 사진">›</button>
+  </div>
+</dialog>
 
 <footer class="site-foot">
   <p class="foot-copy">시안. 예술적으로 쉬다. · 충남 천안시 동남구 광덕면 만복골3길 10 · © <span id="year">2026</span></p>

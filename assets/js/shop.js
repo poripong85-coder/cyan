@@ -193,11 +193,6 @@
     cartModal.open();
   };
 
-  /* 헤더의 장바구니 버튼은 이 페이지에서 바로 열기 */
-  document.querySelectorAll('.head-cart').forEach(function (a) {
-    a.addEventListener('click', function (e) { e.preventDefault(); openCart(); });
-  });
-
   /* 주문 신청 ------------------------------------------------------ */
   form.addEventListener('submit', function (e) {
     e.preventDefault();
