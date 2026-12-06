@@ -112,7 +112,7 @@ body.home[data-time="night"] .hp-logo img{ filter:invert(.93) sepia(.2); }
 
 .hp-map{ animation:rise 1s var(--ease) both; }
 .map-defs{ position:absolute; width:0; height:0; overflow:hidden; }
-.map-wrap{ position:relative; width:min(100%, 1400px, max(62vw, calc((100vh - 110px) * 1.4286))); margin:0 auto; }
+.map-wrap{ position:relative; width:min(100%, 1400px, max(62vw, calc((100vh - 110px) * 1.4286))); margin:0 auto; container-type:inline-size; }
 .map-stage{ position:relative; }
 .map-stage--tall{ display:none; }
 .map{ display:block; width:100%; height:auto; overflow:visible; }
@@ -122,8 +122,8 @@ body.home[data-time="night"] .hp-logo img{ filter:invert(.93) sepia(.2); }
 .map a:hover .art, .map a:focus-visible .art, .map a.is-hot .art{ transform:translateY(-5px) rotate(-1.2deg); }
 /* 이름표: 모두 '귤껍질 작가'와 같은 둥근 이름표 */
 .map .tag rect{ stroke:#E2C89E; stroke-width:1.6; transition:stroke .2s; }
-.map--wide .tag text{ font-size:20px; }
-.map--tall .tag text{ font-size:24px; }
+.map--wide .tag text{ font-size:23px; }     /* 지도 그림과 같은 비율로 커지고 작아짐 (지도 단위) */
+.map--tall .tag text{ font-size:27px; }
 .map a:hover .tag text, .map a:focus-visible .tag text, .map a.is-hot .tag text{ fill:#D2553B; }
 .map a:focus-visible .tag rect{ stroke:#D2553B; stroke-width:2; }
 .map .ripple{ animation:ripple 6s linear infinite; }
@@ -133,7 +133,7 @@ body.home[data-time="night"] .hp-logo img{ filter:invert(.93) sepia(.2); }
 .map-bubble{
   position:absolute; z-index:2; transform:translate(-14px, 0);
   padding:.5em .95em; border-radius:14px; background:#FFFDF6; box-shadow:0 0 0 1.5px #E2C89E;
-  font-family:var(--pen); font-size:clamp(12px,1.35vw,18px); line-height:1.35; color:#5A4A3C; white-space:nowrap;
+  font-family:var(--pen); font-size:clamp(13px,1.4cqw,20px); line-height:1.35; color:#5A4A3C; white-space:nowrap;
   animation:bob 3.2s ease-in-out infinite;
 }
 .map-bubble::before{    /* 꼬리: 위쪽 '오시는 길'을 가리킴 */
@@ -145,13 +145,13 @@ body.home[data-time="night"] .hp-logo img{ filter:invert(.93) sepia(.2); }
 
 /* 이번 주 시안의 문장 (방명록 자리) */
 .weekly{
-  position:absolute; z-index:2; right:3%; top:77%; width:min(25%, 310px);
-  padding:20px 22px 18px; background:#FFFDF6; transform:rotate(.6deg);
+  position:absolute; z-index:2; right:3%; top:76%; width:min(26%, 350px);
+  padding:clamp(14px,1.6cqw,22px) clamp(16px,1.8cqw,24px) clamp(13px,1.5cqw,20px); background:#FFFDF6; transform:rotate(.6deg);
   box-shadow:0 1px 0 rgba(0,0,0,.03), 0 14px 26px -18px rgba(80,50,20,.5);
 }
-.weekly-h{ font-family:var(--pen); font-size:clamp(19px,1.7vw,24px); font-weight:400; color:var(--ink); }
-.weekly-greet{ margin-top:6px; font-size:13px; color:var(--ink-2); }
-.weekly-line{ margin-top:10px; padding-top:10px; border-top:1.5px dashed #E8D8BC; font-size:clamp(14px,1.15vw,15.5px); line-height:1.8; color:var(--ink); }
+.weekly-h{ font-family:var(--pen); font-size:clamp(18px,1.9cqw,26px); font-weight:400; color:var(--ink); }
+.weekly-greet{ margin-top:6px; font-size:clamp(12px,1.05cqw,14.5px); color:var(--ink-2); }
+.weekly-line{ margin-top:10px; padding-top:10px; border-top:1.5px dashed #E8D8BC; font-size:clamp(13px,1.22cqw,17px); line-height:1.8; color:var(--ink); }
 
 /* ── 지도: 낮 · 해질녘 · 밤, 계절 ─────────────────────────────── */
 /* svg 의 data-time(day · dusk · night) · data-season(spring · summer · autumn · winter) 은 home.js 가 정합니다 */
@@ -207,13 +207,16 @@ body.home[data-time="night"] .hp-logo img{ filter:invert(.93) sepia(.2); }
 @media (max-width:860px){
   .seasons{ grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
-/* 휴대폰: 세로로 긴 지도(map--tall)로 바꾸고, 쪽지는 지도 아래로 */
-@media (max-width:640px){
-  .map-wrap{ width:100%; }
+/* 휴대폰 · 세로로 든 태블릿: 세로로 긴 지도(map--tall)로 바꾸고, 쪽지는 지도 아래로 */
+@media (max-width:640px), (max-width:900px) and (orientation:portrait){
+  .map-wrap{ width:min(100%, 600px); }
   .map-stage--wide{ display:none; }
   .map-stage--tall{ display:block; }
-  .map-bubble{ font-size:13px; }
+  .map-bubble{ font-size:clamp(13px,3.8cqw,18px); }
   .weekly{ position:static; width:auto; margin:10px 16px 0; padding:16px 18px 14px; transform:none; }
+  .weekly-h{ font-size:21px; }
+  .weekly-greet{ font-size:13px; }
+  .weekly-line{ font-size:15px; }
 }
 
 /* 귤 → 시안의 글 */
