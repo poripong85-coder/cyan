@@ -7,7 +7,7 @@
    ============================================================ */
 
 :root{
-  --desk:   #E7CDA6;   /* 바탕 — 밝은 원목 액자색 */
+  --desk:   #F7F1E3;   /* 바탕 — 크림색 종이 (홈 지도와 같은 종이) */
   --paper:  #FFFEF9;   /* 카드 */
   --tint:   #FAF0DE;   /* 입력 칸 · 옅은 면 */
   --line:   #EEDEC2;   /* 카드 테두리 */
@@ -36,7 +36,7 @@ html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
 body{
   margin:0;
   background-color:var(--desk);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .09' numOctaves='3' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .38 0 0 0 0 .2 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");   /* 옅은 나뭇결 */
+  transition:background-color 1.2s ease;
   color:var(--ink);
   font-family:var(--serif);
   font-size:15.5px;
@@ -97,9 +97,8 @@ button, input, textarea{ font-family:inherit; }
 .head-cart-n[hidden]{ display:none; }
 
 /* ── 홈: 시안 지도 ──────────────────────────────────────────── */
-/* 홈은 액자 없이, 종이 지도가 곧 배경 — 페이지 바탕도 지도와 같은 크림색 종이 */
-body.home{ background-color:#F7F1E3; background-image:none; transition:background-color 1.2s ease; }
-body.home::after{     /* 종이 결 (지도 그림과 바탕을 한 장으로) */
+/* 홈은 액자 없이, 종이 지도가 곧 배경 */
+body::after{     /* 종이 결 — 모든 페이지가 한 장의 크림색 종이 */
   content:""; position:fixed; inset:0; pointer-events:none; z-index:60; opacity:.55; mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -112,17 +111,20 @@ body.home[data-time="night"] .hp-logo img{ filter:invert(.93) sepia(.2); }
 .home .hp-top{ max-width:1180px; margin-left:auto; margin-right:auto; padding:0 clamp(14px,3vw,40px); margin-bottom:0; }
 
 .hp-map{ animation:rise 1s var(--ease) both; }
-.map-wrap{ position:relative; }
-.map-stage{ position:relative; width:min(100%, 1400px, max(62vw, calc((100vh - 110px) * 1.4286))); margin:0 auto; }
+.map-defs{ position:absolute; width:0; height:0; overflow:hidden; }
+.map-wrap{ position:relative; width:min(100%, 1400px, max(62vw, calc((100vh - 110px) * 1.4286))); margin:0 auto; }
+.map-stage{ position:relative; }
+.map-stage--tall{ display:none; }
 .map{ display:block; width:100%; height:auto; overflow:visible; }
 .map text{ font-family:var(--pen); fill:#4A3E34; }
 .map a{ cursor:pointer; outline:none; }
 .map .art{ transform-box:fill-box; transform-origin:50% 100%; transition:transform .45s var(--ease); }
-.map a:hover .art, .map a:focus-visible .art{ transform:translateY(-5px) rotate(-1.2deg); }
+.map a:hover .art, .map a:focus-visible .art, .map a.is-hot .art{ transform:translateY(-5px) rotate(-1.2deg); }
 /* 이름표: 모두 '귤껍질 작가'와 같은 둥근 이름표 */
 .map .tag rect{ stroke:#E2C89E; stroke-width:1.6; transition:stroke .2s; }
-.map .tag text{ font-size:20px; }
-.map a:hover .tag text, .map a:focus-visible .tag text{ fill:#D2553B; }
+.map--wide .tag text{ font-size:20px; }
+.map--tall .tag text{ font-size:24px; }
+.map a:hover .tag text, .map a:focus-visible .tag text, .map a.is-hot .tag text{ fill:#D2553B; }
 .map a:focus-visible .tag rect{ stroke:#D2553B; stroke-width:2; }
 .map .ripple{ animation:ripple 6s linear infinite; }
 @keyframes ripple{ to{ stroke-dashoffset:-120; } }
@@ -205,10 +207,13 @@ body.home[data-time="night"] .hp-logo img{ filter:invert(.93) sepia(.2); }
 @media (max-width:860px){
   .seasons{ grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
-@media (max-width:600px){
-  .map .tag text{ font-size:34px; }
-  .map-bubble{ position:relative; left:auto !important; top:auto !important; display:inline-block; margin:2px 0 10px 16%; transform:none; animation:none; font-size:13px; }
-  .weekly{ position:static; width:auto; margin:4px 16px 0; padding:16px 18px 14px; transform:none; }
+/* 휴대폰: 세로로 긴 지도(map--tall)로 바꾸고, 쪽지는 지도 아래로 */
+@media (max-width:640px){
+  .map-wrap{ width:100%; }
+  .map-stage--wide{ display:none; }
+  .map-stage--tall{ display:block; }
+  .map-bubble{ font-size:13px; }
+  .weekly{ position:static; width:auto; margin:10px 16px 0; padding:16px 18px 14px; transform:none; }
 }
 
 /* 귤 → 시안의 글 */
