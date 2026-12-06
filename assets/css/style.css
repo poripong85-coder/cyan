@@ -107,7 +107,7 @@ body.home[data-time="night"] .hp-logo img{ filter:invert(.93) sepia(.2); }
 
 .hp-map{ animation:rise 1s var(--ease) both; }
 .map-defs{ position:absolute; width:0; height:0; overflow:hidden; }
-.map-wrap{ position:relative; width:min(100%, 1400px, max(62vw, calc((100vh - 110px) * 1.4286))); margin:0 auto; container-type:inline-size; }
+.map-wrap{ position:relative; width:min(calc(100% - 2 * clamp(20px, 6vw, 110px)), 1120px, max(54vw, calc((100vh - 120px) * 1.3))); margin:0 auto; container-type:inline-size; }
 .map-stage{ position:relative; }
 .map-stage--tall{ display:none; }
 .map{ display:block; width:100%; height:auto; overflow:visible; }
@@ -118,7 +118,7 @@ body.home[data-time="night"] .hp-logo img{ filter:invert(.93) sepia(.2); }
 /* 이름표: 모두 '귤껍질 작가'와 같은 둥근 이름표 */
 .map .tag rect{ stroke:#E2C89E; stroke-width:1.6; transition:stroke .2s; }
 .map--wide .tag text{ font-size:23px; }     /* 지도 그림과 같은 비율로 커지고 작아짐 (지도 단위) */
-.map--tall .tag text{ font-size:27px; }
+.map--tall .tag text{ font-size:29px; }
 .map a:hover .tag text, .map a:focus-visible .tag text, .map a.is-hot .tag text{ fill:#D2553B; }
 .map a:focus-visible .tag rect{ stroke:#D2553B; stroke-width:2; }
 .map .ripple{ animation:ripple 6s linear infinite; }
@@ -203,7 +203,7 @@ body.home[data-time="night"] .hp-logo img{ filter:invert(.93) sepia(.2); }
 }
 /* 휴대폰 · 세로로 든 태블릿: 세로로 긴 지도(map--tall)로 바꿈 */
 @media (max-width:640px), (max-width:900px) and (orientation:portrait){
-  .map-wrap{ width:min(100%, 600px); }
+  .map-wrap{ width:min(calc(100% - 40px), 600px); }
   .map-stage--wide{ display:none; }
   .map-stage--tall{ display:block; }
   .map-bubble{ font-size:clamp(13px,3.8cqw,18px); }
