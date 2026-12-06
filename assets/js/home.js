@@ -86,20 +86,6 @@
     setInterval(mood, 5 * 60 * 1000);   // 열어 둔 채로 해가 지면 바뀜
   }
 
-  /* 이번 주 시안의 문장 — 한 주(월요일)마다 data.js 의 weekly.lines 에서 한 문장씩 돌아가며,
-     계절 인사(weekly.greetings)는 보는 날의 계절에 맞춰 자동으로 바뀝니다. */
-  var wk = d.weekly || {}, lines = wk.lines || [];
-  if ($('weeklyLine') && lines.length) {
-    var now = new Date();
-    var monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (now.getDay() + 6) % 7);
-    var week = Math.round((Date.UTC(monday.getFullYear(), monday.getMonth(), monday.getDate()) - Date.UTC(2026, 0, 5)) / 6048e5);
-    var pick = q.get('week') != null ? +q.get('week') : week;
-    $('weeklyLine').textContent = lines[((pick % lines.length) + lines.length) % lines.length];
-    var greet = (wk.greetings || {})[seasonOf(now)];
-    if (greet) $('weeklyGreet').textContent = greet; else $('weeklyGreet').hidden = true;
-  } else if ($('weeklyLine')) {
-    $('weeklyLine').closest('.weekly').hidden = true;
-  }
   /* 그림 속 이름표: 글자 폭에 맞춰 둥근 바탕을 다시 재고, 글자가 가운데 오게 */
   var fitTags = function () {
     Array.prototype.forEach.call(document.querySelectorAll('.map .tag'), function (g) {
