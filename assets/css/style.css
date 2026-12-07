@@ -258,7 +258,7 @@ body.home[data-time="night"] .hp-logo img{ filter:invert(.93) sepia(.2); }
 .cols{ display:grid; gap:clamp(12px,1.6vw,18px); margin-top:clamp(14px,2vw,20px); align-items:start; }
 .cols--3{ grid-template-columns:repeat(3,minmax(0,1fr)); }
 .cols--2{ grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); }
-/* 북스테이 이야기: 글 + 옆에 사진 한 장 */
+/* 시안 소개 — 초심, 자연, 몰입: 글 + 옆에 사진 한 장 */
 .story{ display:grid; grid-template-columns:minmax(0,40em) minmax(0,280px); gap:clamp(24px,4vw,56px); align-items:center; justify-content:space-between; }
 .story-photo{ margin:0; aspect-ratio:4/5; border-radius:12px; overflow:hidden; background:var(--tint); }
 .story-photo img{ display:block; width:100%; height:100%; object-fit:cover; }
