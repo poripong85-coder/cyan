@@ -71,24 +71,35 @@ window.CYAN.data = {
     ],
 
     /* ✏️ 집 안 사진 — 북스테이 페이지 '집 안 둘러보기'에 적은 순서대로 보입니다. 누르면 크게 보여요.
-       src: 큰 사진 · thumb: 작은 사진(목록용, 없으면 큰 사진을 씀) · wide: 가로 사진이면 true · alt: 사진 설명 */
+       floor: 층 ('1층' · '2층' — 두 층 이상이면 층마다 제목이 붙습니다) · src: 큰 사진 · thumb: 작은 사진(목록용, 없으면 큰 사진)
+       wide: 가로 사진이면 true · alt: 사진 설명 */
     photos: [
-      { src: 'assets/img/stay/5467.webp', thumb: 'assets/img/stay/5467-s.webp', wide: true, alt: '책장과 초록 안락의자, 철제 계단과 타일 식탁이 있는 노란 거실' },
-      { src: 'assets/img/stay/5418.webp', thumb: 'assets/img/stay/5418-s.webp', alt: '노란 벽 아래 책장과 안락의자, 마당이 보이는 통창' },
-      { src: 'assets/img/stay/5509.webp', thumb: 'assets/img/stay/5509-s.webp', alt: '천장이 높은 노란 벽과 책장, 벽등' },
-      { src: 'assets/img/stay/5473.webp', thumb: 'assets/img/stay/5473-s.webp', wide: true, alt: '벽돌 기둥 사이 하얀 커튼 창과 책장, 마당으로 난 통창' },
-      { src: 'assets/img/stay/5423.webp', thumb: 'assets/img/stay/5423-s.webp', alt: '하얀 커튼이 드리운 큰 창과 책장' },
-      { src: 'assets/img/stay/5550.webp', thumb: 'assets/img/stay/5550-s.webp', alt: '통창 너머 빨간 테이블과 의자, 가을 산' },
-      { src: 'assets/img/stay/5560.webp', thumb: 'assets/img/stay/5560-s.webp', alt: '계단 아래 와인잔과 타일 식탁' },
-      { src: 'assets/img/stay/5493.webp', thumb: 'assets/img/stay/5493-s.webp', alt: '불을 밝힌 복도 끝 작은 부엌' },
-      { src: 'assets/img/stay/5465.webp', thumb: 'assets/img/stay/5465-s.webp', wide: true, alt: '노란 복도와 나무 문, 벽돌로 테를 두른 부엌 입구' },
-      { src: 'assets/img/stay/5454.webp', thumb: 'assets/img/stay/5454-s.webp', alt: '벽돌로 테를 두른 문 너머 작은 부엌' },
-      { src: 'assets/img/stay/5511.webp', thumb: 'assets/img/stay/5511-s.webp', alt: '창가의 주전자와 작은 부엌' },
-      { src: 'assets/img/stay/5460.webp', thumb: 'assets/img/stay/5460-s.webp', alt: '하얀 타일 욕실과 놋대야 세면대' },
-      { src: 'assets/img/stay/5512.webp', thumb: 'assets/img/stay/5512-s.webp', alt: '유리문 너머 데크와 빨간 의자' },
-      { src: 'assets/img/stay/5521.webp', thumb: 'assets/img/stay/5521-s.webp', alt: '유리문 너머 마당 데크와 벽등' },
-      { src: 'assets/img/stay/5410.webp', thumb: 'assets/img/stay/5410-s.webp', alt: '‘CYAN HOME’ 문패와 눈 덮인 시안북스테이 그림' },
-      { src: 'assets/img/stay/5412.webp', thumb: 'assets/img/stay/5412-s.webp', alt: '빨간 줄무늬 하늘색 수납장과 나무 손잡이' }
+      { floor: '1층', src: 'assets/img/stay/exterior-night.webp', thumb: 'assets/img/stay/exterior-night-s.webp', alt: '밤에 불 밝힌 붉은 벽돌 뾰족집, 시안북스테이 현관' },
+      { floor: '1층', src: 'assets/img/stay/5467.webp', thumb: 'assets/img/stay/5467-s.webp', wide: true, alt: '책장과 초록 안락의자, 철제 계단과 타일 식탁이 있는 노란 거실' },
+      { floor: '1층', src: 'assets/img/stay/reading.webp', thumb: 'assets/img/stay/reading-s.webp', alt: '책장 앞 안락의자에 기대어 책 읽는 시간' },
+      { floor: '1층', src: 'assets/img/stay/reading-above.webp', thumb: 'assets/img/stay/reading-above-s.webp', alt: '위에서 내려다본 책장과 초록 안락의자' },
+      { floor: '1층', src: 'assets/img/stay/5509.webp', thumb: 'assets/img/stay/5509-s.webp', alt: '천장이 높은 노란 벽과 책장, 벽등' },
+      { floor: '1층', src: 'assets/img/stay/5473.webp', thumb: 'assets/img/stay/5473-s.webp', wide: true, alt: '벽돌 기둥 사이 하얀 커튼 창과 책장, 마당으로 난 통창' },
+      { floor: '1층', src: 'assets/img/stay/5550.webp', thumb: 'assets/img/stay/5550-s.webp', alt: '통창 너머 빨간 테이블과 의자, 가을 산' },
+      { floor: '1층', src: 'assets/img/stay/5560.webp', thumb: 'assets/img/stay/5560-s.webp', alt: '계단 아래 와인잔과 타일 식탁' },
+      { floor: '1층', src: 'assets/img/stay/kitchen-arch.webp', thumb: 'assets/img/stay/kitchen-arch-s.webp', alt: '벽돌 기둥 사이로 보이는 타일 부엌과 커튼 창' },
+      { floor: '1층', src: 'assets/img/stay/island-brick.webp', thumb: 'assets/img/stay/island-brick-s.webp', alt: '벽돌을 쌓은 타일 식탁과 나무 문, 자수 액자' },
+      { floor: '1층', src: 'assets/img/stay/window-books.webp', thumb: 'assets/img/stay/window-books-s.webp', alt: '덧창 달린 창 아래 낮은 책장과 벽시계' },
+      { floor: '1층', src: 'assets/img/stay/5493.webp', thumb: 'assets/img/stay/5493-s.webp', alt: '불을 밝힌 복도 끝 작은 부엌' },
+      { floor: '1층', src: 'assets/img/stay/5465.webp', thumb: 'assets/img/stay/5465-s.webp', wide: true, alt: '노란 복도와 나무 문, 벽돌로 테를 두른 부엌 입구' },
+      { floor: '1층', src: 'assets/img/stay/5511.webp', thumb: 'assets/img/stay/5511-s.webp', alt: '창가의 주전자와 작은 부엌' },
+      { floor: '1층', src: 'assets/img/stay/5460.webp', thumb: 'assets/img/stay/5460-s.webp', alt: '하얀 타일 욕실과 놋대야 세면대' },
+      { floor: '1층', src: 'assets/img/stay/5521.webp', thumb: 'assets/img/stay/5521-s.webp', alt: '유리문 너머 마당 데크와 벽등' },
+      { floor: '1층', src: 'assets/img/stay/5410.webp', thumb: 'assets/img/stay/5410-s.webp', alt: '‘CYAN HOME’ 문패와 눈 덮인 시안북스테이 그림' },
+      { floor: '1층', src: 'assets/img/stay/5412.webp', thumb: 'assets/img/stay/5412-s.webp', alt: '빨간 줄무늬 하늘색 수납장과 나무 손잡이' },
+      { floor: '2층', src: 'assets/img/stay/2f-attic.webp', thumb: 'assets/img/stay/2f-attic-s.webp', alt: '샹들리에 아래 지붕선이 그대로 보이는 다락 침실' },
+      { floor: '2층', src: 'assets/img/stay/2f-lattice.webp', thumb: 'assets/img/stay/2f-lattice-s.webp', alt: '살창 문을 열면 보이는 샹들리에와 아래층으로 트인 계단' },
+      { floor: '2층', src: 'assets/img/stay/2f-bears.webp', thumb: 'assets/img/stay/2f-bears-s.webp', alt: '아치 창가에 나란히 앉은 곰 인형 둘' },
+      { floor: '2층', src: 'assets/img/stay/2f-cabinet.webp', thumb: 'assets/img/stay/2f-cabinet-s.webp', alt: '놋쇠 장식을 두른 오래된 나무장' },
+      { floor: '2층', src: 'assets/img/stay/2f-mirror.webp', thumb: 'assets/img/stay/2f-mirror-s.webp', alt: '자개 거울과 자개장 위 시계' },
+      { floor: '2층', src: 'assets/img/stay/2f-roses.webp', thumb: 'assets/img/stay/2f-roses-s.webp', alt: '장미 그림 액자 앞에 세워 둔 책 두 권' },
+      { floor: '2층', src: 'assets/img/stay/2f-lookdown.webp', thumb: 'assets/img/stay/2f-lookdown-s.webp', alt: '2층에서 내려다본 통창 너머 빨간 테이블과 의자' },
+      { floor: '2층', src: 'assets/img/stay/2f-shelf.webp', thumb: 'assets/img/stay/2f-shelf-s.webp', alt: '계단에서 내려다본 책장과 ‘세계의 명화’' }
     ]
   },
 

@@ -35,10 +35,18 @@
   /* 집 안 둘러보기: 사진 목록 → 누르면 크게 (← → 로 넘기기) ------- */
   var photos = S.photos || [];
   $('inside').hidden = !photos.length;
-  $('stayPhotos').innerHTML = photos.map(function (p, i) {
+  var floors = [];
+  photos.forEach(function (p) { if (floors.indexOf(p.floor || '') < 0) floors.push(p.floor || ''); });
+  var tile = function (p) {
+    var i = photos.indexOf(p);
     return '<li><button type="button" data-i="' + i + '" aria-label="크게 보기: ' + u.esc(p.alt) + '">' +
       '<img src="' + u.esc(p.thumb || p.src) + '" alt="' + u.esc(p.alt) + '" width="760" height="' + (p.wide ? 507 : 1140) + '" loading="lazy">' +
       '</button></li>';
+  };
+  $('stayPhotos').innerHTML = floors.map(function (f) {
+    var mine = photos.filter(function (p) { return (p.floor || '') === f; });
+    return (floors.length > 1 && f ? '<h3 class="photo-floor">' + u.esc(f) + '</h3>' : '') +
+      '<ul class="photo-grid">' + mine.map(tile).join('') + '</ul>';
   }).join('');
   var box = u.dialog($('photoModal')), at = 0;
   var show = function (i) {

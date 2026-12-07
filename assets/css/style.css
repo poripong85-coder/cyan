@@ -635,6 +635,9 @@ body.stay .opener-epigraph{ color:#3D342C; }
 body.stay .foot-copy{ color:#4A3A28; }
 
 .photo-grid{ columns:3; column-gap:12px; margin:0; padding:0; list-style:none; }
+.photo-floor{ margin:30px 0 12px; font-family:var(--pen); font-size:22px; font-weight:400; color:var(--ink); }
+.photo-floor::after{ content:""; display:block; width:28px; height:3px; margin-top:6px; border-radius:2px; background:var(--desk); }
+.photo-floor:first-child{ margin-top:0; }
 .photo-grid li{ break-inside:avoid; margin-bottom:12px; }
 .photo-grid button{ display:block; width:100%; padding:0; border:0; border-radius:10px; overflow:hidden; background:var(--tint); cursor:zoom-in; }
 .photo-grid img{ display:block; width:100%; height:auto; transition:transform .6s var(--ease); }
