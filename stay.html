@@ -117,8 +117,8 @@
 </g></g></svg>
 </header>
 
-<!-- 한 화면에: 머무는 집 · 예약하기 · 머무는 법 (내용은 data.js → stay) -->
-<div class="cols cols--3">
+<!-- 한 화면에: 머무는 집 · 예약하기 · 공간 안내 (내용은 data.js → stay) -->
+<div class="cols cols--3 cols--stay">
 
 <section class="page" id="rooms">
   <h2 class="sect-title">머무는 집</h2>
@@ -127,14 +127,17 @@
 
 <section class="page" id="book">
   <h2 class="sect-title">예약하기</h2>
-  <p class="prose-note">빈 날짜 · 요금 확인과 예약 · 결제는 예약 사이트에서 해요.</p>
+  <p class="prose-note">예약은 아래 사이트에서 가능해요.</p>
   <ul class="booking-links" id="stayLinks"></ul>
 </section>
 
 <section class="page" id="info">
-  <h2 class="sect-title">머무는 법</h2>
+  <h2 class="sect-title">공간 안내</h2>
   <dl class="glossary glossary--tight">
     <div><dt>시간</dt><dd id="stayTimes">체크인 15:00 · 체크아웃 11:00</dd></div>
+    <div><dt>위치</dt><dd><span data-site="address">충남 천안시 동남구 광덕면 만복골3길 10</span> <a class="link" data-site="mapUrl" href="#" target="_blank" rel="noopener">지도 ↗</a><span class="info-sub" id="stayPlace"></span></dd></div>
+    <div id="stayHaveRow"><dt>구비된 것</dt><dd><ul class="dots" id="stayHave"></ul><span class="info-sub" id="stayShared"></span></dd></div>
+    <div id="stayRulesRow"><dt>이용 규칙</dt><dd><ul class="info-list" id="stayRules"></ul></dd></div>
     <div><dt>문의</dt><dd><a class="link" data-site="email" href="mailto:cyan.gallery.house@gmail.com">cyan.gallery.house@gmail.com</a></dd></div>
   </dl>
 </section>

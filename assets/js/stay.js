@@ -29,8 +29,15 @@
     '</a></li>';
   }).join('');
 
-  /* 머무는 법 ------------------------------------------------------ */
+  /* 공간 안내: 시간 · 위치 · 구비된 것 · 이용 규칙 ------------------ */
   $('stayTimes').textContent = '체크인 ' + S.checkIn + ' · 체크아웃 ' + S.checkOut;
+  var li = function (t) { return '<li>' + u.esc(t) + '</li>'; };
+  $('stayPlace').textContent = S.place || '';
+  $('stayShared').textContent = S.shared || '';
+  $('stayHave').innerHTML = (S.amenities || []).map(li).join('');
+  $('stayHaveRow').hidden = !(S.amenities || []).length && !S.shared;
+  $('stayRules').innerHTML = (S.rules || []).map(li).join('');
+  $('stayRulesRow').hidden = !(S.rules || []).length;
 
   /* 집 안 둘러보기: 사진 목록 → 누르면 크게 (← → 로 넘기기) ------- */
   var photos = S.photos || [];

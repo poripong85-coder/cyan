@@ -258,6 +258,11 @@ body.home[data-time="night"] .hp-logo img{ filter:invert(.93) sepia(.2); }
 .cols{ display:grid; gap:clamp(12px,1.6vw,18px); margin-top:clamp(14px,2vw,20px); align-items:start; }
 .cols--3{ grid-template-columns:repeat(3,minmax(0,1fr)); }
 .cols--2{ grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); }
+/* 북스테이: 머무는 집 · 예약하기 나란히, 공간 안내는 그 아래 한 줄 가득 */
+.cols--stay{ grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; }
+.cols--stay .frame{ aspect-ratio:16/9; }
+.cols--stay #info{ grid-column:1 / -1; }
+.cols--stay #info .glossary--tight > div{ grid-template-columns:6.5em minmax(0,1fr); }
 .cols .page{ margin-top:0; padding:clamp(20px,2.4vw,28px); }
 .col-stack{ display:grid; gap:clamp(12px,1.6vw,18px); }
 .cols .sect-title{ font-size:21px; margin-bottom:14px; }
@@ -265,6 +270,14 @@ body.home[data-time="night"] .hp-logo img{ filter:invert(.93) sepia(.2); }
 .glossary.glossary--tight{ max-width:none; }
 .glossary.glossary--tight > div{ grid-template-columns:4.6em minmax(0,1fr); gap:10px; padding:10px 0; }
 .glossary.glossary--tight dd{ font-size:14px; line-height:1.75; overflow-wrap:anywhere; }
+.info-sub{ display:block; margin-top:4px; font-size:13px; color:var(--ink-2); }
+.info-sub:empty{ display:none; }
+#stayHave li{ white-space:nowrap; }           /* 항목 중간에서 줄이 바뀌지 않게 */
+#stayHave li + li::before{ content:"\00a0· "; white-space:normal; }
+.info-list{ margin:0; padding:0; list-style:none; }
+.info-list li{ position:relative; padding-left:12px; }
+.info-list li + li{ margin-top:5px; }
+.info-list li::before{ content:""; position:absolute; left:1px; top:.78em; width:4px; height:4px; border-radius:50%; background:var(--ink-3); }
 
 .duo-art{ display:grid; grid-template-columns:1.35fr 1fr; gap:10px; align-items:end; margin-bottom:12px; }
 .duo-art figure{ margin:0; }
@@ -310,6 +323,7 @@ body.home[data-time="night"] .hp-logo img{ filter:invert(.93) sepia(.2); }
 @media (max-width:860px){
   .opener{ grid-template-columns:1fr; }
   .cols--3, .cols--2, .rooms--grid{ grid-template-columns:1fr; }
+  .cols--stay #info .glossary--tight > div{ grid-template-columns:4.6em minmax(0,1fr); }
 }
 
 
