@@ -259,10 +259,10 @@ body.home[data-time="night"] .hp-logo img{ filter:invert(.93) sepia(.2); }
 .cols--3{ grid-template-columns:repeat(3,minmax(0,1fr)); }
 .cols--2{ grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); }
 /* 시안 소개 — 초심, 자연, 몰입: 글 + 옆에 사진 한 장 */
-.story{ display:grid; grid-template-columns:minmax(0,40em) minmax(0,280px); gap:clamp(24px,4vw,56px); align-items:center; justify-content:space-between; }
-.story-photo{ margin:0; aspect-ratio:4/5; border-radius:12px; overflow:hidden; background:var(--tint); }
+.story{ display:grid; grid-template-columns:minmax(0,40em) minmax(0,240px); gap:clamp(24px,4vw,56px); align-items:center; justify-content:space-between; }
+.story-photo{ margin:0; aspect-ratio:1/1; border-radius:12px; overflow:hidden; background:var(--tint); }
 .story-photo img{ display:block; width:100%; height:100%; object-fit:cover; }
-@media (max-width:860px){ .story{ grid-template-columns:1fr; } .story-photo{ aspect-ratio:4/3; } .story-photo img{ object-position:50% 70%; } }
+@media (max-width:860px){ .story{ grid-template-columns:1fr; } .story-photo{ aspect-ratio:4/3; } .story-photo img{ object-position:50% 35%; } }
 
 /* 북스테이: 머무는 집 · 예약하기 나란히, 공간 안내는 그 아래 한 줄 가득 */
 .cols--stay{ grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; }
