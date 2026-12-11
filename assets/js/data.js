@@ -90,7 +90,6 @@ window.CYAN.data = {
     photos: [
       { floor: '1층', src: 'assets/img/stay/exterior-night.webp', thumb: 'assets/img/stay/exterior-night-s.webp', alt: '밤에 불 밝힌 붉은 벽돌 뾰족집, 시안북스테이 현관' },
       { floor: '1층', src: 'assets/img/stay/5467.webp', thumb: 'assets/img/stay/5467-s.webp', wide: true, alt: '책장과 초록 안락의자, 철제 계단과 타일 식탁이 있는 노란 거실' },
-      { floor: '1층', src: 'assets/img/stay/reading.webp', thumb: 'assets/img/stay/reading-s.webp', alt: '책장 앞 안락의자에 기대어 책 읽는 시간' },
       { floor: '1층', src: 'assets/img/stay/reading-above.webp', thumb: 'assets/img/stay/reading-above-s.webp', alt: '위에서 내려다본 책장과 초록 안락의자' },
       { floor: '1층', src: 'assets/img/stay/5509.webp', thumb: 'assets/img/stay/5509-s.webp', alt: '천장이 높은 노란 벽과 책장, 벽등' },
       { floor: '1층', src: 'assets/img/stay/5473.webp', thumb: 'assets/img/stay/5473-s.webp', wide: true, alt: '벽돌 기둥 사이 하얀 커튼 창과 책장, 마당으로 난 통창' },
@@ -128,7 +127,7 @@ window.CYAN.data = {
         en: 'Hand-building Ceramics',
         image: '',
         duration: '2시간',
-        price: 55000,
+        price: 45000,
         summary: '물레 없이 손으로 흙을 주무르고 쌓아 올려, 나만의 그릇을 빚습니다.',
         /* 반복 일정: days(0=일 … 6=토) 요일마다 times 시간에 열립니다. */
         schedule: { days: [6], times: ['11:00', '15:00'] },
@@ -142,7 +141,7 @@ window.CYAN.data = {
         en: 'Ceramic Mobile',
         image: '',
         duration: '2시간 30분',
-        price: 68000,
+        price: 30000,
         summary: '흙으로 작은 조각을 빚어 굽고, 실에 꿰어 모빌로 완성합니다. 계절마다 모양이 바뀌어요.',
         /* ✏️ 계절 모양 — 지금 계절 모양에 '지금' 표시가 붙습니다. 여름 · 가을 모양이 생기면 summer · autumn 을 더하세요. */
         seasons: { winter: '눈사람 · 눈송이', spring: '벚꽃잎' },
