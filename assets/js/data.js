@@ -217,12 +217,16 @@ window.CYAN.data = {
   writings: [
   ],
 
-  /* ✏️ 시안의 사계절 (시안 소개 페이지) ----------------------------
-     사진을 assets/img/ 에 넣고 경로를 적으면 칸이 채워집니다. 지금 계절 칸에는 '지금' 표시가 붙습니다. */
-  seasons: {
-    spring: { image: 'assets/img/seasons/spring.webp', caption: '봄의 시안' },    // 3–5월
-    summer: { image: 'assets/img/seasons/summer.webp', caption: '여름의 시안' },  // 6–8월
-    autumn: { image: 'assets/img/seasons/autumn.webp', caption: '가을의 시안' },  // 9–11월
-    winter: { image: 'assets/img/seasons/winter.webp', caption: '겨울의 시안' }   // 12–2월
-  }
+  /* ✏️ 시안의 사계절 사진첩 (시안 소개 페이지) — 적은 순서대로, group(봄 · 여름 · 가을 · 겨울)마다 묶여요.
+     src: 사진 · thumb: 작은 사진 · caption: 사진 아래 손글씨 한 줄 · alt: 사진 설명(크게 볼 때 아래에 나와요)
+     지금 계절 묶음에는 '지금' 표시가 붙습니다. */
+  seasonPhotos: [
+    { group: '봄',   src: 'assets/img/stay/yard-spring.webp', thumb: 'assets/img/stay/yard-spring-s.webp', wide: true, caption: '꽃 핀 벽돌집', alt: '붉은 꽃 핀 봄날의 벽돌 뾰족집' },
+    { group: '봄',   src: 'assets/img/gallery/arch.webp', thumb: 'assets/img/gallery/arch-s.webp', wide: true, caption: '아치 너머 봄', alt: '갤러리 벽돌 아치 너머 꽃 핀 나무와 산' },
+    { group: '여름', src: 'assets/img/seasons/summer.webp', thumb: 'assets/img/seasons/summer-s.webp', wide: true, caption: '초록 산 아래', alt: '초록 산 아래 여름의 벽돌집' },
+    { group: '여름', src: 'assets/img/stay/yard-path.webp', thumb: 'assets/img/stay/yard-path-s.webp', wide: true, caption: '장미 핀 정원 길', alt: '장미 핀 초록 정원 길과 손수레' },
+    { group: '가을', src: 'assets/img/seasons/autumn.webp', thumb: 'assets/img/seasons/autumn-s.webp', wide: true, caption: '하얀 억새', alt: '하얗게 핀 가을 억새' },
+    { group: '겨울', src: 'assets/img/seasons/winter.webp', thumb: 'assets/img/seasons/winter-s.webp', wide: true, caption: '눈 오는 날', alt: '눈 내리는 날의 벽돌집' },
+    { group: '겨울', src: 'assets/img/seasons/winter-terrace.webp', thumb: 'assets/img/seasons/winter-terrace-s.webp', wide: true, caption: '눈 덮인 테라스', alt: '위에서 내려다본 눈 덮인 테라스와 굴뚝' }
+  ]
 };

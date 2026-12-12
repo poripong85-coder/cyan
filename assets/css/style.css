@@ -98,10 +98,10 @@ body::after{     /* 종이 결 — 모든 페이지가 한 장의 크림색 종�
   content:""; position:fixed; inset:0; pointer-events:none; z-index:60; opacity:.55; mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-body.home[data-time="dusk"]{ background-color:#F6E6D2; }
-body.home[data-time="night"]{ background-color:#353F60; }
-body.home[data-time="night"] .hp-nav a{ color:#F3EBDD; }
-body.home[data-time="night"] .hp-logo img{ filter:invert(.93) sepia(.2); }
+html[data-time="dusk"] body.home{ background-color:#F6E6D2; }
+html[data-time="night"] body.home{ background-color:#353F60; }
+html[data-time="night"] body.home .hp-nav a{ color:#F3EBDD; }
+html[data-time="night"] body.home .hp-logo img{ filter:invert(.93) sepia(.2); }
 .home .sheet{ max-width:none; padding-left:0; padding-right:0; }
 .home .hp-top{ max-width:1180px; margin-left:auto; margin-right:auto; padding:0 clamp(14px,3vw,40px); margin-bottom:0; }
 
@@ -148,35 +148,39 @@ body.home[data-time="night"] .hp-logo img{ filter:invert(.93) sepia(.2); }
 @keyframes bob-side{ 50%{ transform:translate(0, calc(-50% - 4px)); } }
 
 /* ── 지도: 낮 · 해질녘 · 밤, 계절 ─────────────────────────────── */
-/* svg 의 data-time(day · dusk · night) · data-season(spring · summer · autumn · winter) 은 home.js 가 정합니다 */
+/* <html> 의 data-time(day · dusk · night) · data-season(spring · summer · autumn · winter) 은 index.html <head> 의 cyanMood 가 정합니다 */
+[data-time="dusk"] .map .art{ filter:url(#pastel-dusk); }
+[data-time="night"] .map .art{ filter:url(#pastel-night); }
+.map a[href="#letters"] .art{ filter:url(#pastel); }       /* 귤은 밤에도 등불처럼 밝게 */
+[data-time="dusk"] .map .lights, [data-time="night"] .map .lights{ filter:url(#glow); }
 .map .only-night, .map .fx, .map .lights{ display:none; }
 .map .crown{ transition:fill 1s; }
-.map[data-season="spring"] .crown.c1{ fill:#B7DE9E; } .map[data-season="spring"] .crown.c2{ fill:#F6C9D2; }
-.map[data-season="summer"] .crown.c1{ fill:#8ECB86; } .map[data-season="summer"] .crown.c2{ fill:#9CD39A; }
-.map[data-season="autumn"] .crown.c1{ fill:#F0B35A; } .map[data-season="autumn"] .crown.c2{ fill:#E8875A; }
+[data-season="spring"] .map .crown.c1{ fill:#B7DE9E; } [data-season="spring"] .map .crown.c2{ fill:#F6C9D2; }
+[data-season="summer"] .map .crown.c1{ fill:#8ECB86; } [data-season="summer"] .map .crown.c2{ fill:#9CD39A; }
+[data-season="autumn"] .map .crown.c1{ fill:#F0B35A; } [data-season="autumn"] .map .crown.c2{ fill:#E8875A; }
 .map .bare{ display:none; }
-.map[data-season="winter"] .crown{ display:none; }
-.map[data-season="winter"] .bare{ display:inline; }
-.map[data-season="winter"] .nut, .map[data-season="spring"] .nut{ display:none; }
-.map[data-season="autumn"] .nut{ fill:#9C7A4E; }
-.map[data-season="winter"] .roof{ fill:#FCFCFD; }       /* 눈 덮인 지붕 */
-.map[data-season="spring"] .fx-spring,
-.map[data-season="autumn"] .fx-autumn,
-.map[data-season="winter"] .fx-winter{ display:inline; }
+[data-season="winter"] .map .crown{ display:none; }
+[data-season="winter"] .map .bare{ display:inline; }
+[data-season="winter"] .map .nut, [data-season="spring"] .map .nut{ display:none; }
+[data-season="autumn"] .map .nut{ fill:#9C7A4E; }
+[data-season="winter"] .map .roof{ fill:#FCFCFD; }       /* 눈 덮인 지붕 */
+[data-season="spring"] .map .fx-spring,
+[data-season="autumn"] .map .fx-autumn,
+[data-season="winter"] .map .fx-winter{ display:inline; }
 .map .fx-autumn path:nth-child(3n){ fill:#E5603F; }
 .map .fx-autumn path:nth-child(3n+1){ fill:#F0A23A; }
 .map .fx-autumn path:nth-child(3n+2){ fill:#C98B4B; }
 .map .fx-winter{ fill:#C9D6E0; }
-.map[data-season="summer"][data-time="night"] .fx-summer{ display:inline; }   /* 여름밤 반딧불 */
-.map[data-time="night"] .fx-winter{ fill:#FFFFFF; }
+[data-season="summer"][data-time="night"] .map .fx-summer{ display:inline; }   /* 여름밤 반딧불 */
+[data-time="night"] .map .fx-winter{ fill:#FFFFFF; }
 
-.map[data-time="dusk"] .lights{ display:inline; }
-.map[data-time="dusk"] .win{ fill:#FFBE5C; }
-.map[data-time="night"] .ripple{ stroke:#8FA3C8; }
-.map[data-time="night"] .only-night{ display:inline; }
-.map[data-time="night"] .moon-cut{ fill:#4A5372; }
-.map[data-time="night"] .lights{ display:inline; }
-.map[data-time="night"] .win{ fill:#FFE38C; }
+[data-time="dusk"] .map .lights{ display:inline; }
+[data-time="dusk"] .map .win{ fill:#FFBE5C; }
+[data-time="night"] .map .ripple{ stroke:#8FA3C8; }
+[data-time="night"] .map .only-night{ display:inline; }
+[data-time="night"] .map .moon-cut{ fill:#4A5372; }
+[data-time="night"] .map .lights{ display:inline; }
+[data-time="night"] .map .win{ fill:#FFE38C; }
 
 /* 귤 창 버튼 · 고맙습니다 문장 */
 .hp-btn{
@@ -188,19 +192,34 @@ body.home[data-time="night"] .hp-logo img{ filter:invert(.93) sepia(.2); }
 .hp-btn:disabled{ background:#EBD9BE; cursor:default; transform:none; }
 .guest-thanks{ font-size:14.5px; line-height:1.8; color:#7A6B5C; margin-top:8px; }
 
-/* 시안 소개: 시안의 사계절 */
-.seasons{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
-.season-tile{ position:relative; aspect-ratio:2/1; border-radius:12px; overflow:hidden; background:var(--tint); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
-.season-tile img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-.season-name{ position:relative; font-family:var(--pen); font-size:20px; color:#B4765A; }
-.season-tile small{ position:relative; font-size:12px; color:#C49A80; }
-.season-tile.has-photo .season-name{ position:absolute; left:10px; bottom:8px; padding:0 10px; border-radius:999px; background:rgba(252,247,236,.88); font-size:17px; color:var(--ink); }
-.season-now{ position:absolute; top:8px; right:8px; padding:0 10px; border-radius:999px; background:var(--accent); color:#fff; font-family:var(--pen); font-size:15px; }
-.season-tile.is-now{ box-shadow:0 0 0 2px var(--accent) inset; }
+/* 시안 소개: 시안의 사계절 사진첩 — 계절마다 묶고, 폴라로이드처럼 붙인 사진 (누르면 크게) */
+.album{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px 44px; align-items:start; }
+.album .photo-group + .photo-group{ margin-top:0; }
+.album .photo-floor{ margin-bottom:14px; }
+.album .is-spring .photo-floor::after{ background:#F2A0B4; }
+.album .is-summer .photo-floor::after{ background:#8ECB86; }
+.album .is-autumn .photo-floor::after{ background:#F0B35A; }
+.album .is-winter .photo-floor::after{ background:#90BCE0; }
+.album .photo-grid{ columns:auto; display:flex; flex-wrap:wrap; gap:18px; padding:2px 4px; }
+.album .photo-grid li{ width:calc(50% - 9px); margin:0; }
+.album .photo-grid button{ padding:8px 8px 0; border-radius:3px; background:#fff; transform:rotate(-1.6deg);
+  box-shadow:0 1px 2px rgba(60,40,20,.12), 0 10px 20px -12px rgba(60,40,20,.4); transition:transform .4s var(--ease); }
+.album .photo-grid li:nth-child(2n) button{ transform:rotate(1.8deg); }
+.album .photo-grid button:hover, .album .photo-grid button:focus-visible{ transform:rotate(0) translateY(-3px); }
+.album .photo-grid img{ aspect-ratio:4/3; object-fit:cover; border-radius:1px; }
+.album .photo-grid button:hover img, .album .photo-grid button:focus-visible img{ transform:none; }
+.photo-tag{ display:block; padding:6px 2px 9px; font-family:var(--pen); font-size:15px; line-height:1.3; color:var(--ink-2); text-align:center; }
+.photo-floor .season-now{ display:inline-block; margin-left:8px; padding:0 10px; border-radius:999px; background:var(--accent); color:#fff; font-size:14px; vertical-align:2px; }
+@media (max-width:860px){ .album{ grid-template-columns:1fr; gap:26px; } }
 
-@media (max-width:860px){
-  .seasons{ grid-template-columns:repeat(2,minmax(0,1fr)); }
-}
+/* 시안 소개 · 두 채의 집: 홈 지도와 같은 그림 하나 + 건물 아래 이름 */
+.duo-scene{ margin:0 0 12px; }
+.duo-scene .plate-art{ display:block; width:100%; height:auto; }
+.duo-cap{ position:relative; height:1.6em; margin-top:4px; font-family:var(--pen); font-size:15px; }
+.duo-cap span{ position:absolute; top:0; transform:translateX(-50%); white-space:nowrap; }
+.duo-cap-stay{ left:16%; }      /* 북스테이 가운데 (그림 폭의 16%) */
+.duo-cap-gallery{ left:70%; }   /* 갤러리 가운데 (그림 폭의 70%) */
+
 /* 휴대폰 · 세로로 든 태블릿: 세로로 긴 지도(map--tall)로 바꿈 */
 @media (max-width:640px), (max-width:900px) and (orientation:portrait){
   .map-wrap{ width:min(calc(100% - 40px), 600px); }
@@ -285,13 +304,9 @@ body.home[data-time="night"] .hp-logo img{ filter:invert(.93) sepia(.2); }
 .info-list li + li{ margin-top:5px; }
 .info-list li::before{ content:""; position:absolute; left:1px; top:.78em; width:4px; height:4px; border-radius:50%; background:var(--ink-3); }
 
-.duo-art{ display:grid; grid-template-columns:1.35fr 1fr; gap:10px; align-items:end; margin-bottom:12px; }
-.duo-art figure{ margin:0; }
-.duo-art .plate-art{ display:block; width:100%; height:auto; }
 /* 두 채의 집: 아주 연한 초록 칸 */
 .page#buildings{ background:#F1F6E8; box-shadow:0 0 0 2.5px #D9E6C6 inset; }
-.page#buildings .mini-list li, .page#buildings .duo-art figcaption{ color:#5A5245; }
-.duo-art figcaption{ margin-top:4px; text-align:center; font-family:var(--pen); font-size:15px; color:var(--ink-2); }
+.page#buildings .mini-list li, .page#buildings .duo-cap{ color:#5A5245; }
 .mini-list li{ font-size:13.5px; line-height:1.7; color:var(--ink-2); }
 .mini-list li + li{ margin-top:6px; }
 .mini-list b{ font-family:var(--pen); font-weight:400; font-size:16px; color:var(--ink); margin-right:4px; }
@@ -660,9 +675,9 @@ body.gallery .opener-epigraph{ color:#2E3640; }
 body.gallery .foot-copy{ color:#2E3A48; }
 
 .photo-grid{ columns:3; column-gap:12px; margin:0; padding:0; list-style:none; }
-.photo-floor{ margin:30px 0 12px; font-family:var(--pen); font-size:22px; font-weight:400; color:var(--ink); }
+.photo-floor{ margin:0 0 12px; font-family:var(--pen); font-size:22px; font-weight:400; color:var(--ink); }
 .photo-floor::after{ content:""; display:block; width:28px; height:3px; margin-top:6px; border-radius:2px; background:var(--desk); }
-.photo-floor:first-child{ margin-top:0; }
+.photo-group + .photo-group{ margin-top:30px; }
 .photo-grid li{ break-inside:avoid; margin-bottom:12px; }
 .photo-grid button{ display:block; width:100%; padding:0; border:0; border-radius:10px; overflow:hidden; background:var(--tint); cursor:zoom-in; }
 .photo-grid img{ display:block; width:100%; height:auto; transition:transform .6s var(--ease); }

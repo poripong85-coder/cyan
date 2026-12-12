@@ -1,4 +1,4 @@
-/* CYAN — 시안 소개: 시안의 사계절 (data.js → seasons 에서 자동) */
+/* CYAN — 시안 소개: 시안의 사계절 사진첩 (data.js → seasonPhotos 에서 자동) */
 (function () {
   'use strict';
 
@@ -6,18 +6,18 @@
   var list = document.getElementById('seasonList');
   if (!list) return;
 
+  var photos = d.seasonPhotos || [];
+  document.getElementById('seasons').hidden = !photos.length;
+  u.photoGallery(photos, list, document.getElementById('photoModal'));
+
+  /* 계절 묶음마다 색을 입히고, 지금 계절에는 '지금' 표시 */
+  var KEY = { '봄': 'spring', '여름': 'summer', '가을': 'autumn', '겨울': 'winter' };
   var m = new Date().getMonth() + 1;
   var now = m >= 3 && m <= 5 ? 'spring' : m >= 6 && m <= 8 ? 'summer' : m >= 9 && m <= 11 ? 'autumn' : 'winter';
-  var seasons = d.seasons || {};
-
-  list.innerHTML = ['spring', 'summer', 'autumn', 'winter'].map(function (key) {
-    var s = seasons[key] || {};
-    var cls = 'season-tile' + (s.image ? ' has-photo' : '') + (key === now ? ' is-now' : '');
-    return '<li class="' + cls + '">' +
-      (s.image ? '<img src="' + u.esc(s.image) + '" alt="' + u.esc(s.caption || '') + '" loading="lazy">' : '') +
-      '<span class="season-name">' + u.esc(s.caption || '') + '</span>' +
-      (s.image ? '' : '<small>사진을 준비하고 있어요</small>') +
-      (key === now ? '<span class="season-now">지금</span>' : '') +
-    '</li>';
-  }).join('');
+  list.querySelectorAll('.photo-group').forEach(function (g) {
+    var key = KEY[g.getAttribute('data-group')];
+    if (!key) return;
+    g.classList.add('is-' + key);
+    if (key === now) g.querySelector('.photo-floor').insertAdjacentHTML('beforeend', ' <span class="season-now">지금</span>');
+  });
 })();

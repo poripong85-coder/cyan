@@ -55,36 +55,8 @@
   });
 
   /* 낮 · 해질녘 · 밤, 그리고 계절 ------------------------------ */
-  /* 보는 사람의 시계로 정해집니다. 미리 보기: index.html?time=night&season=spring */
-  var scenes = document.querySelectorAll('.map');   // 넓은 화면용 · 휴대폰용 지도
-  var q = new URLSearchParams(location.search);
-  var seasonOf = function (now) {
-    var m = now.getMonth() + 1;
-    return q.get('season') || (m >= 3 && m <= 5 ? 'spring' : m >= 6 && m <= 8 ? 'summer' : m >= 9 && m <= 11 ? 'autumn' : 'winter');
-  };
-  if (scenes.length) {
-    var SUNSET = { spring: 18.5, summer: 19.5, autumn: 17.5, winter: 17 };   // 해 지는 시각 (대략)
-    var SUNRISE = { spring: 6, summer: 5.5, autumn: 6.5, winter: 7.5 };
-    var arts = document.querySelectorAll('.map .art');
-    var lights = document.querySelectorAll('.map .lights');
-
-    var mood = function () {
-      var now = new Date(), h = now.getHours() + now.getMinutes() / 60;
-      var season = seasonOf(now);
-      var set = SUNSET[season] || 18, rise = SUNRISE[season] || 6.5;
-      var time = q.get('time') ||
-        (h >= set - 1 && h < set + 0.5 ? 'dusk' : (h >= set + 0.5 || h < rise) ? 'night' : 'day');
-      Array.prototype.forEach.call(scenes, function (sc) { sc.setAttribute('data-time', time); sc.setAttribute('data-season', season); });
-      document.body.setAttribute('data-time', time);   // 지도와 이어진 페이지 바탕도 같이 (해질녘 · 밤)
-      var f = time === 'day' ? 'url(#pastel)' : 'url(#pastel-' + time + ')';
-      Array.prototype.forEach.call(arts, function (g) {
-        if (!g.closest('a[href="#letters"]')) g.setAttribute('filter', f);   // 귤은 밤에도 등불처럼 밝게
-      });
-      Array.prototype.forEach.call(lights, function (g) { g.setAttribute('filter', time === 'day' ? 'url(#pastel)' : 'url(#glow)'); });
-    };
-    mood();
-    setInterval(mood, 5 * 60 * 1000);   // 열어 둔 채로 해가 지면 바뀜
-  }
+  /* 처음 정하는 건 index.html <head> 의 cyanMood (그리기 전에). 열어 둔 채로 해가 지면 바뀌도록 5분마다 다시. */
+  if (window.cyanMood) setInterval(window.cyanMood, 5 * 60 * 1000);
 
   /* 그림 속 이름표: 글자 폭에 맞춰 둥근 바탕을 다시 재고, 글자가 가운데 오게 */
   var fitTags = function () {

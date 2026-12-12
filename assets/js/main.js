@@ -161,17 +161,20 @@
      floor 가 두 가지 이상이면 그 이름마다 제목을 붙여 묶습니다. */
   util.photoGallery = function (photos, list, modal) {
     if (!list || !modal || !photos.length) return;
+    var groupOf = function (p) { return p.group || p.floor || ''; };   // 층 · 계절 같은 묶음 이름
     var groups = [];
-    photos.forEach(function (p) { if (groups.indexOf(p.floor || '') < 0) groups.push(p.floor || ''); });
+    photos.forEach(function (p) { if (groups.indexOf(groupOf(p)) < 0) groups.push(groupOf(p)); });
     var tile = function (p) {
       return '<li><button type="button" data-i="' + photos.indexOf(p) + '" aria-label="크게 보기: ' + util.esc(p.alt) + '">' +
         '<img src="' + util.esc(p.thumb || p.src) + '" alt="' + util.esc(p.alt) + '" width="760" height="' + (p.wide ? 507 : 1140) + '" loading="lazy">' +
+        (p.caption ? '<span class="photo-tag">' + util.esc(p.caption) + '</span>' : '') +
         '</button></li>';
     };
     list.innerHTML = groups.map(function (g) {
-      var mine = photos.filter(function (p) { return (p.floor || '') === g; });
-      return (groups.length > 1 && g ? '<h3 class="photo-floor">' + util.esc(g) + '</h3>' : '') +
-        '<ul class="photo-grid">' + mine.map(tile).join('') + '</ul>';
+      var mine = photos.filter(function (p) { return groupOf(p) === g; });
+      return '<div class="photo-group" data-group="' + util.esc(g) + '">' +
+        (groups.length > 1 && g ? '<h3 class="photo-floor">' + util.esc(g) + '</h3>' : '') +
+        '<ul class="photo-grid">' + mine.map(tile).join('') + '</ul></div>';
     }).join('');
 
     var q = function (s) { return modal.querySelector(s); };
