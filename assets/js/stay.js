@@ -18,16 +18,7 @@
   }).join('');
 
   /* 예약 링크 (네이버 예약 · 에어비앤비 · 스테이폴리오 …) ---------- */
-  $('stayLinks').innerHTML = (S.bookingLinks || []).map(function (l) {
-    if (!l.url) {
-      return '<li><span class="booking-link is-soon"><span class="booking-name">' + u.esc(l.name) + '</span>' +
-        '<span class="booking-note">곧 열려요</span></span></li>';
-    }
-    return '<li><a class="booking-link" href="' + u.esc(l.url) + '" target="_blank" rel="noopener">' +
-      '<span class="booking-name">' + u.esc(l.name) + ' <span aria-hidden="true">↗</span></span>' +
-      (l.note ? '<span class="booking-note">' + u.esc(l.note) + '</span>' : '') +
-    '</a></li>';
-  }).join('');
+  $('stayLinks').innerHTML = u.linkCards(S.bookingLinks);
 
   /* 공간 안내: 시간 · 위치 · 구비된 것 · 이용 규칙 ------------------ */
   $('stayTimes').textContent = '체크인 ' + S.checkIn + ' · 체크아웃 ' + S.checkOut;

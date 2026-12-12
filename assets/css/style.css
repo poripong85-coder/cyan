@@ -654,6 +654,11 @@ body.stay{ --desk:#F6CE58; }
 body.stay .opener-epigraph{ color:#3D342C; }
 body.stay .foot-copy{ color:#4A3A28; }
 
+/* ── 시안 갤러리: 하늘처럼 파랑 ─────────────────────────────── */
+body.gallery{ --desk:#86BEE8; }
+body.gallery .opener-epigraph{ color:#2E3640; }
+body.gallery .foot-copy{ color:#2E3A48; }
+
 .photo-grid{ columns:3; column-gap:12px; margin:0; padding:0; list-style:none; }
 .photo-floor{ margin:30px 0 12px; font-family:var(--pen); font-size:22px; font-weight:400; color:var(--ink); }
 .photo-floor::after{ content:""; display:block; width:28px; height:3px; margin-top:6px; border-radius:2px; background:var(--desk); }
@@ -664,7 +669,7 @@ body.stay .foot-copy{ color:#4A3A28; }
 .photo-grid button:hover img, .photo-grid button:focus-visible img{ transform:scale(1.03); }
 .photo-grid button:focus-visible{ outline:2.5px solid var(--blue); outline-offset:2px; }
 
-.modal--photo{ width:auto; max-width:calc(100% - 24px); }
+.modal.modal--photo{ width:auto; max-width:calc(100% - 24px); }   /* 사진 크기만큼 (화면 안에서) */
 .modal--photo .modal-in{ padding:48px 14px 14px; }
 .photo-big{ margin:0; }
 .photo-big img{ display:block; margin:0 auto; max-width:100%; max-height:calc(100dvh - 150px); width:auto; height:auto; border-radius:8px; }

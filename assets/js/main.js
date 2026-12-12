@@ -177,6 +177,14 @@
     var q = function (s) { return modal.querySelector(s); };
     var big = q('.photo-big img'), cap = q('.photo-cap'), count = q('.photo-count');
     var box = util.dialog(modal), at = 0;
+    /* 창 너비를 사진에 맞춤: 화면 높이에 맞춰 줄어든 사진 너비 + 좌우 여백 (넓이는 CSS max-width 가 막아요) */
+    var fit = function () {
+      if (!big.naturalWidth) return;
+      var k = Math.min(1, (window.innerHeight - 150) / big.naturalHeight);
+      modal.style.width = Math.round(big.naturalWidth * k + 28) + 'px';
+    };
+    big.addEventListener('load', fit);
+    window.addEventListener('resize', fit);
     var show = function (i) {
       at = (i + photos.length) % photos.length;
       var p = photos[at];
@@ -196,6 +204,20 @@
       if (e.key === 'ArrowLeft') show(at - 1);
       if (e.key === 'ArrowRight') show(at + 1);
     });
+  };
+
+  /* 바깥 링크 카드 (예약 사이트 · 네이버 쇼핑 …): url 이 비어 있으면 '곧 열려요' */
+  util.linkCards = function (links) {
+    return (links || []).map(function (l) {
+      if (!l.url) {
+        return '<li><span class="booking-link is-soon"><span class="booking-name">' + util.esc(l.name) + '</span>' +
+          '<span class="booking-note">곧 열려요</span></span></li>';
+      }
+      return '<li><a class="booking-link" href="' + util.esc(l.url) + '" target="_blank" rel="noopener">' +
+        '<span class="booking-name">' + util.esc(l.name) + ' <span aria-hidden="true">↗</span></span>' +
+        (l.note ? '<span class="booking-note">' + util.esc(l.note) + '</span>' : '') +
+      '</a></li>';
+    }).join('');
   };
 
   /* 장바구니 (브라우저에 저장) ----------------------------------- */

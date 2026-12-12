@@ -235,6 +235,9 @@
     });
   });
 
+  /* 구매 안내: 네이버 쇼핑 (data.js → shopStores) */
+  $('shopStores').innerHTML = u.linkCards(D.shopStores);
+
   /* 주소의 #cart · #제품id 로 바로 열기 */
   var hash = decodeURIComponent(location.hash.slice(1));
   if (hash === 'cart') openCart();

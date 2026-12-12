@@ -109,10 +109,19 @@ window.CYAN.data = {
       { floor: '2층', src: 'assets/img/stay/2f-lattice.webp', thumb: 'assets/img/stay/2f-lattice-s.webp', alt: '살창 문을 열면 보이는 샹들리에와 아래층으로 트인 계단' },
       { floor: '2층', src: 'assets/img/stay/2f-bears.webp', thumb: 'assets/img/stay/2f-bears-s.webp', alt: '아치 창가에 나란히 앉은 곰 인형 둘' },
       { floor: '2층', src: 'assets/img/stay/2f-cabinet.webp', thumb: 'assets/img/stay/2f-cabinet-s.webp', alt: '놋쇠 장식을 두른 오래된 나무장' },
+      { floor: '2층', src: 'assets/img/stay/2f-najeon.webp', thumb: 'assets/img/stay/2f-najeon-s.webp', wide: true, alt: '창가의 곰 인형과 꽃새 무늬 자개장' },
       { floor: '2층', src: 'assets/img/stay/2f-mirror.webp', thumb: 'assets/img/stay/2f-mirror-s.webp', alt: '자개 거울과 자개장 위 시계' },
       { floor: '2층', src: 'assets/img/stay/2f-roses.webp', thumb: 'assets/img/stay/2f-roses-s.webp', alt: '장미 그림 액자 앞에 세워 둔 책 두 권' },
       { floor: '2층', src: 'assets/img/stay/2f-lookdown.webp', thumb: 'assets/img/stay/2f-lookdown-s.webp', alt: '2층에서 내려다본 통창 너머 빨간 테이블과 의자' },
-      { floor: '2층', src: 'assets/img/stay/2f-shelf.webp', thumb: 'assets/img/stay/2f-shelf-s.webp', alt: '계단에서 내려다본 책장과 ‘세계의 명화’' }
+      { floor: '2층', src: 'assets/img/stay/2f-shelf.webp', thumb: 'assets/img/stay/2f-shelf-s.webp', alt: '계단에서 내려다본 책장과 ‘세계의 명화’' },
+      { floor: '마당', src: 'assets/img/stay/yard-spring.webp', thumb: 'assets/img/stay/yard-spring-s.webp', wide: true, alt: '붉은 꽃 핀 봄날의 벽돌 뾰족집' },
+      { floor: '마당', src: 'assets/img/stay/yard-sign.webp', thumb: 'assets/img/stay/yard-sign-s.webp', wide: true, alt: '‘시안북스테이’ 문패가 걸린 벽돌 현관' },
+      { floor: '마당', src: 'assets/img/stay/yard-path.webp', thumb: 'assets/img/stay/yard-path-s.webp', wide: true, alt: '장미 핀 초록 정원 길과 손수레' },
+      { floor: '마당', src: 'assets/img/stay/yard-mountain.webp', thumb: 'assets/img/stay/yard-mountain-s.webp', wide: true, alt: '산 아래 자갈 마당과 꽃밭' },
+      { floor: '마당', src: 'assets/img/stay/yard-fire.webp', thumb: 'assets/img/stay/yard-fire-s.webp', wide: true, alt: '바위 정원 앞 벽돌 굴뚝과 장작더미' },
+      { floor: '마당', src: 'assets/img/stay/yard-rocks.webp', thumb: 'assets/img/stay/yard-rocks-s.webp', wide: true, alt: '바위 틈 풀과 담장 위 화분들' },
+      { floor: '마당', src: 'assets/img/stay/yard-post.webp', thumb: 'assets/img/stay/yard-post-s.webp', wide: true, alt: '‘건축탐구’ 팻말이 붙은 나무 우체통' },
+      { floor: '마당', src: 'assets/img/stay/yard-terrace.webp', thumb: 'assets/img/stay/yard-terrace-s.webp', alt: '빨간 의자 두 개가 놓인 테라스와 유리문' }
     ]
   },
 
@@ -156,16 +165,16 @@ window.CYAN.data = {
   /* ✏️ 갤러리 사진 — 갤러리 페이지 '갤러리 둘러보기'에 적은 순서대로 보입니다. 누르면 크게 보여요.
      src: 사진 · thumb: 작은 사진(목록용, 없으면 src) · wide: 가로 사진이면 true · alt: 사진 설명 */
   galleryPhotos: [
-    { src: 'assets/img/gallery/night.webp', wide: true, alt: '밤에 불 밝힌 하얀 갤러리 건물' },
-    { src: 'assets/img/gallery/arch.webp', wide: true, alt: '하얀 벽돌 아치 너머 식탁과 산' },
-    { src: 'assets/img/gallery/window.webp', wide: true, alt: '큰 창 너머 산과 나무, 창가의 긴 테이블' },
-    { src: 'assets/img/gallery/entrance.webp', wide: true, alt: '조개 모빌이 걸린 유리문과 화분' },
-    { src: 'assets/img/gallery/shelf.webp', wide: true, alt: '바위가 보이는 가로창 아래 그릇 선반' },
-    { src: 'assets/img/gallery/stove.webp', wide: true, alt: '계단 아래 장작 난로와 도자기 테이블' },
-    { src: 'assets/img/gallery/stairs.webp', wide: true, alt: '둥근 등이 걸린 계단과 작은 창' },
-    { src: 'assets/img/gallery/sign.webp', alt: '창가에 매단 화분과 손글씨 팻말' },
-    { src: 'assets/img/gallery/wheel.webp', wide: true, alt: '햇살 드는 창가의 물레' },
-    { src: 'assets/img/gallery/snow.webp', wide: true, alt: '눈 덮인 테라스와 겨울 산' }
+    { src: 'assets/img/gallery/night.webp', thumb: 'assets/img/gallery/night-s.webp', wide: true, alt: '밤에 불 밝힌 하얀 갤러리 건물' },
+    { src: 'assets/img/gallery/arch.webp', thumb: 'assets/img/gallery/arch-s.webp', wide: true, alt: '하얀 벽돌 아치 너머 식탁과 산' },
+    { src: 'assets/img/gallery/window.webp', thumb: 'assets/img/gallery/window-s.webp', wide: true, alt: '큰 창 너머 산과 나무, 창가의 긴 테이블' },
+    { src: 'assets/img/gallery/entrance.webp', thumb: 'assets/img/gallery/entrance-s.webp', wide: true, alt: '조개 모빌이 걸린 유리문과 화분' },
+    { src: 'assets/img/gallery/shelf.webp', thumb: 'assets/img/gallery/shelf-s.webp', wide: true, alt: '바위가 보이는 가로창 아래 그릇 선반' },
+    { src: 'assets/img/gallery/stove.webp', thumb: 'assets/img/gallery/stove-s.webp', wide: true, alt: '계단 아래 장작 난로와 도자기 테이블' },
+    { src: 'assets/img/gallery/stairs.webp', thumb: 'assets/img/gallery/stairs-s.webp', wide: true, alt: '둥근 등이 걸린 계단과 작은 창' },
+    { src: 'assets/img/gallery/sign.webp', thumb: 'assets/img/gallery/sign-s.webp', alt: '창가에 매단 화분과 손글씨 팻말' },
+    { src: 'assets/img/gallery/wheel.webp', thumb: 'assets/img/gallery/wheel-s.webp', wide: true, alt: '햇살 드는 창가의 물레' },
+    { src: 'assets/img/gallery/snow.webp', thumb: 'assets/img/gallery/snow-s.webp', wide: true, alt: '눈 덮인 테라스와 겨울 산' }
   ],
 
   /* ✏️ 시안 갤러리 전시 ------------------------------------------
@@ -245,6 +254,13 @@ window.CYAN.data = {
     freeOver: 50000        // 이 금액 이상이면 무료 배송
   },
 
+  /* ✏️ 숍 구매처 (숍 페이지 '구매 안내') — 두 곳 모두 언제든 직접 와서 살 수 있어요.
+     url 에 네이버 쇼핑 주소를 적으면 버튼이 열립니다. 비워두면 '곧 열려요'로 보여요. */
+  shopStores: [
+    { name: '시안 갤러리', note: '네이버 쇼핑', url: '' },
+    { name: '킨요민 공방', note: '네이버 쇼핑', url: '' }
+  ],
+
   /* ✏️ 내가 쓴 글 (홈의 귤 → '귤껍질 작가') — 최근 글을 위에 적으세요. 비워두면 이 칸은 숨겨집니다.
      예) { title: '글 제목', date: '2026-11-20', url: 'https://brunch.co.kr/@아이디/12', summary: '한 줄 소개' }, */
   writings: [
@@ -253,9 +269,9 @@ window.CYAN.data = {
   /* ✏️ 시안의 사계절 (시안 소개 페이지) ----------------------------
      사진을 assets/img/ 에 넣고 경로를 적으면 칸이 채워집니다. 지금 계절 칸에는 '지금' 표시가 붙습니다. */
   seasons: {
-    spring: { image: '', caption: '봄의 시안' },    // 3–5월
-    summer: { image: '', caption: '여름의 시안' },  // 6–8월
-    autumn: { image: '', caption: '가을의 시안' },  // 9–11월
-    winter: { image: '', caption: '겨울의 시안' }   // 12–2월
+    spring: { image: 'assets/img/seasons/spring.webp', caption: '봄의 시안' },    // 3–5월
+    summer: { image: 'assets/img/seasons/summer.webp', caption: '여름의 시안' },  // 6–8월
+    autumn: { image: 'assets/img/seasons/autumn.webp', caption: '가을의 시안' },  // 9–11월
+    winter: { image: 'assets/img/seasons/winter.webp', caption: '겨울의 시안' }   // 12–2월
   }
 };
