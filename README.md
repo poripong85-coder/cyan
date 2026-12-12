@@ -115,8 +115,8 @@ python3 -m http.server 8000
 `assets/img/favicon.png`(브라우저 탭) · `apple-touch-icon.png`(휴대폰 홈 화면) · 루트의 `favicon.ico`는 크레용 벽돌집 아이콘입니다.
 
 `assets/img/share.jpg`는 카카오톡 · 인스타그램 DM · 문자 등으로 링크를 보낼 때 보이는 **공유 이미지**(1200×630)입니다.
-모든 페이지의 `og:image`는 페이지 옆의 `assets/img/share.jpg`를 가리킵니다. 어느 주소에 올려도 그 주소 기준으로 찾습니다.
-주소(GitHub Pages나 개인 도메인)가 정해지면 `https://…/assets/img/share.jpg`처럼 전체 주소로 바꾸면 페이스북 등 더 많은 곳에서 확실하게 보입니다.
+모든 페이지의 `og:image`는 전체 주소 `https://cyanhouse.kr/assets/img/share.jpg`를, `og:url` · `canonical`은 각 페이지의 `https://cyanhouse.kr/…` 주소를 가리킵니다.
+도메인이 바뀌면 HTML 일곱 개에서 `cyanhouse.kr`만 찾아 바꾸세요.
 
 ## 색과 글꼴
 
@@ -134,11 +134,15 @@ python3 -m http.server 8000
 글꼴은 Google Fonts에서 두 가지를 씁니다: 본문은 책 느낌의 고운바탕, 제목 · 장 번호 · 숫자는 연필 손글씨 하이멜로디(Hi Melody).
 `--serif`(본문)와 `--pen`(손글씨) 값만 바꾸면 전체 글꼴이 바뀝니다.
 
-## 배포 — GitHub Pages
+## 배포 — GitHub Pages + cyanhouse.kr (가비아)
 
-Settings → Pages → Source를 `Deploy from a branch`, 브랜치를 `main` / `/ (root)`로 두면
-`https://poripong85-coder.github.io/cyan/` 에 바로 올라갑니다.
-개인 도메인은 저장소 루트에 도메인만 적은 `CNAME` 파일을 추가하면 됩니다.
+1. GitHub 저장소 Settings → Pages → Source를 `Deploy from a branch`, 브랜치 / `/ (root)`로 둡니다.
+2. 가비아 DNS 관리에서 레코드를 추가합니다.
+   - A · 호스트 `@` · 값 `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (네 줄)
+   - CNAME · 호스트 `www` · 값 `poripong85-coder.github.io.`
+3. Settings → Pages → Custom domain에 `cyanhouse.kr`을 적고, 확인되면 `Enforce HTTPS`를 켭니다.
+
+저장소 루트의 `CNAME` 파일(내용: `cyanhouse.kr`)이 도메인을 알려 줍니다. 지우지 마세요.
 
 ## 참고
 
