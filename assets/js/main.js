@@ -156,6 +156,48 @@
     };
   };
 
+  /* 사진 목록 + 누르면 크게 (← → 로 넘기기) — 북스테이 · 갤러리 공용
+     photos: [{ src, thumb, wide, alt, floor }] · list: 목록을 넣을 곳 · modal: 크게 보기 <dialog class="modal--photo">
+     floor 가 두 가지 이상이면 그 이름마다 제목을 붙여 묶습니다. */
+  util.photoGallery = function (photos, list, modal) {
+    if (!list || !modal || !photos.length) return;
+    var groups = [];
+    photos.forEach(function (p) { if (groups.indexOf(p.floor || '') < 0) groups.push(p.floor || ''); });
+    var tile = function (p) {
+      return '<li><button type="button" data-i="' + photos.indexOf(p) + '" aria-label="크게 보기: ' + util.esc(p.alt) + '">' +
+        '<img src="' + util.esc(p.thumb || p.src) + '" alt="' + util.esc(p.alt) + '" width="760" height="' + (p.wide ? 507 : 1140) + '" loading="lazy">' +
+        '</button></li>';
+    };
+    list.innerHTML = groups.map(function (g) {
+      var mine = photos.filter(function (p) { return (p.floor || '') === g; });
+      return (groups.length > 1 && g ? '<h3 class="photo-floor">' + util.esc(g) + '</h3>' : '') +
+        '<ul class="photo-grid">' + mine.map(tile).join('') + '</ul>';
+    }).join('');
+
+    var q = function (s) { return modal.querySelector(s); };
+    var big = q('.photo-big img'), cap = q('.photo-cap'), count = q('.photo-count');
+    var box = util.dialog(modal), at = 0;
+    var show = function (i) {
+      at = (i + photos.length) % photos.length;
+      var p = photos[at];
+      big.src = p.src; big.alt = p.alt;
+      cap.textContent = p.alt;
+      count.textContent = (at + 1) + ' / ' + photos.length;
+    };
+    list.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-i]');
+      if (!b) return;
+      show(+b.getAttribute('data-i'));
+      box.open();
+    });
+    q('.photo-prev').addEventListener('click', function () { show(at - 1); });
+    q('.photo-next').addEventListener('click', function () { show(at + 1); });
+    modal.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') show(at - 1);
+      if (e.key === 'ArrowRight') show(at + 1);
+    });
+  };
+
   /* 장바구니 (브라우저에 저장) ----------------------------------- */
   var CART_KEY = 'cyan-cart';
   var cart = CYAN.cart = {

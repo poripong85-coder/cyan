@@ -134,6 +134,12 @@
 
 </div>
 
+<!-- 갤러리 둘러보기 (사진은 data.js → galleryPhotos) -->
+<section class="page" id="look" aria-labelledby="lookTitle">
+  <h2 class="sect-title" id="lookTitle">갤러리 둘러보기</h2>
+  <div class="photo-floors" id="galPhotos"></div>
+</section>
+
 <!-- 지난 전시: 끝난 전시가 생기면 나타납니다 -->
 <section class="page" id="archive" hidden>
   <h2 class="sect-title">지난 전시</h2>
@@ -147,6 +153,19 @@
   <div class="modal-in">
     <button class="modal-x" type="button" data-close aria-label="닫기">×</button>
     <div class="modal-body" id="galModalBody"></div>
+  </div>
+</dialog>
+
+<!-- 사진 크게 보기 -->
+<dialog class="modal modal--photo" id="photoModal" aria-label="사진 크게 보기">
+  <div class="modal-in">
+    <button class="modal-x" type="button" data-close aria-label="닫기">×</button>
+    <figure class="photo-big">
+      <img src="" alt="">
+      <figcaption><span class="photo-cap"></span> <span class="photo-count"></span></figcaption>
+    </figure>
+    <button class="photo-nav photo-prev" type="button" aria-label="이전 사진">‹</button>
+    <button class="photo-nav photo-next" type="button" aria-label="다음 사진">›</button>
   </div>
 </dialog>
 

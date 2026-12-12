@@ -153,6 +153,21 @@ window.CYAN.data = {
     ]
   },
 
+  /* ✏️ 갤러리 사진 — 갤러리 페이지 '갤러리 둘러보기'에 적은 순서대로 보입니다. 누르면 크게 보여요.
+     src: 사진 · thumb: 작은 사진(목록용, 없으면 src) · wide: 가로 사진이면 true · alt: 사진 설명 */
+  galleryPhotos: [
+    { src: 'assets/img/gallery/night.webp', wide: true, alt: '밤에 불 밝힌 하얀 갤러리 건물' },
+    { src: 'assets/img/gallery/arch.webp', wide: true, alt: '하얀 벽돌 아치 너머 식탁과 산' },
+    { src: 'assets/img/gallery/window.webp', wide: true, alt: '큰 창 너머 산과 나무, 창가의 긴 테이블' },
+    { src: 'assets/img/gallery/entrance.webp', wide: true, alt: '조개 모빌이 걸린 유리문과 화분' },
+    { src: 'assets/img/gallery/shelf.webp', wide: true, alt: '바위가 보이는 가로창 아래 그릇 선반' },
+    { src: 'assets/img/gallery/stove.webp', wide: true, alt: '계단 아래 장작 난로와 도자기 테이블' },
+    { src: 'assets/img/gallery/stairs.webp', wide: true, alt: '둥근 등이 걸린 계단과 작은 창' },
+    { src: 'assets/img/gallery/sign.webp', alt: '창가에 매단 화분과 손글씨 팻말' },
+    { src: 'assets/img/gallery/wheel.webp', wide: true, alt: '햇살 드는 창가의 물레' },
+    { src: 'assets/img/gallery/snow.webp', wide: true, alt: '눈 덮인 테라스와 겨울 산' }
+  ],
+
   /* ✏️ 시안 갤러리 전시 ------------------------------------------
      · permanent: true  → 상설 전시. 늘 '지금 걸린 전시'에 보입니다.
      · start / end      → 'YYYY-MM-DD'. 날짜에 따라 '지금 · 다음 · 지난 전시'가 자동으로 나뉩니다.

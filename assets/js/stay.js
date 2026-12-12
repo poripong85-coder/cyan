@@ -39,40 +39,8 @@
   $('stayRules').innerHTML = (S.rules || []).map(li).join('');
   $('stayRulesRow').hidden = !(S.rules || []).length;
 
-  /* 집 안 둘러보기: 사진 목록 → 누르면 크게 (← → 로 넘기기) ------- */
+  /* 집 안 둘러보기: 사진 목록 → 누르면 크게 (main.js → util.photoGallery) */
   var photos = S.photos || [];
   $('inside').hidden = !photos.length;
-  var floors = [];
-  photos.forEach(function (p) { if (floors.indexOf(p.floor || '') < 0) floors.push(p.floor || ''); });
-  var tile = function (p) {
-    var i = photos.indexOf(p);
-    return '<li><button type="button" data-i="' + i + '" aria-label="크게 보기: ' + u.esc(p.alt) + '">' +
-      '<img src="' + u.esc(p.thumb || p.src) + '" alt="' + u.esc(p.alt) + '" width="760" height="' + (p.wide ? 507 : 1140) + '" loading="lazy">' +
-      '</button></li>';
-  };
-  $('stayPhotos').innerHTML = floors.map(function (f) {
-    var mine = photos.filter(function (p) { return (p.floor || '') === f; });
-    return (floors.length > 1 && f ? '<h3 class="photo-floor">' + u.esc(f) + '</h3>' : '') +
-      '<ul class="photo-grid">' + mine.map(tile).join('') + '</ul>';
-  }).join('');
-  var box = u.dialog($('photoModal')), at = 0;
-  var show = function (i) {
-    at = (i + photos.length) % photos.length;
-    var p = photos[at];
-    $('photoBig').src = p.src; $('photoBig').alt = p.alt;
-    $('photoCap').textContent = p.alt;
-    $('photoCount').textContent = (at + 1) + ' / ' + photos.length;
-  };
-  $('stayPhotos').addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-i]');
-    if (!b) return;
-    show(+b.getAttribute('data-i'));
-    box.open();
-  });
-  $('photoPrev').addEventListener('click', function () { show(at - 1); });
-  $('photoNext').addEventListener('click', function () { show(at + 1); });
-  $('photoModal').addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowLeft') show(at - 1);
-    if (e.key === 'ArrowRight') show(at + 1);
-  });
+  u.photoGallery(photos, $('stayPhotos'), $('photoModal'));
 })();

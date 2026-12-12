@@ -102,4 +102,9 @@
   });
 
   if (location.hash.length > 1) openShow(decodeURIComponent(location.hash.slice(1)));
+
+  /* 갤러리 둘러보기: 사진 목록 → 누르면 크게 (main.js → util.photoGallery) */
+  var photos = C.data.galleryPhotos || [];
+  $('look').hidden = !photos.length;
+  u.photoGallery(photos, $('galPhotos'), $('photoModal'));
 })();
