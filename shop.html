@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>시안 숍 — 시안.</title>
-<meta name="description" content="소창, 생활 도자기, 소잉. 시안의 제작 시리즈 목록.">
+<meta name="description" content="소창, 생활 도자기, 소잉. 시안 갤러리 · 킨요민 공방에서 직접, 온라인은 네이버 쇼핑에서.">
 <meta name="theme-color" content="#F7F1E3">
 <link rel="canonical" href="https://cyanhouse.kr/shop.html">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
@@ -12,7 +12,7 @@
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="시안 숍 — 시안.">
-<meta property="og:description" content="소창, 생활 도자기, 소잉. 시안의 제작 시리즈 목록.">
+<meta property="og:description" content="소창, 생활 도자기, 소잉. 시안 갤러리 · 킨요민 공방에서 직접, 온라인은 네이버 쇼핑에서.">
 <meta property="og:site_name" content="시안.">
 <meta property="og:url" content="https://cyanhouse.kr/shop.html">
 <!-- 공유 이미지: assets/img/share.jpg (도메인 cyanhouse.kr 기준 전체 주소) -->
@@ -113,60 +113,7 @@
   <ul class="booking-links" id="shopStores"></ul>
 </section>
 
-<!-- 시리즈 · 제품은 data.js → series / products 에서 자동으로 만들어집니다 -->
-<section class="page" id="series">
-  <h2 class="sect-title">제작 시리즈</h2>
-  <div class="tabs" id="shopTabs" role="tablist" aria-label="시리즈"></div>
-  <div id="shopList"></div>
-</section>
-
 </main>
-
-<!-- 제품 자세히 -->
-<dialog class="modal" id="prodModal" aria-labelledby="prodModalTitle">
-  <div class="modal-in">
-    <button class="modal-x" type="button" data-close aria-label="닫기">×</button>
-    <div class="modal-body" id="prodModalBody"></div>
-  </div>
-</dialog>
-
-<!-- 장바구니 · 주문 -->
-<dialog class="modal modal--drawer" id="cartModal" aria-labelledby="cartTitle">
-  <div class="modal-in">
-    <button class="modal-x" type="button" data-close aria-label="닫기">×</button>
-    <div class="modal-body">
-      <p class="part-label">주문서</p>
-      <h2 class="modal-title" id="cartTitle">장바구니</h2>
-
-      <div id="cartView">
-        <ul class="cart" id="cartItems"></ul>
-        <dl class="sum" id="cartSum"></dl>
-
-        <form class="order" id="orderForm" novalidate>
-          <p class="book-sum-title">받으시는 분</p>
-          <div class="fields">
-            <div class="field"><label for="oName">이름</label><input id="oName" name="name" autocomplete="name" required></div>
-            <div class="field"><label for="oPhone">연락처</label><input id="oPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required pattern="[0-9\-+ ]{9,}"></div>
-            <div class="field field--full"><label for="oAddr">주소</label><input id="oAddr" name="address" autocomplete="street-address" required></div>
-            <div class="field field--full"><label for="oMemo">남기실 말 <small>선택</small></label><input id="oMemo" name="memo"></div>
-            <div class="field field--full field--check">
-              <label><input type="checkbox" id="oPickup" name="pickup"> 시안에서 직접 받을게요 (배송비 없음)</label>
-            </div>
-          </div>
-          <p class="muted" id="orderBank"></p>
-          <button class="btn btn--block" type="submit" id="orderSubmit">주문 신청하기</button>
-          <p class="form-msg" id="orderMsg" role="status"></p>
-        </form>
-      </div>
-
-      <div class="done" id="orderDone" hidden tabindex="-1">
-        <h3 class="done-title">주문 신청이 접수되었습니다</h3>
-        <p class="done-text" id="orderDoneText"></p>
-        <button class="btn btn--ghost" type="button" data-close>목록으로 돌아가기</button>
-      </div>
-    </div>
-  </div>
-</dialog>
 
 <footer class="site-foot">
   <p class="foot-copy">시안. 예술적으로 쉬다. · 충남 천안시 동남구 광덕면 만복골3길 10 · © <span id="year">2026</span></p>

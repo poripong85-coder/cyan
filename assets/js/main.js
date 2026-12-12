@@ -220,28 +220,6 @@
     }).join('');
   };
 
-  /* 장바구니 (브라우저에 저장) ----------------------------------- */
-  var CART_KEY = 'cyan-cart';
-  var cart = CYAN.cart = {
-    read: function () {
-      try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) { return []; }
-    },
-    write: function (items) {
-      try { localStorage.setItem(CART_KEY, JSON.stringify(items)); } catch (e) { /* 저장 불가 */ }
-      cart.badge();
-    },
-    count: function () {
-      return cart.read().reduce(function (n, it) { return n + it.qty; }, 0);
-    },
-    badge: function () {
-      var n = cart.count();
-      document.querySelectorAll('[data-cart-count]').forEach(function (el) {
-        el.textContent = n;
-        el.hidden = n === 0;
-      });
-    }
-  };
-
   /* 스크롤 등장 --------------------------------------------------- */
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
@@ -281,9 +259,6 @@
   /* 푸터 연도 ----------------------------------------------------- */
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
-
-  cart.badge();
-  window.addEventListener('storage', function (e) { if (e.key === CART_KEY) cart.badge(); });
 
   /* 페이지 스크립트가 그린 뒤에도 한 번 더 */
   document.addEventListener('DOMContentLoaded', function () { util.reveal(); });

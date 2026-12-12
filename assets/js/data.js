@@ -205,55 +205,6 @@ window.CYAN.data = {
     }
   ],
 
-  /* ✏️ 시안 제품 ------------------------------------------------
-     series: 제작 시리즈. status 가 'archive' 면 '지난 시리즈'로 묶입니다.
-     products: 각 제품은 series 에 시리즈 id 를 적습니다.
-     soldOut: true 면 품절, link 를 적으면 '구매' 버튼이 외부 스토어로 연결됩니다. */
-  series: [
-    {
-      id: 's03',
-      no: '03',
-      name: '소창',
-      en: 'Socheong',
-      year: '2026',
-      status: 'current',
-      summary: '빨수록 부드러워지는 무명 소창으로 만든 생활 소품. 시안 공방에서 하나씩 바느질합니다.'
-    },
-    {
-      id: 's02',
-      no: '02',
-      name: '생활 도자기',
-      en: 'Everyday Ceramics',
-      year: '2026',
-      status: 'current',
-      summary: '북스테이에서 쓰는 컵과 접시를 그대로 만들었습니다. 소량 수작업이라 모양이 조금씩 다릅니다.'
-    },
-    {
-      id: 's01',
-      no: '01',
-      name: '첫 번째 집',
-      en: 'First House',
-      year: '2025',
-      status: 'archive',
-      summary: '붉은 벽돌집과 갤러리 그림에서 출발한 첫 소잉 시리즈. 모두 판매가 끝났습니다.'
-    }
-  ],
-
-  products: [
-    { id: 'p301', series: 's03', name: '소창 손수건 2장',  price: 14000, image: '', summary: '40 × 40cm · 4겹 소창', soldOut: false, link: '' },
-    { id: 'p302', series: 's03', name: '소창 행주 3장',   price: 12000, image: '', summary: '30 × 30cm · 삶아 써도 괜찮아요',            soldOut: false, link: '' },
-    { id: 'p303', series: 's03', name: '소창 목욕 타월',   price: 32000, image: '', summary: '70 × 140cm',                     soldOut: false, link: '' },
-    { id: 'p201', series: 's02', name: '숲 앞접시',        price: 28000, image: '', summary: '지름 15cm · 초록 유약', soldOut: false, link: '' },
-    { id: 'p202', series: 's02', name: '파랑 머그',         price: 26000, image: '', summary: '180ml',                          soldOut: true,  link: '' },
-    { id: 'p101', series: 's01', name: '벽돌집 파우치',     price: 24000, image: '', summary: '소창 · 손바느질',               soldOut: true,  link: '' },
-    { id: 'p102', series: 's01', name: 'CYAN 에코백',      price: 22000, image: '', summary: '코튼 캔버스',                     soldOut: true,  link: '' }
-  ],
-
-  shipping: {
-    fee: 3500,
-    freeOver: 50000        // 이 금액 이상이면 무료 배송
-  },
-
   /* ✏️ 숍 구매처 (숍 페이지 '구매 안내') — 두 곳 모두 언제든 직접 와서 살 수 있어요.
      url 에 네이버 쇼핑 주소를 적으면 버튼이 열립니다. 비워두면 '곧 열려요'로 보여요. */
   shopStores: [
