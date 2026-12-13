@@ -277,6 +277,7 @@ html[data-time="night"] body.home .hp-logo img{ filter:invert(.93) sepia(.2); }
 .cols{ display:grid; gap:clamp(12px,1.6vw,18px); margin-top:clamp(14px,2vw,20px); align-items:start; }
 .cols--3{ grid-template-columns:repeat(3,minmax(0,1fr)); }
 .cols--2{ grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); }
+.cols--2.is-single{ grid-template-columns:minmax(0,1fr); }   /* 갤러리: 다음 전시가 없을 때 */
 /* 시안 소개 — 초심, 자연, 몰입: 글 + 옆에 사진 한 장 */
 .story{ display:grid; grid-template-columns:minmax(0,40em) minmax(0,360px); gap:clamp(24px,4vw,56px); align-items:center; justify-content:space-between; }
 .story-photo{ margin:0; aspect-ratio:4/3; border-radius:12px; overflow:hidden; background:var(--tint); }   /* 무지개 사진 (가로) */
@@ -603,6 +604,7 @@ a.booking-link:hover .booking-name{ color:var(--blue); }
 .show-meta{ font-family:var(--latin); font-size:17px; letter-spacing:.06em; color:var(--ink-2); }
 .show-title{ margin:6px 0 2px; font-size:clamp(22px,2.6vw,28px); letter-spacing:0; }
 .show-title::before{ content:"〈"; color:var(--ink-3); } .show-title::after{ content:"〉"; color:var(--ink-3); }
+.show--plain .show-title::before, .show--plain .show-title::after{ content:none; }   /* 늘 놓여 있는 도자기는 전시 제목 괄호 없이 */
 .show-artist{ font-size:14px; color:var(--ink-2); }
 .show-text{ margin-top:18px; font-size:15px; line-height:2; }
 

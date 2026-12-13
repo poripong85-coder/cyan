@@ -1,4 +1,4 @@
-/* CYAN — 시안 갤러리: 지금 전시 · 예정 전시 · 지난 전시 아카이브 */
+/* CYAN — 시안 갤러리: 지금 갤러리에는 · 예정 전시 · 지난 전시 아카이브 */
 (function () {
   'use strict';
 
@@ -15,7 +15,7 @@
 
   /* 지금 전시 ------------------------------------------------------ */
   $('galNow').innerHTML = by.now.length ? by.now.map(function (ex) {
-    return '<article class="show reveal">' +
+    return '<article class="show reveal' + (ex.permanent ? ' show--plain' : '') + '">' +
       '<div class="show-visual">' + u.frame(ex.image, ex.title, 'tall') + '</div>' +
       '<div class="show-body">' +
         '<p class="show-meta">' + u.showWhen(ex) + '</p>' +
@@ -24,13 +24,14 @@
         '<p class="show-text">' + u.esc(ex.text || ex.summary) + '</p>' +
         '<div class="show-actions">' +
           '<a class="btn" href="about.html#visit">관람 안내</a>' +
-          '<a class="btn btn--ghost" href="shop.html">전시 연계 제품</a>' +
+          '<a class="btn btn--ghost" href="shop.html">숍 둘러보기</a>' +
         '</div>' +
       '</div>' +
     '</article>';
   }).join('') : '<p class="empty reveal">지금은 다음 전시를 준비하고 있습니다.</p>';
 
-  /* 예정 전시 ------------------------------------------------------ */
+  /* 예정 전시 (없으면 '지금 갤러리에는'이 한 줄을 다 써요) -------------- */
+  $('next').parentNode.classList.toggle('is-single', !by.next.length);
   if (by.next.length) {
     $('next').hidden = false;
     $('galNext').innerHTML = by.next.map(function (ex) {

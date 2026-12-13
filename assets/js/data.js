@@ -23,7 +23,7 @@ window.CYAN.data = {
     postcode: '31220',
     mapUrl: 'https://map.naver.com/p/search/%EC%B6%A9%EB%82%A8%20%EC%B2%9C%EC%95%88%EC%8B%9C%20%EB%8F%99%EB%82%A8%EA%B5%AC%20%EA%B4%91%EB%8D%95%EB%A9%B4%20%EB%A7%8C%EB%B3%B5%EA%B3%A83%EA%B8%B8%2010',
 
-    /* 예약·주문 신청서를 받을 주소.
+    /* 뉴스레터 구독 신청(홈의 귤 → '귤껍질 작가')을 받을 주소.
        Formspree(https://formspree.io) 등에서 만든 주소를 넣으면 신청 내용이 메일로 옵니다.
        비워두면 방문자의 메일 앱이 열리고 위 email 로 신청 내용이 채워집니다. */
     formEndpoint: '',
@@ -125,10 +125,10 @@ window.CYAN.data = {
     ]
   },
 
-  /* ✏️ 시안 공방 클래스 ------------------------------------------ */
+  /* ✏️ 시안 공방 클래스 ------------------------------------------
+     정해진 일정 · 수강료 · 신청서 없이, 편하신 시간에 예약하고 시간과 프로그램은 개별 문의로 정해요.
+     (문의 안내 문구는 workshop.html 의 '예약 · 문의'에서 고칩니다) */
   workshop: {
-    weeksAhead: 6,         // 몇 주 뒤 일정까지 보여줄지 (정원은 따로 두지 않습니다)
-
     classes: [
       {
         id: 'handbuilding',
@@ -136,34 +136,23 @@ window.CYAN.data = {
         en: 'Hand-building Ceramics',
         image: '',
         duration: '2시간',
-        price: 45000,
-        summary: '물레 없이 손으로 흙을 주무르고 쌓아 올려, 나만의 그릇을 빚습니다.',
-        /* 반복 일정: days(0=일 … 6=토) 요일마다 times 시간에 열립니다. */
-        schedule: { days: [6], times: ['11:00', '15:00'] },
-        extra: [],         // 반복 일정 외에 추가로 여는 회차 'YYYY-MM-DD HH:MM'
-        soldOut: [],       // 마감된 회차
-        off: []            // 쉬는 회차
+        summary: '물레 없이 손으로 흙을 주무르고 쌓아 올려, 나만의 그릇을 빚습니다.'
       },
       {
         id: 'mobile',
-        name: '도자기 모빌 만들기',
-        en: 'Ceramic Mobile',
+        name: '계절 도자기 모빌 만들기',
+        en: 'Seasonal Ceramic Mobile',
         image: '',
         duration: '2시간 30분',
-        price: 30000,
         summary: '흙으로 작은 조각을 빚어 굽고, 실에 꿰어 모빌로 완성합니다. 계절마다 모양이 바뀌어요.',
-        /* ✏️ 계절 모양 — 지금 계절 모양에 '지금' 표시가 붙습니다. 여름 · 가을 모양이 생기면 summer · autumn 을 더하세요. */
-        seasons: { winter: '눈사람 · 눈송이', spring: '벚꽃잎' },
-        /* ✏️ 수업 카드 사진 (세 장이 한 줄로, 누르면 크게). 계절 모양이 바뀌면 사진도 바꿔 주세요. 비우면 image 를 씁니다. */
+        /* ✏️ 계절 모양을 보여 주고 싶으면 seasons 를 적으세요 — 지금 계절에 '지금' 표시가 붙습니다.
+           예) seasons: { winter: '눈사람 · 눈송이', spring: '벚꽃잎' }, */
+        /* ✏️ 수업 카드 사진 (세 장이 한 줄로, 누르면 크게). 비우면 image 를 씁니다. */
         photos: [
           { src: 'assets/img/workshop/snowman-mobile.webp', thumb: 'assets/img/workshop/snowman-mobile-s.webp', alt: '실에 꿰어 걸어 둔 눈사람 · 조개 모양 도자기 모빌' },
           { src: 'assets/img/workshop/snowman-one.webp', thumb: 'assets/img/workshop/snowman-one-s.webp', alt: '웃는 얼굴을 그린 하얀 눈사람 도자기 조각' },
           { src: 'assets/img/workshop/snowman-table.webp', thumb: 'assets/img/workshop/snowman-table-s.webp', wide: true, alt: '구워 낸 눈사람 조각들과 조개 모양 조각' }
-        ],
-        schedule: { days: [0], times: ['14:00'] },
-        extra: [],
-        soldOut: [],
-        off: []
+        ]
       }
     ]
   },
@@ -184,29 +173,19 @@ window.CYAN.data = {
   ],
 
   /* ✏️ 시안 갤러리 전시 ------------------------------------------
-     · permanent: true  → 상설 전시. 늘 '지금 걸린 전시'에 보입니다.
-     · start / end      → 'YYYY-MM-DD'. 날짜에 따라 '지금 · 다음 · 지난 전시'가 자동으로 나뉩니다.
-     · when             → 날짜 대신 보일 글 (예: '2027. 03 예정'). 날짜가 정해지면 start · end 를 적고 지우세요.
-     · 끝난 전시는 '지난 전시'로 쌓이고, 지난 전시가 하나도 없으면 그 칸은 숨겨집니다. */
+     · permanent: true  → 늘 놓여 있는 도자기. '갤러리의 도자기'에 늘 보입니다. when 에 적은 글이 제목 위에 나와요.
+     · 기획 전시가 생기면 start / end ('YYYY-MM-DD')를 적어 더하세요. 날짜에 따라 '지금 · 다음 · 지난 전시'로 나뉩니다.
+       when → 날짜 대신 보일 글 (예: '2027. 03 예정'). 날짜가 정해지면 start · end 를 적고 지우세요.
+     · 다음 전시 · 지난 전시가 하나도 없으면 그 칸은 숨겨집니다. */
   exhibitions: [
     {
       id: 'ceramics',
       permanent: true,
+      when: '늘 열려 있어요 · 밤 9시까지',
       title: '시안과 킨요민의 도자기',
       artist: '시안 · 킨요민',
       image: '',
-      summary: '시안과 킨요민이 빚은 도자기를 갤러리에서 늘 만나실 수 있어요.',
-      text: ''
-    },
-    {
-      id: '2027-03',
-      title: '종수와 혜경',
-      artist: '',
-      start: '2027-03-01',   // 날짜가 정해지면 고쳐 주세요
-      end: '',
-      when: '2027. 03 예정',
-      image: '',
-      summary: '시안의 첫 기획 전시.',
+      summary: '시안과 킨요민이 빚은 도자기가 갤러리에 놓여 있어요. 들러서 천천히 구경해 보세요. 마음에 드는 도자기는 바로 사실 수 있어요.',
       text: ''
     }
   ],

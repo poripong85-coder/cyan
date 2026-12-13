@@ -67,7 +67,7 @@
 
   /* 전시 날짜 글: 상설 · 'when' · 기간 */
   util.showWhen = function (ex) {
-    if (ex.permanent) return '상설 전시';
+    if (ex.permanent) return ex.when ? util.esc(ex.when) : '상설 전시';
     if (ex.when) return ex.when;
     return ex.end ? util.rangeLabel(ex.start, ex.end) : util.dateLabel(ex.start, false) + ' —';
   };
