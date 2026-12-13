@@ -319,7 +319,7 @@ html[data-time="night"] body.home .hp-logo img{ filter:invert(.93) sepia(.2); }
 .press-links .press-title{ margin:0; font-family:var(--pen); font-size:19px; line-height:1.3; }
 .press-links .press-sub{ font-size:12.5px; color:var(--ink-2); }
 
-.rooms.rooms--grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; max-width:none; }
+.rooms.rooms--grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; align-items:start; max-width:none; }
 .rooms--grid .room, .rooms--grid .room:first-child{ padding:18px 20px; border:0; border-radius:12px; background:var(--tint); }
 .rooms--grid .room-meta{ margin-top:10px; }
 .now-chip{ display:inline-block; padding:0 8px; border-radius:999px; background:var(--accent); color:#fff; font-family:var(--pen); font-size:13px; line-height:1.6; vertical-align:1px; }
@@ -698,6 +698,12 @@ body.gallery .foot-copy{ color:#2E3A48; }
 .photo-nav:hover{ color:var(--blue); }
 .photo-prev{ left:22px; }
 .photo-next{ right:22px; }
+.modal--photo.is-single .photo-nav{ display:none; }
+
+/* 공방 수업 카드 사진: 정사각 세 칸 (누르면 크게) */
+.class-photos .photo-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; columns:auto; }
+.class-photos .photo-grid li{ margin:0; }
+.class-photos .photo-grid img{ aspect-ratio:1; object-fit:cover; }
 @media (max-width:640px){
   .photo-grid{ columns:2; column-gap:8px; }
   .photo-grid li{ margin-bottom:8px; }

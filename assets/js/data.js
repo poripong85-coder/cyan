@@ -154,6 +154,12 @@ window.CYAN.data = {
         summary: '흙으로 작은 조각을 빚어 굽고, 실에 꿰어 모빌로 완성합니다. 계절마다 모양이 바뀌어요.',
         /* ✏️ 계절 모양 — 지금 계절 모양에 '지금' 표시가 붙습니다. 여름 · 가을 모양이 생기면 summer · autumn 을 더하세요. */
         seasons: { winter: '눈사람 · 눈송이', spring: '벚꽃잎' },
+        /* ✏️ 수업 카드 사진 (세 장이 한 줄로, 누르면 크게). 계절 모양이 바뀌면 사진도 바꿔 주세요. 비우면 image 를 씁니다. */
+        photos: [
+          { src: 'assets/img/workshop/snowman-mobile.webp', thumb: 'assets/img/workshop/snowman-mobile-s.webp', alt: '실에 꿰어 걸어 둔 눈사람 · 조개 모양 도자기 모빌' },
+          { src: 'assets/img/workshop/snowman-one.webp', thumb: 'assets/img/workshop/snowman-one-s.webp', alt: '웃는 얼굴을 그린 하얀 눈사람 도자기 조각' },
+          { src: 'assets/img/workshop/snowman-table.webp', thumb: 'assets/img/workshop/snowman-table-s.webp', wide: true, alt: '구워 낸 눈사람 조각들과 조개 모양 조각' }
+        ],
         schedule: { days: [0], times: ['14:00'] },
         extra: [],
         soldOut: [],

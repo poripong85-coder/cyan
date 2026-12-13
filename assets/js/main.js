@@ -1,4 +1,4 @@
-/* CYAN — 공통 스크립트 (등장 효과 · 장바구니 · 공용 도구) */
+/* CYAN — 공통 스크립트 (등장 효과 · 사진 크게 보기 · 공용 도구) */
 (function () {
   'use strict';
 
@@ -156,11 +156,50 @@
     };
   };
 
-  /* 사진 목록 + 누르면 크게 (← → 로 넘기기) — 북스테이 · 갤러리 공용
+  /* 사진 크게 보기 창 — 한 창을 여러 사진 목록이 함께 써요 (공방 수업 카드마다 사진이 있어도 하나로).
+     open(photos, i): 그 목록의 i 번째 사진부터 ← → 로 넘겨 봅니다. */
+  util.lightbox = function (modal) {
+    if (modal._lightbox) return modal._lightbox;
+    var q = function (s) { return modal.querySelector(s); };
+    var big = q('.photo-big img'), cap = q('.photo-cap'), count = q('.photo-count');
+    var box = util.dialog(modal), set = [], at = 0;
+    /* 창 너비를 사진에 맞춤: 화면 높이에 맞춰 줄어든 사진 너비 + 좌우 여백 (넓이는 CSS max-width 가 막아요) */
+    var fit = function () {
+      if (!big.naturalWidth) return;
+      var k = Math.min(1, (window.innerHeight - 150) / big.naturalHeight);
+      modal.style.width = Math.round(big.naturalWidth * k + 28) + 'px';
+    };
+    big.addEventListener('load', fit);
+    window.addEventListener('resize', fit);
+    var show = function (i) {
+      at = (i + set.length) % set.length;
+      var p = set[at];
+      big.src = p.src; big.alt = p.alt;
+      cap.textContent = p.alt;
+      count.textContent = set.length > 1 ? (at + 1) + ' / ' + set.length : '';
+    };
+    q('.photo-prev').addEventListener('click', function () { show(at - 1); });
+    q('.photo-next').addEventListener('click', function () { show(at + 1); });
+    modal.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') show(at - 1);
+      if (e.key === 'ArrowRight') show(at + 1);
+    });
+    modal._lightbox = {
+      open: function (photos, i) {
+        set = photos;
+        modal.classList.toggle('is-single', photos.length < 2);
+        show(i || 0);
+        box.open();
+      }
+    };
+    return modal._lightbox;
+  };
+
+  /* 사진 목록 + 누르면 크게 (← → 로 넘기기) — 북스테이 · 갤러리 · 사진첩 · 공방 공용
      photos: [{ src, thumb, wide, alt, floor }] · list: 목록을 넣을 곳 · modal: 크게 보기 <dialog class="modal--photo">
      floor 가 두 가지 이상이면 그 이름마다 제목을 붙여 묶습니다. */
   util.photoGallery = function (photos, list, modal) {
-    if (!list || !modal || !photos.length) return;
+    if (!list || !modal || !photos || !photos.length) return;
     var groupOf = function (p) { return p.group || p.floor || ''; };   // 층 · 계절 같은 묶음 이름
     var groups = [];
     photos.forEach(function (p) { if (groups.indexOf(groupOf(p)) < 0) groups.push(groupOf(p)); });
@@ -177,35 +216,11 @@
         '<ul class="photo-grid">' + mine.map(tile).join('') + '</ul></div>';
     }).join('');
 
-    var q = function (s) { return modal.querySelector(s); };
-    var big = q('.photo-big img'), cap = q('.photo-cap'), count = q('.photo-count');
-    var box = util.dialog(modal), at = 0;
-    /* 창 너비를 사진에 맞춤: 화면 높이에 맞춰 줄어든 사진 너비 + 좌우 여백 (넓이는 CSS max-width 가 막아요) */
-    var fit = function () {
-      if (!big.naturalWidth) return;
-      var k = Math.min(1, (window.innerHeight - 150) / big.naturalHeight);
-      modal.style.width = Math.round(big.naturalWidth * k + 28) + 'px';
-    };
-    big.addEventListener('load', fit);
-    window.addEventListener('resize', fit);
-    var show = function (i) {
-      at = (i + photos.length) % photos.length;
-      var p = photos[at];
-      big.src = p.src; big.alt = p.alt;
-      cap.textContent = p.alt;
-      count.textContent = (at + 1) + ' / ' + photos.length;
-    };
+    var lb = util.lightbox(modal);
     list.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-i]');
       if (!b) return;
-      show(+b.getAttribute('data-i'));
-      box.open();
-    });
-    q('.photo-prev').addEventListener('click', function () { show(at - 1); });
-    q('.photo-next').addEventListener('click', function () { show(at + 1); });
-    modal.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowLeft') show(at - 1);
-      if (e.key === 'ArrowRight') show(at + 1);
+      lb.open(photos, +b.getAttribute('data-i'));
     });
   };
 

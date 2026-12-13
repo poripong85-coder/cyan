@@ -172,6 +172,19 @@
   </div>
 </dialog>
 
+<!-- 수업 사진 크게 보기 (사진은 data.js → workshop.classes[].photos) -->
+<dialog class="modal modal--photo" id="photoModal" aria-label="사진 크게 보기">
+  <div class="modal-in">
+    <button class="modal-x" type="button" data-close aria-label="닫기">×</button>
+    <figure class="photo-big">
+      <img src="" alt="">
+      <figcaption><span class="photo-cap"></span> <span class="photo-count"></span></figcaption>
+    </figure>
+    <button class="photo-nav photo-prev" type="button" aria-label="이전 사진">‹</button>
+    <button class="photo-nav photo-next" type="button" aria-label="다음 사진">›</button>
+  </div>
+</dialog>
+
 <footer class="site-foot">
   <p class="foot-copy">시안. 예술적으로 쉬다. · 충남 천안시 동남구 광덕면 만복골3길 10 · © <span id="year">2026</span></p>
 </footer>

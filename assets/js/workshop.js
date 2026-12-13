@@ -59,7 +59,9 @@
   /* 클래스 소개 ---------------------------------------------------- */
   $('wsClasses').innerHTML = W.classes.map(function (c) {
     return '<article class="room reveal">' +
-      '<div class="room-visual">' + u.frame(c.image, c.name, 'wide') + '</div>' +
+      '<div class="room-visual">' + (c.photos && c.photos.length
+        ? '<div class="class-photos" id="wsPhotos-' + u.esc(c.id) + '"></div>'
+        : u.frame(c.image, c.name, 'wide')) + '</div>' +
       '<div class="room-body">' +
         '<p class="tile-no">' + u.esc(c.en) + '</p>' +
         '<h3 class="room-name">' + u.esc(c.name) + '</h3>' +
@@ -74,6 +76,11 @@
       '</div>' +
     '</article>';
   }).join('');
+
+  /* 수업 사진: 누르면 크게 (← → 로 넘기기) */
+  W.classes.forEach(function (c) {
+    u.photoGallery(c.photos, $('wsPhotos-' + c.id), $('photoModal'));
+  });
 
 
   /* 클래스 고르기 -------------------------------------------------- */
