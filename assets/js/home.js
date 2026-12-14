@@ -76,6 +76,16 @@
   };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTags);
   fitTags();
+
+  /* 손글씨 글꼴이 오면 이름표를 맞춘 뒤 메뉴 · 지도를 한 번에 보여 줘요 (index.html 머리의 is-loading) */
+  var shown = false;
+  var reveal = function () {
+    if (shown) return; shown = true;
+    fitTags();
+    document.documentElement.classList.remove('is-loading');
+  };
+  if (document.fonts && document.fonts.load) document.fonts.load('20px "Cyan Pen"', '시안').then(reveal, reveal);
+  else reveal();
   var fitTimer;
   window.addEventListener('resize', function () { clearTimeout(fitTimer); fitTimer = setTimeout(fitTags, 150); });
   /* 자동차(오시는 길) → '시안 가는 길' (data.js 의 site.driveIntro 로 켜고 끔) */

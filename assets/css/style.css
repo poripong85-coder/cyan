@@ -6,6 +6,16 @@
    색과 크기는 :root 의 토큰만 고치면 전체에 반영됩니다.
    ============================================================ */
 
+/* 손글씨: 하이멜로디에서 사이트에 쓰인 글자만 골라 담은 작은 파일 (tools/pen-font.py 로 다시 만들어요).
+   구글 글꼴은 글자 묶음별로 조금씩 와서 첫 접속 때 글자가 섞여 보였어요. 이 파일은 한 번에 와요.
+   여기 없는 새 글자는 다음 순서인 구글 'Hi Melody' 로 보여요. */
+@font-face{
+  font-family:"Cyan Pen";
+  src:url("../fonts/cyan-pen.woff2") format("woff2");
+  font-weight:400; font-style:normal;
+  font-display:block;   /* 오는 동안 다른 글꼴로 잠깐 보이지 않게 */
+}
+
 :root{
   --desk:   #F7F1E3;   /* 바탕 — 크림색 종이 (홈 지도와 같은 종이) */
   --paper:  #FFFEF9;   /* 카드 */
@@ -20,7 +30,7 @@
   --blue:   #D2553B;   /* 링크 · 강조 (진한 빨강) */
 
   --serif: "Gowun Batang", "Noto Serif KR", serif;   /* 본문 */
-  --pen:   "Hi Melody", "Gowun Batang", cursive;      /* 제목 · 숫자 — 연필 손글씨 */
+  --pen:   "Cyan Pen", "Hi Melody", "Gowun Batang", cursive;   /* 제목 · 숫자 — 연필 손글씨 */
   --latin: var(--pen);
 
   --pad: clamp(20px, 4vw, 44px);     /* 카드 안쪽 여백 */
@@ -107,6 +117,12 @@ html[data-time="night"] body.home .hp-logo img{ filter:invert(.93) sepia(.2); }
 .home .hp-top{ max-width:1180px; margin-left:auto; margin-right:auto; padding:0 clamp(14px,3vw,40px); margin-bottom:0; }
 
 .hp-map{ animation:rise 1s var(--ease) both; }
+.home .hp-top{ animation:fade .5s var(--ease) both; }
+@keyframes fade{ from{ opacity:0; } to{ opacity:1; } }
+/* 첫 접속: 손글씨 글꼴이 올 때까지 메뉴와 지도를 잠깐 숨겼다가 한 번에 보여 줘요.
+   (기본 글꼴로 먼저 그려지면 글자가 섞여 보이고, 메뉴가 두 줄 → 한 줄이 되며 지도가 튀어요.)
+   index.html 머리의 스크립트가 is-loading 을 붙이고, home.js 가 글꼴이 오면 떼요. 3초가 지나면 무조건 떼요. */
+html.is-loading .home .hp-top, html.is-loading .hp-map{ visibility:hidden; animation:none; }
 .map-defs{ position:absolute; width:0; height:0; overflow:hidden; }
 .map-wrap{ position:relative; width:min(calc(100% - 2 * clamp(20px, 6vw, 110px)), 1120px, max(54vw, calc((100vh - 120px) * 1.3))); margin:0 auto; container-type:inline-size; }
 .map-stage{ position:relative; }

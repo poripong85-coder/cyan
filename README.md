@@ -17,6 +17,8 @@ assets/js/data.js       ✏️ 방·수업·전시·시리즈·제품 내용 (�
 assets/js/main.js       공통 (머리말, 사진 크게 보기, 링크 카드, 구독 신청 보내기)
 assets/js/home.js / about.js / stay.js / workshop.js / gallery.js / shop.js   페이지별 동작
 assets/css/style.css    디자인
+assets/fonts/cyan-pen.woff2   손글씨(하이멜로디) 중 사이트에 쓰인 글자만 담은 작은 파일 — 첫 접속에 글자가 깨져 보이지 않게
+                              (새 글자는 구글 글꼴로 대신 보여요. 많이 바꾼 뒤엔 python3 tools/pen-font.py 로 다시 만들기)
 assets/img/book/        펜 드로잉 (drawing 전체 · house · gallery · favicon)
 ```
 
