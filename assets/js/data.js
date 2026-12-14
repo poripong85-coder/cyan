@@ -197,6 +197,17 @@ window.CYAN.data = {
     { name: '킨요민 공방', note: '네이버 쇼핑', url: '' }
   ],
 
+  /* ✏️ 숍 사진 — 숍 페이지 '시안과 킨요민의 도자기'에 적은 순서대로 보입니다. 누르면 크게 보여요.
+     src: 사진 · thumb: 작은 사진(목록용, 없으면 src) · wide: 가로 사진이면 true · alt: 사진 설명 */
+  shopPhotos: [
+    { src: 'assets/img/shop/pots.webp', thumb: 'assets/img/shop/pots-s.webp', wide: true, alt: '손으로 빚은 점무늬 네모 화분과 둥근 화분들' },
+    { src: 'assets/img/shop/pastel-cups.webp', thumb: 'assets/img/shop/pastel-cups-s.webp', wide: true, alt: '노랑 · 연두 · 분홍 · 보라 유약을 입힌 잔과 화분' },
+    { src: 'assets/img/shop/white-pots.webp', thumb: 'assets/img/shop/white-pots-s.webp', wide: true, alt: '몽글몽글한 하얀 화분과 땅콩 모양 도자기' },
+    { src: 'assets/img/shop/snowmen.webp', thumb: 'assets/img/shop/snowmen-s.webp', wide: true, alt: '웃는 얼굴을 그린 눈사람 도자기와 조개 모양 접시' },
+    { src: 'assets/img/shop/mobile-cups.webp', thumb: 'assets/img/shop/mobile-cups-s.webp', wide: true, alt: '조개 모양 도자기 모빌과 하얀 잔 두 개' },
+    { src: 'assets/img/shop/plants.webp', thumb: 'assets/img/shop/plants-s.webp', wide: true, alt: '도자기 화분에 심은 접란과 다육이' }
+  ],
+
   /* ✏️ 내가 쓴 글 (홈의 귤 → '귤껍질 작가') — 최근 글을 위에 적으세요. 비워두면 이 칸은 숨겨집니다.
      예) { title: '글 제목', date: '2026-11-20', url: 'https://brunch.co.kr/@아이디/12', summary: '한 줄 소개' }, */
   writings: [
