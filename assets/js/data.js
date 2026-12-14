@@ -208,10 +208,18 @@ window.CYAN.data = {
   seasonPhotos: [
     { group: '봄',   src: 'assets/img/stay/yard-spring.webp', thumb: 'assets/img/stay/yard-spring-s.webp', wide: true, caption: '꽃 핀 벽돌집', alt: '붉은 꽃 핀 봄날의 벽돌 뾰족집' },
     { group: '봄',   src: 'assets/img/gallery/arch.webp', thumb: 'assets/img/gallery/arch-s.webp', wide: true, caption: '아치 너머 봄', alt: '갤러리 벽돌 아치 너머 꽃 핀 나무와 산' },
+    { group: '봄',   src: 'assets/img/seasons/spring-strawberry.webp', thumb: 'assets/img/seasons/spring-strawberry-s.webp', wide: true, caption: '갓 딴 딸기', alt: '손으로 빚은 도자기 그릇에 담긴 갓 딴 딸기' },
     { group: '여름', src: 'assets/img/seasons/summer.webp', thumb: 'assets/img/seasons/summer-s.webp', wide: true, caption: '초록 산 아래', alt: '초록 산 아래 여름의 벽돌집' },
     { group: '여름', src: 'assets/img/stay/yard-path.webp', thumb: 'assets/img/stay/yard-path-s.webp', wide: true, caption: '장미 핀 정원 길', alt: '장미 핀 초록 정원 길과 손수레' },
+    { group: '여름', src: 'assets/img/seasons/summer-plum.webp', thumb: 'assets/img/seasons/summer-plum-s.webp', wide: true, caption: '자두 한 소쿠리', alt: '소쿠리 가득 딴 빨간 자두' },
+    { group: '여름', src: 'assets/img/seasons/summer-night.webp', thumb: 'assets/img/seasons/summer-night-s.webp', wide: true, caption: '불 켜진 여름밤', alt: '해 진 뒤 등불이 켜진 벽돌 뾰족집' },
     { group: '가을', src: 'assets/img/seasons/autumn.webp', thumb: 'assets/img/seasons/autumn-s.webp', wide: true, caption: '하얀 억새', alt: '하얗게 핀 가을 억새' },
+    { group: '가을', src: 'assets/img/seasons/autumn-cotton.webp', thumb: 'assets/img/seasons/autumn-cotton-s.webp', wide: true, caption: '창가의 목화', alt: '실에 꿰어 창가에 매단 목화송이' },
     { group: '겨울', src: 'assets/img/seasons/winter.webp', thumb: 'assets/img/seasons/winter-s.webp', wide: true, caption: '눈 오는 날', alt: '눈 내리는 날의 벽돌집' },
+    { group: '겨울', src: 'assets/img/seasons/winter-persimmon.webp', thumb: 'assets/img/seasons/winter-persimmon-s.webp', wide: true, caption: '눈 모자 쓴 감', alt: '눈이 소복이 얹힌 주황 감' },
+    { group: '겨울', src: 'assets/img/seasons/winter-sign.webp', thumb: 'assets/img/seasons/winter-sign-s.webp', wide: true, caption: '함박눈 속 공방 간판', alt: '함박눈 속 CYAN 공방 KINYOMIN 구리 간판' },
+    { group: '겨울', src: 'assets/img/seasons/winter-jars.webp', thumb: 'assets/img/seasons/winter-jars-s.webp', wide: true, caption: '눈 덮인 장독대', alt: '장작더미 앞 눈 덮인 장독들' },
+    { group: '겨울', src: 'assets/img/seasons/winter-stove.webp', thumb: 'assets/img/seasons/winter-stove-s.webp', wide: true, caption: '장작 난로', alt: '불이 타오르는 무쇠 장작 난로' },
     { group: '겨울', src: 'assets/img/seasons/winter-terrace.webp', thumb: 'assets/img/seasons/winter-terrace-s.webp', wide: true, caption: '눈 덮인 테라스', alt: '위에서 내려다본 눈 덮인 테라스와 굴뚝' }
   ]
 };
