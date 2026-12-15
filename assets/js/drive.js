@@ -149,10 +149,10 @@
 
   /* 카메라 · 화면 --------------------------------------------------- */
   var cam = { z: 0, x: 0, h: 1.25, yaw: 0, hy: 0.40 };
-  var W = 0, H = 0, F = 0, HY = 0, DPR = 1, noise = null;
+  var W = 0, H = 0, F = 0, HY = 0, DPR = 1, DPR_MAX = 2, noise = null;
   var resize = function () {
     var r = world.getBoundingClientRect();
-    W = r.width; H = r.height; DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height; DPR = Math.min(window.devicePixelRatio || 1, DPR_MAX);
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     F = W / H < .9 ? W * 1.15 : Math.min(W * 0.9, H * 1.15);   // 세로 화면은 조금 당겨서
@@ -371,12 +371,26 @@
   };
   $('again').addEventListener('click', function () { location.href = 'drive.html' + location.search; });
 
-  var last = 0;
+  /* 한 장면씩: 실제 흐른 시간만큼 나아가요 (느린 휴대폰에서도 약 20초).
+     한 번에 많이 흘렀으면 잘게 나눠 움직이고, 다른 창에 다녀온 것처럼 너무 길면 0.25초까지만. */
+  var last = 0, slow = [];
   var frame = function (now) {
-    var dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
-    if (PAUSE === null) T += dt * SPEED;
-    step(dt);
+    var dt = last ? Math.min(.25, (now - last) / 1000) : 0; last = now;
+    var n = Math.max(1, Math.ceil(dt / .05));
+    for (var k = 0; k < n; k++) {
+      if (PAUSE === null) T += dt / n * SPEED;
+      step(dt / n);
+    }
     draw();
+    // 그리기가 느리면(초당 30장 아래) 화면 선명도를 한 단계 낮춰요: 2 → 1.5 → 1
+    if (dt > 0 && DPR_MAX > 1 && (window.devicePixelRatio || 1) > 1) {
+      slow.push(dt);
+      if (slow.length >= 12) {
+        slow.sort(function (x, y) { return x - y; });
+        if (slow[6] > .034) { DPR_MAX = DPR_MAX > 1.5 ? 1.5 : 1; resize(); draw(); }
+        slow = [];
+      }
+    }
     requestAnimationFrame(frame);
   };
 
