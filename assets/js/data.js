@@ -17,6 +17,7 @@ window.CYAN.data = {
   site: {
     name: 'CYAN',
     email: 'cyan.gallery.house@gmail.com',
+    bizOwner: '전혜경',      // 대표자 — 모든 페이지 맨 아래에 보입니다
     bizNo: '152-02-03073',   // 사업자등록번호 — 모든 페이지 맨 아래에 보입니다
     phone: '',            // 전화번호를 적으면 문의란에 보입니다
     instagram: 'cyan_gallery.house',
@@ -67,7 +68,7 @@ window.CYAN.data = {
         en: 'The Whole House',
         image: 'assets/img/stay/5467.webp',
         summary: '1 · 2층 독채를 통째로 이용해요.',
-        features: ['1층 거실 · 부엌 · 화장실 · 마당', '2층 침실']
+        features: ['1층 13평 거실 겸 서재, 욕실, 주방', '2층 침실 (더블 침대 1개)']
       }
     ],
 
