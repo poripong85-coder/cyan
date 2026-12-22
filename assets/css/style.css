@@ -789,6 +789,12 @@ body.gallery .foot-copy{ color:#2E3A48; }
 .turn-next{ text-align:right; margin-left:auto; }
 .turn-next small::after{ content:" →"; }
 .foot-copy{ font-size:12px; color:#5E4B38; }
+.foot-biz{ margin-top:2px; }
+.foot-biz > span{ white-space:nowrap; }   /* 좁은 화면에선 · 자리에서 줄이 바뀌게 */
+.foot-biz .link{ color:inherit; }
+.home .site-foot{ padding-left:16px; padding-right:16px; }
+html[data-time="night"] body.home .foot-copy{ color:#E9E1D3; }
+html.is-loading .home .site-foot{ visibility:hidden; }
 
 /* ── 천천히 나타나기 ──────────────────────────────────────── */
 

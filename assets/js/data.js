@@ -17,6 +17,7 @@ window.CYAN.data = {
   site: {
     name: 'CYAN',
     email: 'cyan.gallery.house@gmail.com',
+    bizNo: '152-02-03073',   // 사업자등록번호 — 모든 페이지 맨 아래에 보입니다
     phone: '',            // 전화번호를 적으면 문의란에 보입니다
     instagram: 'cyan_gallery.house',
     address: '충남 천안시 동남구 광덕면 만복골3길 10',
