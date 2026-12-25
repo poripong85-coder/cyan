@@ -98,6 +98,10 @@ window.CYAN.data = {
       { floor: '외관', src: 'assets/img/stay/snow-entrance.webp', thumb: 'assets/img/stay/snow-entrance-s.webp', wide: true, alt: '해 질 녘 눈 쌓인 데크와 빨간 의자, 시안북스테이 입구' },
       { floor: '외관', src: 'assets/img/stay/snow-bench.webp', thumb: 'assets/img/stay/snow-bench-s.webp', wide: true, alt: '눈 오는 날 벽돌집 앞 빨간 벤치와 정원 등' },
       { floor: '외관', src: 'assets/img/stay/exterior-night.webp', thumb: 'assets/img/stay/exterior-night-s.webp', alt: '밤에 불 밝힌 붉은 벽돌 뾰족집, 시안북스테이 현관' },
+      { floor: '외관', src: 'assets/img/stay/spring-garden.webp', wide: true, alt: '봄꽃 핀 정원 너머 붉은 지붕의 벽돌 뾰족집' },
+      { floor: '외관', src: 'assets/img/stay/from-above.webp', wide: true, alt: '위에서 내려다본 벽돌집과 데크, 빨간 의자' },
+      { floor: '외관', src: 'assets/img/stay/from-gallery.webp', thumb: 'assets/img/stay/from-gallery-s.webp', alt: '갤러리 테라스에서 바라본 북스테이와 소나무 마당' },
+      { floor: '외관', src: 'assets/img/stay/night-garden.webp', wide: true, alt: '여름밤 불 켜진 벽돌집과 마당의 하얀 들꽃' },
       { floor: '1층', src: 'assets/img/stay/5467.webp', thumb: 'assets/img/stay/5467-s.webp', wide: true, alt: '책장과 초록 안락의자, 철제 계단과 타일 식탁이 있는 노란 거실' },
       { floor: '1층', src: 'assets/img/stay/reading-above.webp', thumb: 'assets/img/stay/reading-above-s.webp', alt: '위에서 내려다본 책장과 초록 안락의자' },
       { floor: '1층', src: 'assets/img/stay/5509.webp', thumb: 'assets/img/stay/5509-s.webp', alt: '천장이 높은 노란 벽과 책장, 벽등' },
@@ -228,6 +232,13 @@ window.CYAN.data = {
   writings: [
   ],
 
+  /* ✏️ 시안을 짓던 날들 (시안 소개 페이지) — 적은 순서대로 보여요. src: 사진 · thumb: 작은 사진(없으면 src) · caption: 손글씨 한 줄 · alt: 사진 설명 */
+  buildPhotos: [
+    { src: 'assets/img/about/model.webp', wide: true, caption: '스티로폼 집 모형', alt: '하얀 스티로폼으로 만든 집 모형, 창마다 그려 넣은 그림과 손글씨' },
+    { src: 'assets/img/about/foundation.webp', wide: true, caption: '기초를 붓던 날', alt: '산자락 집터에 콘크리트 기초를 부어 둔 모습' },
+    { src: 'assets/img/about/village.webp', wide: true, caption: '산자락의 두 집', alt: '산 아래 호두마을, 하얀 갤러리와 붉은 지붕의 북스테이' }
+  ],
+
   /* ✏️ 시안의 사계절 사진첩 (시안 소개 페이지) — 적은 순서대로, group(봄 · 여름 · 가을 · 겨울)마다 묶여요.
      src: 사진 · thumb: 작은 사진 · caption: 사진 아래 손글씨 한 줄 · alt: 사진 설명(크게 볼 때 아래에 나와요)
      지금 계절 묶음에는 '지금' 표시가 붙습니다. */
@@ -242,6 +253,7 @@ window.CYAN.data = {
     { group: '가을', src: 'assets/img/seasons/autumn.webp', thumb: 'assets/img/seasons/autumn-s.webp', wide: true, caption: '하얀 억새', alt: '하얗게 핀 가을 억새' },
     { group: '가을', src: 'assets/img/seasons/autumn-cotton.webp', thumb: 'assets/img/seasons/autumn-cotton-s.webp', wide: true, caption: '창가의 목화', alt: '실에 꿰어 창가에 매단 목화송이' },
     { group: '겨울', src: 'assets/img/seasons/winter.webp', thumb: 'assets/img/seasons/winter-s.webp', wide: true, caption: '눈 오는 날', alt: '눈 내리는 날의 벽돌집' },
+    { group: '겨울', src: 'assets/img/seasons/winter-valley.webp', wide: true, caption: '눈 덮인 골짜기', alt: '눈 덮인 호두마을 골짜기와 산, 구름 사이로 내리는 햇살' },
     { group: '겨울', src: 'assets/img/seasons/winter-persimmon.webp', thumb: 'assets/img/seasons/winter-persimmon-s.webp', wide: true, caption: '눈 모자 쓴 감', alt: '눈이 소복이 얹힌 주황 감' },
     { group: '겨울', src: 'assets/img/seasons/winter-sign.webp', thumb: 'assets/img/seasons/winter-sign-s.webp', wide: true, caption: '함박눈 속 공방 간판', alt: '함박눈 속 CYAN 공방 KINYOMIN 구리 간판' },
     { group: '겨울', src: 'assets/img/seasons/winter-jars.webp', thumb: 'assets/img/seasons/winter-jars-s.webp', wide: true, caption: '눈 덮인 장독대', alt: '장작더미 앞 눈 덮인 장독들' },

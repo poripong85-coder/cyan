@@ -1,8 +1,16 @@
-/* CYAN — 시안 소개: 시안의 사계절 사진첩 (data.js → seasonPhotos 에서 자동) */
+/* CYAN — 시안 소개: 시안을 짓던 날들 · 사계절 사진첩 (data.js → buildPhotos · seasonPhotos 에서 자동) */
 (function () {
   'use strict';
 
   var C = window.CYAN, u = C.util, d = C.data;
+  /* 시안을 짓던 날들 (data.js → buildPhotos) */
+  var build = d.buildPhotos || [];
+  var making = document.getElementById('making');
+  if (making) {
+    making.hidden = !build.length;
+    u.photoGallery(build, document.getElementById('makingList'), document.getElementById('photoModal'));
+  }
+
   var list = document.getElementById('seasonList');
   if (!list) return;
 
