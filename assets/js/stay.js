@@ -17,6 +17,10 @@
     '</article>';
   }).join('');
 
+  /* 맨 위 '바로 예약하기' (data.js 의 stay.bookNow, 비우면 숨김) */
+  if (S.bookNow) $('stayBookNow').setAttribute('href', S.bookNow);
+  else $('stayBookNow').hidden = true;
+
   /* 예약 링크 (네이버 예약 · 에어비앤비 · 스테이폴리오 …) ---------- */
   $('stayLinks').innerHTML = u.linkCards(S.bookingLinks);
 

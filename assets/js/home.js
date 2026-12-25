@@ -95,8 +95,15 @@
       if (a.hasAttribute('aria-label')) a.setAttribute('aria-label', '오시는 길 — 차를 타고 호두마을 시안까지 가 보기');
     });
   } else {
-    each('.map-bubble', function (b) { b.hidden = true; });   // 드라이브를 끄면 말풍선도 숨김
+    each('.map-bubble.car-link', function (b) { b.hidden = true; });   // 드라이브를 끄면 자동차 말풍선도 숨김
   }
+
+  /* 북스테이 위 노란 말풍선 → 바로 예약 (data.js 의 stay.bookNow, 비우면 숨김) */
+  var bookNow = (d.stay || {}).bookNow;
+  each('.map-book', function (a) {
+    if (bookNow) a.setAttribute('href', bookNow);
+    else a.hidden = true;
+  });
 
   /* 그림과 이름표는 따로 그려져 있어서(이름표가 맨 위 층), 한쪽에 마우스를 올리면 둘이 같이 반응하게 */
   each('.map a[data-place]', function (a) {

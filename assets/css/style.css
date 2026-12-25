@@ -154,15 +154,18 @@ html.is-loading .home .hp-top, html.is-loading .hp-map{ visibility:hidden; anima
 }
 .map-bubble:hover{ color:#D2553B; }
 @keyframes bob{ 50%{ transform:translate(-14px, -4px); } }
-/* 귤 말풍선: 자동차 말풍선과 같은 모양 · 같은 글자 크기, 한 줄. 넓은 지도는 귤 위, 휴대폰 지도는 귤 오른쪽 */
-.map-say{ cursor:default; }
-.map-say:hover{ color:#5A4A3C; }
-.map-say--up{ transform:translate(-50%, -100%); animation-name:bob-up; }
-.map-say--up::before{ left:50%; top:auto; bottom:-7px; margin-left:-6px; border:0; border-right:1.5px solid #E2C89E; border-bottom:1.5px solid #E2C89E; }
-.map-say--side{ transform:translate(0, -50%); animation-name:bob-side; }
-.map-say--side::before{ left:-7px; top:50%; margin-top:-6px; border-top:0; border-bottom:1.5px solid #E2C89E; }
+/* 북스테이 위 노란 말풍선: 누르면 에어비앤비 예약. 넓은 지도는 집 위 가운데, 휴대폰 지도는 집 위 (꼬리를 지붕 꼭대기에 맞춰 오른쪽으로 펼침) */
+.map-book{ font-size:clamp(14px,1.6cqw,22px); background:#FFD95E; box-shadow:0 0 0 1.5px #E3B53C, 0 4px 12px rgba(160,110,20,.18); color:#4A3416; text-decoration:none; }
+.map-book::before{ background:#FFD95E; border:0; border-right:1.5px solid #E3B53C; border-bottom:1.5px solid #E3B53C; top:auto; bottom:-7px; margin-left:-6px; }
+.map-book:hover, .map-book:focus-visible{ background:#FFCF3A; color:#B8432C; }
+.map-book:hover::before, .map-book:focus-visible::before{ background:#FFCF3A; }
+.map-book:focus-visible{ outline:2px solid #D2553B; outline-offset:3px; }
+.map-book--up{ transform:translate(-50%, -100%); animation-name:bob-up; }
+.map-book--up::before{ left:50%; }
+.map-book--corner{ transform:translate(-34px, -100%); animation-name:bob-corner; }
+.map-book--corner::before{ left:34px; }
 @keyframes bob-up{ 50%{ transform:translate(-50%, calc(-100% - 4px)); } }
-@keyframes bob-side{ 50%{ transform:translate(0, calc(-50% - 4px)); } }
+@keyframes bob-corner{ 50%{ transform:translate(-34px, calc(-100% - 4px)); } }
 
 /* ── 지도: 낮 · 해질녘 · 밤, 계절 ─────────────────────────────── */
 /* <html> 의 data-time(day · dusk · night) · data-season(spring · summer · autumn · winter) 은 index.html <head> 의 cyanMood 가 정합니다 */
@@ -282,6 +285,8 @@ html.is-loading .home .hp-top, html.is-loading .hp-map{ visibility:hidden; anima
 .opener-text{ padding-left:clamp(4px,1vw,12px); }
 .opener-title{ font-size:clamp(28px,3.4vw,38px); line-height:1.1; color:var(--ink); }
 .opener-epigraph{ margin-top:12px; font-size:14.5px; line-height:1.8; color:#4F4034; }
+.opener-book{ margin-top:18px; min-height:46px; padding:0 26px; font-size:20px; box-shadow:0 4px 12px rgba(180,70,40,.18); }
+.opener-book[hidden]{ display:none; }
 
 /* 시안 소개: 파란 바탕에 흰 CYAN 로고 */
 .opener--brand{ display:block; }
