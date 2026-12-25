@@ -87,10 +87,14 @@ window.CYAN.data = {
     ],
 
     /* ✏️ 집 안 사진 — 북스테이 페이지 '집 안 둘러보기'에 적은 순서대로 보입니다. 누르면 크게 보여요.
-       floor: 층 ('1층' · '2층' — 두 층 이상이면 층마다 제목이 붙습니다) · src: 큰 사진 · thumb: 작은 사진(목록용, 없으면 큰 사진)
+       floor: 묶음 ('외관' · '1층' · '2층' · '마당' — 두 가지 이상이면 묶음마다 제목이 붙습니다) · src: 큰 사진 · thumb: 작은 사진(목록용, 없으면 큰 사진)
        wide: 가로 사진이면 true · alt: 사진 설명 */
     photos: [
-      { floor: '1층', src: 'assets/img/stay/exterior-night.webp', thumb: 'assets/img/stay/exterior-night-s.webp', alt: '밤에 불 밝힌 붉은 벽돌 뾰족집, 시안북스테이 현관' },
+      { floor: '외관', src: 'assets/img/stay/snow-front.webp', thumb: 'assets/img/stay/snow-front-s.webp', wide: true, alt: '눈 내리는 날, 지붕에 눈이 내려앉은 벽돌 뾰족집과 빨간 벤치' },
+      { floor: '외관', src: 'assets/img/stay/snow-front-tall.webp', thumb: 'assets/img/stay/snow-front-tall-s.webp', alt: '눈 덮인 바위 정원 너머 창에 불 켜진 벽돌집' },
+      { floor: '외관', src: 'assets/img/stay/snow-entrance.webp', thumb: 'assets/img/stay/snow-entrance-s.webp', wide: true, alt: '해 질 녘 눈 쌓인 데크와 빨간 의자, 시안북스테이 입구' },
+      { floor: '외관', src: 'assets/img/stay/snow-bench.webp', thumb: 'assets/img/stay/snow-bench-s.webp', wide: true, alt: '눈 오는 날 벽돌집 앞 빨간 벤치와 정원 등' },
+      { floor: '외관', src: 'assets/img/stay/exterior-night.webp', thumb: 'assets/img/stay/exterior-night-s.webp', alt: '밤에 불 밝힌 붉은 벽돌 뾰족집, 시안북스테이 현관' },
       { floor: '1층', src: 'assets/img/stay/5467.webp', thumb: 'assets/img/stay/5467-s.webp', wide: true, alt: '책장과 초록 안락의자, 철제 계단과 타일 식탁이 있는 노란 거실' },
       { floor: '1층', src: 'assets/img/stay/reading-above.webp', thumb: 'assets/img/stay/reading-above-s.webp', alt: '위에서 내려다본 책장과 초록 안락의자' },
       { floor: '1층', src: 'assets/img/stay/5509.webp', thumb: 'assets/img/stay/5509-s.webp', alt: '천장이 높은 노란 벽과 책장, 벽등' },
